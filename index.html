@@ -22,7 +22,7 @@
     li { margin-bottom: .75em; }
     li p, #teaching p { margin: .15em 0; }
     @media (min-width: 34rem) {
-      #publications .paper > a { white-space: nowrap; }
+      .paper-list .paper > a { white-space: nowrap; }
     }
     .paper-summary { text-align: justify; }
   </style>
@@ -45,12 +45,23 @@
       </p>
     </div>
 
-    <section id="publications">
-      <h2>Publications and Preprints</h2>
-      <ol reversed class="paper-list">
+    <section id="work-in-progress">
+      <h2>Work in Progress</h2>
+      <p>If you’re interested in collaborating on either project, please get in touch.</p>
+      <ul class="paper-list">
+        <li class="paper">
+          <h3><a href="/draft/2D_Maximal_Bochner_Riesz.pdf">On the maximal Bochner–Riesz conjecture in the plane</a></h3>
+          <p class="paper-summary">We have proved the conjecture for 1 &lt; <i>p</i> ≤ 4/3 and are working to extend the proof to 4/3 &lt; <i>p</i> &lt; 5/3.</p>
+        </li>
         <li class="paper">
           <h3>Small caps, exponential sums and lattice points</h3>&nbsp;<a href="https://arxiv.org/abs/2611.41762" target="_blank" rel="noopener noreferrer">arXiv: 2611.41762</a>
         </li>
+      </ul>
+    </section>
+
+    <section id="publications">
+      <h2>Publications and Preprints</h2>
+      <ol reversed class="paper-list">
         <li class="paper">
           <h3>Restriction Estimates Using Multilinear Kakeya</h3>&nbsp;<a href="https://arxiv.org/abs/2610.17752" target="_blank" rel="noopener noreferrer">arXiv:2610.17752</a>
           <p class="paper-summary">The proof inserts Zahl&#x27;s multilinear Kakeya estimate for direction-separated tubes into the two-ends method of Wang and Wu by means of a broad--narrow argument. In several dimensions, the resulting exponents were the best known before the recent proof of the local smoothing conjecture by OpenAI.</p>

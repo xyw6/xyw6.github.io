@@ -1,0 +1,1816 @@
+\documentclass{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathabx,bbm,esint}
+\usepackage{mathtools,booktabs,tikz}
+\usepackage{xcolor}
+\usepackage{url,hyperref}
+\hypersetup{colorlinks=false,pdfborder={0 0 0.6},
+ linkbordercolor={1 0 0},citebordercolor={0 1 0},
+ urlbordercolor={0 1 0},filebordercolor={0 1 0},
+ pdftitle={The maximal Bochner-Riesz conjecture in the plane for 1<p<=4/3},
+ pdfauthor={Feilong Guo, Xiangyu Wang},bookmarksnumbered=true}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Sph}{\mathbb S^1}
+\newcommand{\1}{\mathbbm 1}
+\newcommand{\ind}{\1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cI}{\mathcal I}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\oless}{\lessapprox}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tE}{\widetilde E}
+\newcommand{\sT}{\1^*_T}
+\newcommand{\sP}{\1^*_P}
+\newcommand{\dens}{\frac{\abs{T_j}}{\abs T}}
+\newcommand{\sumTj}{\sum_{T,j}}
+\newcommand{\orcid}[1]{\href{https://orcid.org/#1}{\texttt{ORCID: #1}}}
+\emergencystretch=1em
+\allowdisplaybreaks[2]
+
+\begin{document}
+
+\title[Working Draft]{The maximal Bochner--Riesz conjecture in the plane for \(1<p\le4/3\)}
+
+\author{Feilong Guo} \address{Feilong Guo, School of Mathematical Sciences, Dalian University of Technology} \email{feilongguo2022@163.com}
+
+\author{Xiangyu Wang} \address{Xiangyu Wang, Department of Mathematics, University of Illinois Urbana-Champaign} \email{xw70@illinois.edu}
+
+\begin{abstract}
+We prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator
+\(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
+\(\lambda>\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}\).  This settles a
+conjecture of Tao for \(1<p\le4/3\) and improves the known range for
+\(4/3<p<5/3\).  The main step is a sharp local estimate of restricted
+weak type \((\frac43,\frac43)\) for the maximal operator associated with
+annuli of width \(R^{-1}\), whose proof does not rely on decoupling
+inequalities.
+
+
+\end{abstract}
+\subjclass[2020]{Primary 42B15; Secondary 42B25}
+\keywords{Bochner--Riesz means, maximal operators, almost everywhere convergence, Nikodym maximal function, local constancy}
+\maketitle
+
+
+\section{Introduction}\label{sec:introduction}
+
+\subsection{Background}
+The Bochner--Riesz means provide one of the most natural ways of
+recovering a function from its Fourier transform.  For a Schwartz
+function \(f\) on \(\RR^2\) and \(\lambda>0\), the Bochner--Riesz means
+of order \(\lambda\) are defined by
+\[
+ T_t^\lambda f(x)=(2\pi)^{-2}\int_{\RR^2}
+   \Bigl(1-\frac{\abs\xi^2}{t^2}\Bigr)_+^{\lambda}\widehat f(\xi)e^{ix\cdot\xi}\,d\xi,
+ \qquad t>0,
+\]
+where \(\widehat f(\xi)=\int_{\RR^2}f(x)e^{-ix\cdot\xi}\,dx\) denotes the
+Fourier transform of \(f\).  The associated maximal operator is
+\(T_*^\lambda f(x)=\sup_{t>0}\abs{T_t^\lambda f(x)}\). For Schwartz
+functions \(f\) one has \(T_t^\lambda f\to f\) as \(t\to\infty\), and a
+standard density argument shows that an estimate
+\(\norm{T_*^\lambda f}_{L^p}\le C\norm f_{L^p}\) implies that
+\(T^\lambda_tf\to f\) almost everywhere for every \(f\in L^p(\RR^2)\).
+The \emph{maximal Bochner--Riesz problem} asks for the pairs
+\((p,\lambda)\) for which \(T_*^\lambda\) is bounded on \(L^p(\RR^2)\).
+
+For \(1<p\le2\), Stein \cite{Ste58} proved that the maximal
+Bochner--Riesz operator in \(\RR^n\) is bounded on \(L^p\) whenever
+\(\lambda>(n-1)(\frac1p-\frac12)\); in the plane this is the range
+\(\lambda>\frac1p-\frac12\).  For \(2\le p\le4\), Carbery \cite{Car83}
+proved that \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) for every
+\(\lambda>0\).  Interpolation with the elementary estimate for
+\(\lambda>\frac12\), in which case \(T^\lambda_*\) is dominated by the
+Hardy--Littlewood maximal function, then gives the boundedness of
+\(T^\lambda_*\) for \(p>4\) and \(\lambda>\frac12-\frac2p\).  In this
+way the planar problem is solved for \(p\ge2\), apart from endpoint
+questions.  For \(p<2\) the situation is different.  Tao \cite{Tao98}
+showed that the boundedness of \(T^\lambda_*\) on \(L^p(\RR^2)\)
+requires \(\lambda\ge\frac3{2p}-1\); for \(1<p<\frac32\) this condition
+is more restrictive than the one required for the boundedness of the
+individual means \(T^\lambda_t\).  He formulated the following
+conjecture.
+
+\begin{conjecture}[Tao]\label{conj:tao}
+Let \(1<p<2\).  Then \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) for
+every \(\lambda>\max\{0,\frac3{2p}-1\}\).
+\end{conjecture}
+
+Partial results towards Conjecture~\ref{conj:tao} were obtained by Tao
+\cite{Tao02}, Li and Wu \cite{LW20}, Gan and Wu \cite{GW} and Kim
+\cite{Kim}.  Recently, Li and Wu \cite{LW26} proved the conjecture in
+the range \(5/3\le p\le2\).  By interpolation between their estimate
+at \(p=5/3\) and the elementary estimate at \(p=1\), carried out for the
+localized operators introduced in Section~\ref{sec:mainresults} (see
+Section~\ref{sec:global}), one obtains the boundedness of
+\(T^\lambda_*\) on \(L^p(\RR^2)\) for
+\(\lambda>\max\{0,\frac5{4p}-\frac34\}\).
+
+\subsection{Main results}\label{sec:mainresults}
+In this paper we prove Conjecture~\ref{conj:tao} for \(1<p\le4/3\), and
+we enlarge the known range of boundedness for \(4/3<p<5/3\).  Our main
+result is the following.
+
+\begin{theorem}\label{thm:global}
+For \(1<p\le2\) let
+\begin{equation}\label{eq:Lambda}
+ \Lambda(p)=\max\Bigl\{0,\ \frac5{6p}-\frac12,\ \frac3{2p}-1\Bigr\}.
+\end{equation}
+If \(\lambda>\Lambda(p)\), then
+\(\norm{T_*^\lambda f}_{L^p(\RR^2)}\le C_{p,\lambda}\norm f_{L^p(\RR^2)}\).
+In particular, Conjecture~\ref{conj:tao} holds for \(1<p\le4/3\),
+since \(\Lambda(p)=\frac3{2p}-1\) in this range.
+\end{theorem}
+
+In the coordinates \((1/p,\lambda)\), the graph of \(\Lambda\) is the
+polygonal line through the points
+\[
+ (\tfrac12,0),\qquad(\tfrac35,0),\qquad(\tfrac34,\tfrac18),\qquad(1,\tfrac12).
+\]
+The point \((\frac35,0)\) corresponds to the theorem of Li and Wu, and
+the point \((1,\frac12)\) corresponds to the elementary estimate at
+\(p=1\) mentioned above.  The point \((\frac34,\frac18)\) is new.  It
+lies on the line \(\lambda=\frac3{2p}-1\) of
+Conjecture~\ref{conj:tao}, and hence the whole segment joining
+\((\frac34,\frac18)\) to \((1,\frac12)\) coincides with the conjectured
+threshold.  Table~\ref{tab:orders} and
+Figure~\ref{fig:region} compare \(\Lambda\) with the previously known
+thresholds and with the conjecture.
+
+\begin{table}[ht]
+\centering
+\caption{Thresholds for \(\lambda\): the estimate holds for \(\lambda\)
+strictly larger than the entry.  The rows are
+\(\max\{\frac3{4p}-\frac38,\frac7{6p}-\frac23\}\) from \cite{Tao02};
+\(\max\{\frac3{4p}-\frac38,\frac6{5p}-\frac7{10}\}\) from \cite{LW20};
+the interpolation of the estimate \(\lambda>\frac{21}{145}\) at
+\(p=\frac{10}7\) from \cite[Theorem~1.5]{GW} with the bounds of
+\cite{LW20};
+\(\max\{\frac{24}{23p}-\frac{27}{46},\frac9{14p}-\frac9{28},\frac6{5p}-\frac7{10}\}\)
+from \cite{Kim}; and \(\frac5{4p}-\frac34\).}\label{tab:orders}
+\smallskip
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\(p\)&\(5/4\)&\(4/3\)&\(10/7\)&\(3/2\)&\(8/5\)&\(33/20\)\\
+\midrule
+Tao (2002) &\(4/15\)&\(5/24\)&\(3/20\)&\(1/8\)&\(3/32\)&\(7/88\)\\
+Li--Wu (2020) &\(13/50\)&\(1/5\)&\(3/20\)&\(1/8\)&\(3/32\)&\(7/88\)\\
+Gan--Wu (2025) &\(13/50\)&\(1/5\)&\(21/145\)&\(7/58\)&\(21/232\)&\(49/638\)\\
+Kim (2025) &\(13/50\)&\(1/5\)&\(33/230\)&\(5/46\)&\(9/112\)&\(3/44\)\\
+Li--Wu (2026) &\(1/4\)&\(3/16\)&\(1/8\)&\(1/12\)&\(1/32\)&\(1/132\)\\
+Theorem~\ref{thm:global} &\(1/5\)&\(1/8\)&\(1/12\)&\(1/18\)&\(1/48\)&\(1/198\)\\
+Conjecture~\ref{conj:tao} &\(1/5\)&\(1/8\)&\(1/20\)&\(0\)&\(0\)&\(0\)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=30cm,y=21cm,font=\small]
+ \definecolor{LWblue}{RGB}{39,77,132}
+ \definecolor{oldgray}{RGB}{109,115,123}
+ \definecolor{draftgreen}{RGB}{0,112,97}
+ \definecolor{taobrown}{RGB}{143,77,44}
+ \foreach \v in {.1,.2,.3}{\draw[black!11] (.55,\v)--(.85,\v);}
+ \fill[draftgreen!18] (.6,0)--(.75,.125)--(.85,.275)--(.85,.3125)--cycle;
+ \draw[->,black!75] (.545,0)--(.865,0) node[right] {\(1/p\)};
+ \draw[->,black!75] (.55,-.006)--(.55,.335) node[above] {\(\lambda\)};
+ \draw[oldgray,line width=.9pt,dash dot] (.55,.0375)--(.7,.15)--(.85,{13/40});
+ \draw[LWblue,line width=1.2pt] (.55,0)--(.6,0)--(.85,.3125);
+ \draw[draftgreen,line width=2.2pt] (.55,0)--(.6,0)--(.75,.125)--(.85,.275);
+ \draw[taobrown,line width=1.1pt,densely dotted] (.55,0)--({2/3},0)--(.85,.275);
+ \foreach \v/\lab in {.6/{3/5},.6667/{2/3},.7/{7/10},.75/{3/4},.8/{4/5}}{
+   \draw[black!70] (\v,.004)--(\v,-.004) node[below] {\(\lab\)};}
+ \foreach \v/\lab in {.1/{1/10},.2/{1/5},.3/{3/10}}{
+   \draw[black!70] (.5525,\v)--(.5475,\v) node[left] {\(\lab\)};}
+ \fill[draftgreen!70!black] (.75,.125) circle[radius=1.9pt];
+ \draw[draftgreen!70!black,line width=.3pt] (.75,.125)--(.792,.072);
+ \node[anchor=west,draftgreen!70!black] at (.792,.068) {\((\frac34,\frac18)\)};
+ \begin{scope}[shift={(.565,.305)}]
+  \draw[oldgray,line width=.9pt,dash dot] (0,0)--(.022,0);
+  \node[anchor=west] at (.026,0) {Tao (2002)};
+  \draw[LWblue,line width=1.2pt] (0,-.026)--(.022,-.026);
+  \node[anchor=west] at (.026,-.026) {Li--Wu (2026)};
+  \draw[draftgreen,line width=2.2pt] (0,-.052)--(.022,-.052);
+  \node[anchor=west] at (.026,-.052) {Theorem~\ref{thm:global}};
+  \draw[taobrown,line width=1.1pt,densely dotted] (0,-.078)--(.022,-.078);
+  \node[anchor=west] at (.026,-.078) {Conjecture~\ref{conj:tao}};
+ \end{scope}
+\end{tikzpicture}
+\caption{Thresholds for \(\lambda\) in the range
+\(0.55\le1/p\le0.85\).  Each estimate holds strictly above the
+corresponding curve, and all curves continue as straight lines to
+\((1,\frac12)\).  For \(1/p\ge3/4\) the curve of
+Theorem~\ref{thm:global} coincides with the conjectured threshold (the
+dotted line is drawn on top of it).  The shaded region is the
+improvement over the interpolation of \cite{LW26}.}
+\label{fig:region}
+\end{figure}
+
+Theorem~\ref{thm:global} is deduced from a local estimate.  Following
+\cite{LW26}, we fix \(R\ge2\) and a smooth function \(a\) supported in
+\([-1,1]\), and for \(t>0\) we define the operator \(S_{t,R}\) and the
+associated maximal operator by
+\begin{equation}\label{eq:annulus}
+  \widehat{S_{t,R}f}(\xi)=a\bigl(R(t-\abs\xi)\bigr)\widehat f(\xi),
+  \qquad S_R^*f(x)=\sup_{1\le t\le2}\abs{S_{t,R}f(x)} .
+\end{equation}
+The multiplier of \(S_{t,R}\) is a smooth bump function adapted to the
+annulus of radius \(t\) and width \(2R^{-1}\).  By a reduction due to
+Tao \cite{Tao98} (see \cite[Proposition~2.1]{LW20} and
+Section~\ref{sec:global} below), \(T^\lambda_*\) is controlled by the
+operators \(R^{-\lambda}S^*_R\), \(R=2^k\), and the problem reduces to
+estimates for \(S^*_R\) on balls \(B_R\) of radius \(R\).  We denote by
+\(3B_R\) the ball concentric with \(B_R\) of radius \(3R\), and for
+\(1\le p<\infty\) and a measurable set \(B\) we write
+\(\norm G_{L^{p,\infty}(B)}=\sup_{h>0}h\,\abs{\{x\in B:\abs{G(x)}>h\}}^{1/p}\).
+Our main local result is the following estimate of restricted weak type
+\((\frac43,\frac43)\).
+
+\begin{theorem}\label{thm:local}
+Let \(E\subset 3B_R\) be measurable and let \(\abs f\le\ind_E\).  For
+every \(\eps>0\),
+\begin{equation}\label{eq:local}
+ \norm{S_R^*f}_{L^{4/3,\infty}(B_R)}\le C_\eps R^{1/8+\eps}\abs E^{3/4}.
+\end{equation}
+Equivalently, for every \(h>0\) the set
+\(F=\{x\in B_R:S^*_Rf(x)>h\}\) satisfies
+\(h^4\abs F^3\le C_\eps R^{1/2+\eps}\abs E^3\).  The constant
+\(C_\eps\) depends on \(a\) only through finitely many of the norms
+\(\norm{a^{(k)}}_\infty\).
+\end{theorem}
+
+Decomposing a function \(f\in L^{4/3}\) into \(O(\log R)\) pieces on
+which \(\abs f\) is essentially constant, and using that all relevant
+heights on \(B_R\) lie between fixed powers of \(R\), one deduces from
+Theorem~\ref{thm:local} the strong type bound
+\(\norm{S^*_Rf}_{L^{4/3}(B_R)}\le C_\eps R^{1/8+\eps}\norm f_{4/3}\).
+The factor \(R^{1/8}\) is compensated by \(R^{-\lambda}\) precisely when
+\(\lambda>1/8\).  Interpolation with the elementary estimate at \(p=1\)
+and with the \(L^{5/3}\) estimate of Li and Wu then yields
+Theorem~\ref{thm:global}; the details are given in
+Section~\ref{sec:global}.
+
+\begin{remark}[Sharpness]\label{rem:sharp}
+The exponent \(1/8\) in \eqref{eq:local} cannot be lowered.  Let
+\(a(0)=1\), let \(E\) be a rectangle of dimensions \(R^{1/2}\times1\)
+whose long side is parallel to the \(x_1\)-axis and whose distance to
+the centre of \(B_R\) is approximately \(2R\), and let
+\(f(x)=e^{ix_1}\ind_E(x)\); this is the example of Tao \cite{Tao98}.
+Let \(x\in B_R\) lie at distance comparable to \(R\) from \(E\), in a
+direction that makes an angle \(\varphi\) with the \(x_1\)-axis, where
+\(\abs\varphi\le1/10\).  For the radius \(t=1/\cos\varphi\), the phase
+of the kernel of \(S_{t,R}\) cancels the phase of \(f\) on \(E\) up to
+\(O(1)\), so that \(\abs{S_{t,R}f(x)}\) is comparable to
+\(R^{-3/2}\abs E=R^{-1}\).  Since this holds on a set of measure
+comparable to \(R^2\), we obtain, for \(h\) comparable to \(R^{-1}\),
+\[
+ h^4\abs F^3\approx R^{-4}R^6=R^{1/2}\bigl(R^{1/2}\bigr)^3=R^{1/2}\abs E^3 .
+\]
+Hence \eqref{eq:local} is sharp up to the factor \(R^\eps\).
+\end{remark}
+
+\subsection{Outline of the proof}\label{sec:words}
+We now describe the main ideas of the proof of
+Theorem~\ref{thm:local}.  Fix a height \(h\) and let \(F\) be the set of
+points \(x\in B_R\) with \(\sup_t\abs{S_{t,R}f(x)}>h\).  After a
+discretization in \(t\), each point \(x\in F\) is assigned a radius
+\(t_j\) with \(\abs{S_{t_j,R}f(x)}>h\); this decomposes \(F\) into
+disjoint sets \(F_j\), and we have to prove that
+\(h^4\abs F^3\oless R^{1/2}\abs E^3\).  The main difficulty lies in the
+following asymmetry: the single function \(f\) has to produce large
+values for many different radii, whereas each point of \(F\) uses only
+one radius.  The operators \(S_{t_j,R}\) corresponding to different
+radii are almost orthogonal on \(L^2(\RR^2)\), but the sets \(F_j\) are
+arbitrary.  The proof converts this asymmetry into a gain.  It consists
+of the following four steps.
+
+\emph{Step~1: Tubes.}  By the broad--narrow analysis of Li and Wu
+\cite{LW26}, at each point of \(F\) either a single frequency direction
+dominates, or there are an angular scale \(\alpha\) and two caps of
+size \(\alpha\), at distance at least \(\alpha\) from each other, that
+both contribute.  Grouping the points according to \(\alpha\) and to
+the dominant cap \(\tau\), one obtains tubes \(T\) of dimensions
+\(\alpha R\times R\) in the direction of \(\tau\).  Each tube carries a
+set \(J_T\) of approximately \(\nu\) radii and pieces \(T_j\subset T\)
+of relative size \(\abs{T_j}/\abs T\).  Since these pieces are
+disjoint, \(\nu\abs{T_j}/\abs T\lesssim1\).  This inequality connects
+the two estimates of Step~2.
+
+\emph{Step~2: Density of the output and energy of the input.}  On the
+output side, two transversal angular pieces cannot both be large on a
+set of small density, so that a small value of \(\abs{T_j}/\abs T\)
+yields a gain through a bilinear \(L^2\) estimate
+(Lemma~\ref{lem:biltube}).  On the input side, a tube uses only \(\nu\)
+of the approximately \(R\) available radii, and only the \(L^2\) mass
+of \(f\) on the corresponding \(\nu\) thin annuli is relevant.  Written
+as a quadratic form, this energy is controlled by the distribution of
+the distances between points of \(E\) (Lemma~\ref{lem:locenergy}).
+In the product of the two bounds, the density cancels against \(\nu\).
+
+\emph{Step~3: The spatial scale determines the resolution in the
+radius.}  If \(f\) is supported in a square of side \(q\), then, as a
+function of \(t\), the quantity \(S_{t,R}f(x)\) equals
+\(e^{it\varrho(x)}\) times a function that is essentially constant on
+intervals of length \(1/q\) (Lemma~\ref{lem:locconst}).  Consequently,
+the modulus of the output, as well as the product of two such outputs,
+is essentially constant on intervals of length \(1/q\), and all radii
+in such an interval can be treated as a single radius.  Thus it
+matters not only how many
+radii a tube uses, but also how these radii are distributed among the
+intervals of length \(1/q\).  Combining this merging procedure with the
+energy carried by the intervals that contain selected radii, we obtain
+Proposition~\ref{prop:mergeE}, which, together with the inequality of
+Step~1, gives
+\[
+ (h^2\abs F)^2\oless\frac q{R^2}\,J^2\abs E^2\,\cI_q ,
+\]
+where \(J\) is the number of squares of side \(q\) met by a tube and
+\(\cI_q\) is the energy integral restricted to pairs of points at
+distance at most \(2q\).  Two effects compete in this estimate.  Large
+squares lead to short intervals, which makes the merging less
+effective; small squares lead to long intervals, but each tube then
+meets more squares and \(J\) increases.  The proof therefore has to
+balance the number of radial intervals against the number of spatial
+squares.
+
+\emph{Step~4: Counting squares in tubes.}  If the tubes through many
+points of \(F\) each meet many squares occupied by \(E\) (that is,
+squares meeting \(E\) in a set of positive measure), then the union of
+these squares must be large.  C\'ordoba's \(L^2\) argument for the
+Nikodym maximal function in the plane \cite{Cor77} makes this
+quantitative and gives (Corollary~\ref{cor:incidence})
+\[
+ \abs F\oless R^2\Bigl(\frac{\max\{\alpha R,q\}}q\Bigr)^2\frac N{J^2},
+\]
+where \(N\) is the number of squares of side \(q\) occupied by \(E\).  This bound controls the quantity \(J\), which is not controlled
+by the estimates of Steps~1--3, and \(J\) cancels in the product with
+the bound of Step~3.
+
+\emph{Combination at two scales.}  To combine these estimates we
+decompose \(E\) into pieces that are uniformly distributed at all
+scales (Lemma~\ref{lem:uniform}).  For such a piece, the energy integral
+\(\cI_q\) with \(q\approx\alpha R\) is dominated by pairs of points at a
+single distance \(r\), where \(\alpha^{-1}\le r\oless\alpha R\).
+Proposition~\ref{prop:mergeE} is applied at the two scales \(r\) and
+\(\alpha R\), and Corollary~\ref{cor:incidence} at the scale
+\(\alpha R\).  The ratio of the numbers of squares at the two scales,
+which is not known a priori, appears with opposite exponents in the
+two applications of Proposition~\ref{prop:mergeE} and cancels in their
+product, and so does \(J\) (Section~\ref{sec:proof}).
+
+\subsection{Organization of the paper}
+In Section~\ref{sec:reductions} we reduce Theorem~\ref{thm:local} to an
+estimate for finitely many radii and for input sets that are uniformly
+distributed across scales.  Section~\ref{sec:tubes} recalls the
+selection procedure of Li and Wu and proves a bilinear estimate on
+tubes, which yields the density gain, and Section~\ref{sec:energy}
+estimates the energy of the input in single squares.  In
+Section~\ref{sec:locconst} we establish the local constancy of the
+output in the radial variable, and in Section~\ref{sec:merge} we use
+this to establish the merging estimate.  Section~\ref{sec:incidence}
+contains the incidence bound for squares and tubes and, in
+Section~\ref{sec:proof}, the proof of Proposition~\ref{prop:piece}, in
+which these estimates are combined at two scales.
+Theorem~\ref{thm:global} is deduced from Theorem~\ref{thm:local} in
+Section~\ref{sec:global}.
+
+From the literature we use the broad--narrow lemma
+\cite[Lemma~4.3]{LW26} and the reduction of \cite[Section~4.2]{LW26},
+the estimate \cite[Theorem~1.4]{LW26} at \(p=5/3\), C\'ordoba's argument
+\cite{Cor77}, which we reproduce in the form needed
+(Lemma~\ref{lem:cordoba}), and Tao's reduction of \(T^\lambda_*\) to
+\(S^*_R\) \cite{Tao98} in the form of \cite[Proposition~2.1]{LW20}.
+The new ingredients are the local energy estimate
+(Lemma~\ref{lem:locenergy}), the local constancy in the radius
+(Lemma~\ref{lem:locconst}), the merging estimate
+(Proposition~\ref{prop:mergeE}), the incidence bound
+(Corollary~\ref{cor:incidence}) and their combination at two scales in
+Section~\ref{sec:proof}.
+
+\subsection{Notation}\label{sec:notation}
+We follow the notation of \cite{LW26,LW20} as closely as possible;
+Table~\ref{tab:notation} lists the main symbols and their sources.  We
+write \(A\lesssim B\) if \(A\le CB\) for a constant \(C\), \(A\sim B\) if
+\(A\lesssim B\lesssim A\), and \(A\oless B\) if for every \(\eps>0\)
+there is a constant \(C_\eps\) such that \(A\le C_\eps R^{\eps}B\); we
+also write \(A\gtrapprox B\) for \(B\oless A\).  In the proofs a small
+number \(\eps>0\) is fixed, factors \(R^{C\eps}\) are absorbed into
+\(\oless\), and \(L\) denotes a large exponent whose value may change
+from line to line.  We write \(O(R^{-L})\) for a quantity that is
+bounded by \(C_LR^{-L}\) for every \(L\).
+
+\emph{Radii.}  From Section~\ref{sec:reductions} on, \(\{t_j\}\) denotes
+a family of \(R^{-1}\)-separated points of \([1,2]\),
+\(S_j=S_{t_j,R}\), and \(K_j\) is the convolution kernel of \(S_j\).
+
+\emph{Caps.}  A \(\rho\)-cap is an arc \(\tau\subset\Sph\) of length
+comparable to \(\rho\).  We write \(C_\tau=\{\xi:\xi/\abs\xi\in\tau\}\),
+and \(a_\tau\) denotes a smooth function, homogeneous of degree zero and
+adapted to \(C_\tau\), whose \(k\)-th angular derivative is
+\(O(\rho^{-k})\); we put \(\widehat{S_{\tau,t}f}=a_\tau\widehat{S_{t,R}f}\)
+and \(S_{\tau,j}=S_{\tau,t_j}\).  The letter \(\theta\) is reserved for
+\(R^{-1/2}\)-caps, \(e(\tau)\) denotes the unit vector at the centre of
+\(\tau\), and \(\tau^*\) denotes the cap of length \(2(\log R)\rho\)
+concentric with \(\tau\).  For an \(\alpha\)-cap \(\tau\) we write
+\(S_{\tau,j}=\sum_{\theta\subset\tau}S_{\theta,j}\), where the sum runs
+over the \(R^{-1/2}\)-caps meeting the support of \(a_\tau\) and
+\(S_{\theta,j}\) has the angular cutoff \(a_\tau a_\theta\) for a
+partition of unity \(\{a_\theta\}\).  As in \cite{LW26}, the cutoff
+functions may change from line to line.
+
+\emph{Tubes.}  For an \(\alpha\)-cap \(\tau\), \(\TT_\tau\) denotes a
+tiling of the plane by rectangles \(T\) of dimensions
+\(\alpha R\times R\) whose long sides are parallel to \(e(\tau)\); thus
+\(\abs T=\alpha R^2\).  For a rectangle \(T\) and \(c>0\), \(cT\) is the
+concentric dilate of \(T\), and \(w_T(x)=(1+d_T(x))^{-L}\), where
+\(d_T(x)\) is the smallest \(s\ge0\) with \(x\in(1+s)T\).  For each
+tiling we fix non-negative functions \(\sT\) with
+\[
+ \sum_T\sT=1,\qquad \sT\ge c>0\ \text{on }T,\qquad \sT\le C_Lw_T,
+\]
+whose Fourier transforms are supported in a small multiple of the
+rectangle dual to \(T\) centred at the origin (for \(T\in\TT_\tau\) this
+rectangle has dimensions \((\alpha R)^{-1}\times R^{-1}\)); compare
+\cite[Lemma~2.4]{LW26}.  In particular, \(\sum_Tw_T^2\lesssim1\).
+
+\emph{Squares.}  For a power of two \(q\ge1\), \(\cD_q\) denotes the
+family of dyadic squares of side \(q\).  If \(A\) is a measurable set,
+a square \(Q\) is said to be \emph{occupied} by \(A\) if
+\(\abs{A\cap Q}>0\), and \(N_q(A)\) denotes the number of squares of
+\(\cD_q\) occupied by \(A\).
+
+\begin{table}[ht]
+\centering
+\caption{Notation.}\label{tab:notation}
+\smallskip
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Symbol & Meaning & Source\\
+\midrule
+\(S_{t,R}\), \(S^*_R\), \(S_j\), \(a\) & annular multipliers \eqref{eq:annulus}
+   & \cite[(1.4), (1.5), (3.8)]{LW26}\\
+\(F_j\), \(F=\bigcup_jF_j\) & set where the radius \(t_j\) is used
+   & \cite[Lemma~3.2]{LW26}\\
+\(h\) & height of the level set & (\(\alpha\) in \cite{LW20})\\
+\(\tau,\theta,\tau^*,a_\tau,S_{\tau,j},e(\tau)\) & caps and angular pieces
+   & \cite[Def.~1.7, 4.2]{LW26}\\
+\(\alpha\), \(\TT_\tau\), \(T\), \(T_j\), \(J_T\), \(\nu\) & the selection
+   & \cite[Section~4.2]{LW26}\\
+\(w_T\), \(\sT\) & weights adapted to \(T\) & \cite[Section~2]{LW26}\\
+\(\widetilde S_{\tau,t}\) & \(S_{\tau,t}\) for all \(t\in\RR\) & Section~\ref{sec:energy}\\
+\(\cD_q\), \(N_q(A)\) & dyadic squares, occupied squares & Section~\ref{sec:notation}\\
+\(J\), \(\cI_q\) & squares per tube, local energy integral & Sections~\ref{sec:energy}, \ref{sec:merge}\\
+\(r_i\), \(N_i\) & mesh of scales, occupied squares & Section~\ref{sec:reductions}\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{AI Declaration}
+F.~Guo proved an improved weighted decoupling inequality in the plane,
+namely Conjecture~1.3 of Gan and Wu~\cite{GW}. Following the approach of
+\cite{LW20} and \cite{GW}, X.~Wang combined this inequality with the
+argument of those papers and obtained the boundedness of
+\(T^\lambda_*\) on \(L^{10/7}(\RR^2)\) for \(\lambda>7/60\).
+X.~Wang then consulted GPT-6.2 Astra about further refinements. GPT-6.2 Astra observed that the decoupling inequality is not needed at all: a
+geometric argument avoiding it gives the boundedness at \(p=10/7\) for
+\(\lambda>1/10\). X.~Wang noticed that, unlike the decoupling approach,
+this argument imposes only mild restrictions on \(p\), and could
+therefore improve the known range at other exponents as well. He asked
+GPT-6.2 Astra and Claude Fable 5.2 to apply the same method to obtain further
+endpoints, to optimize the exponents jointly by numerical computation,
+and to streamline the resulting argument. This led to
+Theorem~\ref{thm:local}, and hence to Theorem~\ref{thm:global}, with the
+proof of Proposition~\ref{prop:piece} given in Section~\ref{sec:proof}.
+Claude Opus 5.5 checked the final argument, wrote out the details of the
+proofs, and prepared the text of this manuscript.
+
+\section{Reductions}\label{sec:reductions}
+
+In this section we reduce Theorem~\ref{thm:local} to an estimate for a
+single height \(h\), finitely many radii, and input sets that are
+uniformly distributed at all scales.
+
+\subsection{Finitely many radii}\label{sec:radii}
+From now on, \(a\) denotes a smooth function supported in \([-2,2]\),
+\(\{t_j\}\) a family of \(R^{-1}\)-separated points of \([1,2]\), and
+\(S_j=S_{t_j,R}\).  All constants depend on \(a\) only through
+finitely many of the norms \(\norm{a^{(k)}}_\infty\).
+
+\begin{proposition}\label{prop:discrete}
+Let \(E\subset3B_R\) be measurable, \(\abs f\le\ind_E\) and \(h>0\).
+Let \(F_j\subset B_R\) be pairwise disjoint measurable sets such that
+\(\abs{S_jf}>h\) on \(F_j\), and put \(F=\bigcup_jF_j\).  Then
+\begin{equation}\label{eq:disc}
+ h^4\abs F^3\oless R^{1/2}\abs E^3 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof that Proposition~\ref{prop:discrete} implies
+Theorem~\ref{thm:local}]
+Let \(a\) be supported in \([-1,1]\) and \(t_j=1+j/R\), \(0\le j\le R\).
+For \(t\in[1,2]\) choose \(j\) with \(\abs{t-t_j}\le R^{-1}\) and put
+\(u=R(t-t_j)\).  Since
+\[
+ a\bigl(R(t-\abs\xi)\bigr)=a\bigl(R(t_j-\abs\xi)+u\bigr)
+ =a\bigl(R(t_j-\abs\xi)\bigr)+\int_0^ua'\bigl(R(t_j-\abs\xi)+v\bigr)\,dv ,
+\]
+we obtain the pointwise bound
+\begin{equation}\label{eq:FTC}
+ S^*_Rf\le\max_j\abs{S_jf}+\int_{-1}^1\max_j\abs{S^{(v)}_jf}\,dv ,
+\end{equation}
+where \(S^{(v)}_j\) is defined like \(S_j\) with the function
+\(a'(\cdot+v)\) in place of \(a\).  The functions \(a'(\cdot+v)\),
+\(\abs v\le1\), are supported in \([-2,2]\) and their derivatives are
+bounded uniformly in \(v\).  Given one of these functions and
+\(h>0\), let \(F_j\) be the set of points \(x\in B_R\) such that
+\(\abs{S_jf(x)}>h\) and \(j\) is the smallest index with this property.
+These sets are pairwise disjoint, and their union is
+\(\{x\in B_R:\max_j\abs{S_jf(x)}>h\}\).  Hence
+Proposition~\ref{prop:discrete} yields the bound
+\(\norm{\max_j\abs{S_jf}}_{L^{4/3,\infty}(B_R)}\le
+C_\eps R^{1/8+\eps}\abs E^{3/4}\).  Since the quasi-norm of
+\(L^{4/3,\infty}(B_R)\) is equivalent to the norm
+\(\sup_U\abs U^{-1/4}\int_U\abs g\), where the supremum is taken over
+all measurable sets \(U\subset B_R\) of positive measure, Minkowski's
+inequality can be applied to the integral in \eqref{eq:FTC}, and
+Theorem~\ref{thm:local} follows.
+\end{proof}
+
+\subsection{Elementary estimates}\label{sec:trivial}
+The kernel of \(S_{t,R}\) is
+\[
+ K_{t,R}(z)=(2\pi)^{-2}\int_0^\infty a(R(t-s))\,s\,\widehat{d\sigma}(sz)\,ds,
+\]
+where \(d\sigma\) is the arc length on \(\Sph\).  Since
+\(\abs{\widehat{d\sigma}(\zeta)}\lesssim(1+\abs\zeta)^{-1/2}\) and the
+integration is over an interval of length \(4/R\),
+\begin{equation}\label{eq:kernel0}
+ \sup_{1\le t\le2}\abs{K_{t,R}(z)}\lesssim R^{-1}(1+\abs z)^{-1/2}.
+\end{equation}
+Hence \(\norm{S_jf}_\infty\lesssim R^{-1}\abs E\), and since
+\(\abs F\le\abs{B_R}\le4R^2\),
+\begin{equation}\label{eq:trivial1}
+ h^4\abs F^3\lesssim R^{-4}\abs E^4R^6=R^2\abs E^4 .
+\end{equation}
+The multipliers \(a(R(t_j-\abs\xi))\) have bounded overlap; hence, by
+Plancherel's theorem,
+\begin{equation}\label{eq:trivial2}
+ h^2\abs F\le\sum_j\norm{S_jf}_2^2\lesssim\norm f_2^2\le\abs E ,
+ \qquad\text{hence}\qquad h^4\abs F^3\lesssim\abs E^2\abs F\lesssim R^2\abs E^2 .
+\end{equation}
+These bounds hold for every measurable set \(E\subset3B_R\) and every
+function \(f\) with \(\abs f\le\ind_E\).  The first one implies
+\eqref{eq:disc} when \(\abs E\le R^{-3/2}\), and the second one when
+\(\abs E\ge R^{3/2}\).  If \(R^{-3/2}<\abs E<R^{3/2}\), then
+\eqref{eq:disc} follows directly from the bounds
+\(h\lesssim R^{-1}\abs E\) and \(\abs F\le4R^2\) when \(h\le R^{-4}\) or
+\(\abs F\le R^{-4}\).  We may therefore assume that
+\(h\), \(\abs E\) and \(\abs F\) lie between fixed powers of \(R\).  In
+particular, errors of size \(O(R^{-L})\) are negligible, and dyadic
+pigeonholing costs only factors of \(\log R\).
+
+\subsection{Uniformly distributed pieces}\label{sec:uniform}
+Fix an integer \(m\ge2\), and let
+\(r_i=2^{\lceil(i/m)\log_2R\rceil}\), \(0\le i\le m\).  Thus \(r_0=1\),
+\(R\le r_m<2R\) and \(r_i\le2R^{1/m}r_{i-1}\).  For a measurable set
+\(A\) we write \(N_i(A)=N_{r_i}(A)\) for the number of squares of
+\(\cD_{r_i}\) occupied by \(A\).
+
+\begin{lemma}\label{lem:uniform}
+Every measurable set \(A\subset3B_R\) is a disjoint union
+\(A=A_0\cup A_1\cup\dots\cup A_K\) with \(K\le(C\log R)^{m+1}\),
+\(\abs{A_0}\le R^{-100}\), and the following property for
+\(1\le k\le K\) and \(0\le i\le m\): every \(Q\in\cD_{r_i}\) with
+\(\abs{A_k\cap Q}>0\) satisfies
+\begin{equation}\label{eq:uniform}
+ 2^{-m-1}\,\frac{\abs{A_k}}{N_i(A_k)}\le\abs{A_k\cap Q}\le2^{m+1}\,\frac{\abs{A_k}}{N_i(A_k)} .
+\end{equation}
+\end{lemma}
+
+Thus, within each piece \(A_k\), all squares of side \(r_i\) occupied
+by \(A_k\) carry comparable mass.
+
+\begin{proof}
+We sort the squares \(Q\in\cD_1\) occupied by \(A\) according to the
+integer \(n_0\ge0\) with \(2^{-n_0-1}<\abs{A\cap Q}\le2^{-n_0}\).  The
+squares with \(n_0>200\log_2R\) carry a total mass of at most
+\(R^{-100}\), and we let \(A_0\) be the part of \(A\) contained in them.
+This divides \(A\setminus A_0\) into \(O(\log R)\) parts.  Next, we
+subdivide each part \(A'\) further: we sort the squares
+\(Q\in\cD_{r_1}\) occupied by \(A'\) according to the integer
+\(n_1\ge0\) such that \(Q\) contains at least \(2^{n_1}\) and fewer than
+\(2^{n_1+1}\) squares of \(\cD_{r_0}\) occupied by \(A'\), and we
+restrict \(A'\) to the union of the squares with a given value of
+\(n_1\).  We repeat this procedure for \(i=2,\dots,m\), counting the
+squares of \(\cD_{r_{i-1}}\) contained in a square of \(\cD_{r_i}\);
+at each step there are \(O(\log R)\) possible values of \(n_i\).  A
+subdivision at step \(i\) removes entire squares of \(\cD_{r_i}\), and
+therefore it does not change the counts made at earlier steps inside
+the remaining squares.  By induction on \(i\), in each of the
+resulting pieces \(A_k\), every square of \(\cD_{r_i}\) occupied by
+\(A_k\) has mass in the interval \((\mu_i,2^{i+1}\mu_i]\), where
+\(\mu_i=2^{-n_0-1}2^{n_1+\dots+n_i}\).  The average
+\(\abs{A_k}/N_i(A_k)\) lies in the same interval, and
+\eqref{eq:uniform} follows.
+\end{proof}
+
+Let \(E'\subset3B_R\) be a set with the property \eqref{eq:uniform}
+(with \(A_k\) replaced by \(E'\)), and write \(N_i=N_i(E')\).  Then, for
+all \(y\in\RR^2\) and \(0\le i\le k\le m\),
+\begin{gather}
+ N_k\le N_i ,\label{eq:Nmono}\\
+ \abs{E'\cap B(y,r_i)}\le9\cdot2^{m+1}\,\frac{\abs{E'}}{N_i},\label{eq:Uball}\\
+ \#\bigl\{Q'\in\cD_{r_i}:\ Q'\subset Q,\ \abs{E'\cap Q'}>0\bigr\}\le4^{m+1}\,\frac{N_i}{N_k}
+ \quad\text{if }Q\in\cD_{r_k},\ \abs{E'\cap Q}>0.
+ \label{eq:children}
+\end{gather}
+Indeed, \eqref{eq:Nmono} holds because every square of \(\cD_{r_k}\)
+occupied by \(E'\) contains a square of \(\cD_{r_i}\) occupied by
+\(E'\), and distinct squares of \(\cD_{r_k}\) are disjoint.  The bound
+\eqref{eq:Uball} follows from \eqref{eq:uniform}, since a ball of radius
+\(r_i\) meets at most \(9\) squares of \(\cD_{r_i}\).  Finally,
+\eqref{eq:children} is obtained by dividing the largest possible mass
+of \(Q\) by the smallest possible mass of an occupied square \(Q'\),
+both of which are given by \eqref{eq:uniform}.
+
+\begin{proposition}\label{prop:piece}
+Let \(m\ge2\), let \(E'\subset3B_R\) have the property
+\eqref{eq:uniform}, let \(\abs f\le\ind_{E'}\), \(h>0\), and let
+\(F_j\subset B_R\) be pairwise disjoint measurable sets with
+\(\abs{S_jf}>h\) on \(F_j\), and put \(F=\bigcup_jF_j\).  Then
+\begin{equation}\label{eq:piece}
+ h^4\abs F^3\le C_{m,\eps}R^{1/2+\eps+3/m}\abs{E'}^3 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof that Proposition~\ref{prop:piece} implies
+Proposition~\ref{prop:discrete}]
+By Section~\ref{sec:trivial} we may assume that \(h>R^{-4}\).  We apply
+Lemma~\ref{lem:uniform} to \(A=E\) and denote the resulting pieces by
+\(E_0,\dots,E_K\).  If \(x\in F_j\), then
+\(\abs{S_j(f\ind_{E_k})(x)}>h/(K+1)\) for some \(k\), and \(k\ne0\)
+because \(\norm{S_j(f\ind_{E_0})}_\infty\lesssim R^{-101}\).  Let
+\(F_j^k\) be the set of points \(x\in F_j\) for which \(k\ge1\) is the
+smallest such index, and let \(F^k=\bigcup_jF_j^k\).
+Proposition~\ref{prop:piece}, applied to \(f\ind_{E_k}\), the height
+\(h/(K+1)\) and the sets \(F_j^k\), yields
+\(\abs{F^k}\le C R^{1/6+(\eps+3/m)/3}(K+1)^{4/3}h^{-4/3}\abs{E_k}\).
+Summing over \(k\), we obtain
+\[
+ h^4\abs F^3\le h^4\Bigl(\sum_k\abs{F^k}\Bigr)^3
+ \le C R^{1/2+\eps+3/m}(K+1)^4\abs E^3 .
+\]
+Since \(K\le(C\log R)^{m+1}\), the choice \(m\ge3/\eps\) yields
+\eqref{eq:disc}.
+\end{proof}
+
+The proof of Proposition~\ref{prop:piece} is given in
+Section~\ref{sec:proof}.
+
+\section{Tubes and the density gain}\label{sec:tubes}
+
+Throughout Sections~\ref{sec:tubes}--\ref{sec:incidence}, we fix an
+arbitrary measurable set \(E\subset3B_R\), a function \(f\) with
+\(\abs f\le\ind_E\), a height \(h>0\), and pairwise disjoint measurable
+sets \(F_j\subset B_R\) such that \(\abs{S_jf}>h\) on \(F_j\).  We
+assume that \(h\), \(\abs E\) and \(\abs F\) lie between fixed powers of
+\(R\).  In Section~\ref{sec:proof}, \(E\) will be a set with the
+property \eqref{eq:uniform}.
+
+\subsection{The selection of Li and Wu}\label{sec:selection}
+We first recall the reduction of \cite[Sections~4.1 and~4.2]{LW26},
+which replaces the arbitrary sets \(F_j\) by sets with a tube
+structure, at the cost of a factor \(R^\eps\).
+
+\emph{Step 0: Reduction to a sector.}  We cover \(\Sph\) by \(63\) arcs
+of length \(1/10\) and choose a subordinate smooth partition of unity.
+Then \(S_j\) is the sum of \(63\) operators whose multipliers are
+supported in the corresponding sectors, and at every point of \(F_j\)
+at least one of them exceeds \(h/63\) in absolute value.  Consequently,
+there is an arc \(\sigma_0\) among the \(63\) arcs such that the set of
+points of \(F\) at which the corresponding operator exceeds \(h/63\)
+has measure at least \(\abs F/63\).  We replace each \(F_j\) by its
+intersection with this set, \(S_j\) by \(S_{\sigma_0,j}\), and \(h\) by
+\(h/63\).  From now on, all caps lie in the arc of length \(2/10\)
+concentric with \(\sigma_0\), and \(e_0\) denotes the centre of
+\(\sigma_0\).  In particular, two caps at distance \(\rho\) from each
+other are also at distance at least \(\rho\) from each other's
+antipodes.
+
+\emph{Step 1: Broad and narrow points.}  By \cite[Lemma~4.3]{LW26},
+whose proof applies verbatim to \(S_{\sigma_0,j}f\), every point
+\(x\in F_j\) is of one of the following two kinds.
+\begin{itemize}
+\item \(x\) is \(\alpha\)-\emph{broad} for some \(\alpha\) with
+ \(R^{-1/2}<\alpha\le1\) (taken from a set of \(O(\log R)\) values):
+ there are an \(\alpha\)-cap \(\tau\) and at least \(10\log\log R\)
+ \(\alpha\)-caps \(\tau'\subset\tau^*\) such that
+ \(\abs{S_{\tau',j}f(x)}\gtrapprox\abs{S_{\tau,j}f(x)}\gtrapprox\abs{S_jf(x)}\).
+ Since the caps are taken from a fixed partition, at least one of
+ these caps \(\tau'\) satisfies \(\dist(\tau,\tau')\ge\alpha\).
+\item \(x\) is \emph{narrow}: there is an \(R^{-1/2}\)-cap \(\theta\)
+ with \(\abs{S_{\theta,j}f(x)}\gtrapprox\abs{S_jf(x)}\).
+\end{itemize}
+By pigeonholing, we may restrict attention either to the
+\(\alpha\)-broad points for a single value of \(\alpha\) or to the
+narrow points, at the cost of a factor \(\oless1\) in \(\abs F\).  The
+narrow case will be treated as the case \(\alpha=R^{-1/2}\), with
+\(\tau=\theta\).
+
+\emph{Step 2: Tubes.}  For each remaining point \(x\in F_j\) we fix a
+cap \(\tau=\tau(x)\) as in Step~1, and we let \(F_{\tau,j}\) be the set
+of points \(x\in F_j\) with \(\tau(x)=\tau\).  For \(T\in\TT_\tau\) we
+put
+\[
+ T_j=F_{\tau,j}\cap T .
+\]
+The sets \(T_j\), for all \(\tau\), all \(T\in\TT_\tau\) and all \(j\),
+are pairwise disjoint.
+
+\emph{Step 3: Uniform parameters.}  By dyadic pigeonholing
+\cite[(4.13), (4.14)]{LW26} there are a number \(\nu\ge1\), a subfamily
+of each \(\TT_\tau\), which we still call \(\TT_\tau\), and for every
+\(T\) in it a set \(J_T\) of indices, with the following properties.
+We write \(\sumTj\) for the sum over all \(\alpha\)-caps \(\tau\), all
+\(T\in\TT_\tau\) and all \(j\in J_T\).
+\begin{enumerate}
+\item[(S1)] The measures \(\abs{T_j}\), \(T\in\TT_\tau\), \(j\in J_T\),
+ agree up to a factor \(2\).  We write \(\abs{T_j}/\abs T\) for their
+ common density; it is defined up to a factor \(2\).
+\item[(S2)] \(\nu\le\#J_T\le2\nu\) for every \(T\).  Since the sets
+ \(T_j\subset T\), \(j\in J_T\), are disjoint,
+ \begin{equation}\label{eq:nu}
+  \nu\,\dens\lesssim1 .
+ \end{equation}
+\item[(S3)] \(\sumTj\abs{T_j}\gtrapprox\abs F\).
+\item[(S4)] For \(x\in T_j\), \(T\in\TT_\tau\):
+ \(\abs{S_{\tau,j}f(x)}\gtrapprox h\); and if \(\alpha>R^{-1/2}\), there
+ is an \(\alpha\)-cap \(\tau'\subset\tau^*\), depending on \(x\), with
+ \(\dist(\tau,\tau')\ge\alpha\) and \(\abs{S_{\tau',j}f(x)}\gtrapprox h\).
+\end{enumerate}
+A family \(\alpha\), \(\{\TT_\tau\}\), \(\{J_T\}\), \(\{T_j\}\), \(\nu\)
+with these properties will be called a \emph{selection} for
+\((f,h,\{F_j\})\).
+
+\emph{Refinement of a selection.}  Suppose that the tubes of a
+selection are divided into at most \((\log R)^C\) classes.  If we
+retain only the tubes of the class with the largest value of
+\(\sum_{T,j}\abs{T_j}\), we again obtain a selection: properties (S1),
+(S2) and (S4) are not affected, and (S3) holds with an additional loss
+of a factor \((\log R)^C\).  In Section~\ref{sec:proof} this
+observation is used to ensure that the number of squares of a given
+size met by a tube is essentially the same for all tubes.
+
+The tube structure is natural for the following reason.  By
+Lemma~\ref{lem:kernel}\,(ii),\,(iii) below, the kernel of
+\(S_{\tau,j}\) is concentrated on the rectangle of dimensions
+\(\alpha R\times R\) centred at the origin whose long side is parallel
+to \(e(\tau)\).  Consequently, the values of \(S_{\tau,j}f\) on a tube
+\(T\in\TT_\tau\) depend essentially only on the restriction of \(f\) to
+a neighbourhood of \(T\) of comparable size.
+
+\subsection{A bilinear estimate and the density gain}
+
+\begin{lemma}[Bilinear estimate]\label{lem:bilinear}
+Let \(1/8\le t\le8\), let \(\tau,\tau'\) be \(\alpha\)-caps as in
+Step~0 with \(\dist(\tau,\tau')\ge\alpha\ge R^{-1/2}\), and let
+\(g,g'\in L^2\) have Fourier transforms supported in
+\(\{\xi:\abs{\abs\xi-t}\le CR^{-1}\log R,\ \dist(\xi/\abs\xi,\tau)\le\alpha/4\}\)
+and in the corresponding set for \(\tau'\).  Then
+\[
+ \norm{g\,g'}_2\oless R^{-1}\alpha^{-1/2}\norm g_2\norm{g'}_2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(A\), \(A'\) be the two sets in the statement.  By Plancherel and
+the Cauchy--Schwarz inequality,
+\(\norm{gg'}_2^2\lesssim\sup_\zeta\abs{A\cap(\zeta-A')}\,\norm g_2^2\norm{g'}_2^2\).
+The sets \(A\) and \(\zeta-A'\) are neighbourhoods of width
+\(CR^{-1}\log R\) of two arcs of circles of radius \(t\).  Two such
+circles meet in at most two points, which are exchanged by
+\(\xi\mapsto\zeta-\xi\); since \(\tau\) and \(\tau'\) are disjoint, only
+one of them can lie on both arcs.  At this point the arcs cross at an
+angle between \(\alpha/2\) and \(1/2\), because the tangent directions
+are perpendicular to directions near \(\tau\) and near \(\tau'\).
+Hence \(A\cap(\zeta-A')\) is contained in a parallelogram of area
+\(\lesssim(\log R)^2R^{-2}\alpha^{-1}\).
+\end{proof}
+
+\begin{lemma}[Bilinear estimate on tubes]\label{lem:biltube}
+Let \(T\in\TT_\tau\), let \(\frac18\le t\le8\), and let
+\(g,g'\in L^2(\RR^2)\).
+\begin{enumerate}
+\item[\textup{(i)}] If \(\alpha>R^{-1/2}\) and \(\tau'\subset\tau^*\) is
+ an \(\alpha\)-cap with \(\dist(\tau,\tau')\ge\alpha\), then
+ \[
+  \norm{\ind_T\,(S_{\tau,t}g)(S_{\tau',t}g')}_2\oless\abs T^{-1/2}
+  \norm{w_TS_{\tau^*,t}g}_2\norm{w_TS_{\tau^*,t}g'}_2 .
+ \]
+\item[\textup{(ii)}] If \(\alpha=R^{-1/2}\), so that \(\tau=\theta\),
+ then
+ \(\sup_T\abs{S_{\theta,t}g}\lesssim\abs T^{-1/2}\norm{w_TS_{\theta^*,t}g}_2\).
+\end{enumerate}
+\end{lemma}
+
+By the Cauchy--Schwarz inequality, (i) implies that
+\[
+ \int_Y\abs{S_{\tau,t}g\,S_{\tau',t}g'}\oless\Bigl(\frac{\abs Y}{\abs T}\Bigr)^{1/2}
+ \norm{w_TS_{\tau^*,t}g}_2\norm{w_TS_{\tau^*,t}g'}_2
+\]
+for every measurable set \(Y\subset T\), and (ii) yields the same bound
+with the exponent \(1\) in place of \(1/2\) when \(\tau'=\tau=\theta\).
+Thus two transversal angular pieces cannot both be large on a set that
+occupies a small portion of \(T\).  This density gain is used in
+Section~\ref{sec:merge}.
+
+\begin{proof}
+(i) Since \(\sT\ge c\) on \(T\), the left-hand side is
+\(\lesssim\norm{(\sT S_{\tau,t}g)(\sT S_{\tau',t}g')}_2\).
+Multiplication by \(\sT\) enlarges the Fourier support by a small
+multiple of the rectangle of dimensions \((\alpha R)^{-1}\times R^{-1}\)
+dual to \(T\).  Its long side, of length \((\alpha R)^{-1}\le\alpha\),
+is perpendicular to \(e(\tau)\) and makes an angle
+\(O(\alpha\log R)\) with the tangent directions of the circle at
+\(\tau'\).  Hence the enlarged supports satisfy the hypotheses of
+Lemma~\ref{lem:bilinear}, and therefore
+\begin{align*}
+ \bigl\lVert(\sT S_{\tau,t}g)(\sT S_{\tau',t}g')\bigr\rVert_2
+ &\oless R^{-1}\alpha^{-1/2}\norm{\sT S_{\tau,t}g}_2\norm{\sT S_{\tau',t}g'}_2\\
+ &\lesssim\abs T^{-1/2}\norm{w_TS_{\tau,t}g}_2\norm{w_TS_{\tau',t}g'}_2 .
+\end{align*}
+Finally, \(S_{\tau,t}\) and \(S_{\tau',t}\) are obtained from
+\(S_{\tau^*,t}\) by angular localizations whose kernels have bounded
+\(L^1\) norms and are concentrated at scale \(\alpha^{-1}\le\alpha R\),
+a scale at which \(w_T\) is essentially constant; hence
+\begin{equation}\label{eq:projection}
+ \norm{w_TS_{\tau',t}g'}_2\lesssim\norm{w_TS_{\tau^*,t}g'}_2 ,
+\end{equation}
+and the same bound holds for \(\tau\) (with a slightly smaller exponent
+\(L\) in the weight on the right-hand side).  This proves (i).
+
+(ii) The Fourier transform of \(g_1=\sT S_{\theta,t}g\) is supported in
+a rectangle of dimensions \(CR^{-1/2}\times CR^{-1}\), dual to \(T\).
+Hence \(g_1=g_1*\phi\) for a function \(\phi\) with
+\(\abs\phi\lesssim\abs T^{-1}w_T(\cdot+c_T)\), where \(c_T\) denotes the
+centre of \(T\), and therefore
+\(\sup_T\abs{g_1}^2\lesssim\abs T^{-1}\norm{w_Tg_1}_2^2\).  Since
+\(\sT\ge c\) on \(T\) and \(\sT\le1\), (ii) follows from this bound and
+from \eqref{eq:projection} with \(\theta\) in place of \(\tau'\).
+\end{proof}
+
+\section{The energy of the input}\label{sec:energy}
+
+A tube \(T\) uses only the \(\#J_T\le2\nu\) radii \(t_j\),
+\(j\in J_T\), among approximately \(R\) possible radii.  If the mass of
+\(\widehat f\) were evenly distributed over the radii, these radii would
+carry only the fraction \(\nu/R\) of the \(L^2\) mass of \(f\).  In this
+section we estimate the \(L^2\) mass of the restrictions of \(f\) to
+single squares at a single radius, uniformly in the radius, in terms of
+the distribution of the distances between points of \(E\)
+(Lemma~\ref{lem:locenergy}).
+
+\subsection{Kernels of angular pieces}
+
+\begin{lemma}\label{lem:kernel}
+Let \(\omega\) be a \(\rho\)-cap with centre \(e\),
+\(R^{-1/2}\le\rho\le1\); let \(b\) be a smooth function on \(\Sph\)
+supported in \(\omega\) with \(\abs{b^{(k)}}\le C_k\rho^{-k}\); let \(A\)
+be a smooth function supported in \([-2,2]\); let \(\chi_1\) be a smooth
+function on \((0,\infty)\) with bounded derivatives; let
+\(1/8\le t\le8\); and define
+\[
+ K(z)=\int_{\RR^2}b(\xi/\abs\xi)\,A\bigl(R(t-\abs\xi)\bigr)\chi_1(\abs\xi)e^{iz\cdot\xi}\,d\xi .
+\]
+For \(z\ne0\) let \(\varphi(z)\) be the distance on \(\Sph\) from
+\(\omega\) to the pair of points \(\pm z/\abs z\).  Then, uniformly in
+\(t\),
+\begin{enumerate}
+\item[\textup{(i)}] \(\abs{K(z)}\lesssim R^{-1}\min\{\rho,(1+\abs z)^{-1/2}\}\);
+\item[\textup{(ii)}] \(\abs{K(z)}\lesssim R^{-1}\rho\,(1+\rho\abs z\varphi(z))^{-L}\)
+ if \(\varphi(z)\ge\rho\);
+\item[\textup{(iii)}] \(\abs{K(z)}\lesssim R^{-1}\rho\,(\abs z/R)^{-L}\).
+\end{enumerate}
+In particular, if \(T_0\) is the rectangle of dimensions
+\(\rho R\times R\) centred at the origin with long side parallel to
+\(e\), then \(\abs{K(z)}\le C_LR^{-L}(1+\abs z)^{-3}\) for
+\(z\notin R^\eps T_0\).
+\end{lemma}
+
+\begin{proof}
+In polar coordinates we have
+\[
+ K(z)=\int_0^\infty A(R(t-s))\chi_1(s)\,s\,I(sz)\,ds,\qquad
+ I(\zeta)=\int_{\Sph}b(\omega')e^{i\zeta\cdot\omega'}\,d\sigma(\omega'),
+\]
+where \(s\) ranges over an interval of length \(4/R\) on which
+\(s\sim1\).  Hence it suffices to estimate \(I(\zeta)\) for
+\(\abs\zeta\sim\abs z\).
+
+(i) Clearly, \(\abs I\le\int\abs b\lesssim\rho\).  The phase
+\(\psi\mapsto\abs\zeta\cos(\psi-\psi_\zeta)\) has no point at which the
+first and the second derivatives are both smaller than
+\(\abs\zeta/2\), and \(b\) has bounded variation uniformly in \(\rho\).
+Therefore van der Corput's lemma yields
+\(\abs I\lesssim\abs\zeta^{-1/2}\).
+
+(ii) On \(\omega\) the derivative of the phase has size
+\(\abs\zeta\,\abs{\sin(\psi-\psi_\zeta)}\sim\abs\zeta\varphi(z)\),
+since all points of \(\omega\) are at distance between \(\varphi\) and
+\(2\varphi\) from \(\pm z/\abs z\).  Each integration by parts yields a
+factor \((\rho\abs\zeta\varphi)^{-1}\), since differentiating \(b\)
+produces a factor \(\rho^{-1}\) and differentiating the reciprocal of
+the derivative of the phase produces a factor
+\(\varphi^{-1}\le\rho^{-1}\).
+
+(iii) The multiplier is supported in a set of measure
+\(\lesssim\rho/R\), and its derivatives of order \(k\) in \(\xi\) are
+\(O(R^k)\); the estimate follows by integration by parts in \(\xi\).
+
+To prove the last statement, let \(z\notin R^\eps T_0\).  If
+\(\abs z\ge R^{1+\eps/2}\), the claim follows from (iii).  Otherwise,
+\(\abs{z\cdot e^\perp}>R^\eps\rho R/2\), so that the angle between \(z\)
+and the line \(\RR e\) is at least \(R^{\eps/2}\rho/2\).  Hence
+\(\varphi(z)\ge\rho\) and
+\(\rho\abs z\varphi(z)\gtrsim\rho\abs{z\cdot e^\perp}\ge R^{\eps}\rho^2R/2\ge R^\eps/2\),
+and the claim follows from (ii).
+\end{proof}
+
+For an \(\alpha\)-cap \(\tau\), let \(K^\tau_t\) be the kernel of
+Lemma~\ref{lem:kernel} with \(b=\abs{a_{\tau^*}}^2\), \(A=\abs a^2\) and
+\(\chi_1=\chi^2\), where \(\chi\) is the function defined in
+Section~\ref{sec:locenergy}; thus
+\(\norm{\widetilde S_{\tau^*,t}u}_2^2=c\iint K^\tau_t(y-z)u(z)\overline{u(y)}\,dy\,dz\).
+Here \(\rho=2\alpha\log R\); if this number exceeds \(1/5\), we use the
+fact that all multipliers are localized to the arc of length \(1/5\)
+from Step~0, and we take \(\rho=1/5\).
+
+\begin{lemma}\label{lem:kernelsum}
+Summing over the \(\alpha\)-caps \(\tau\) of the partition,
+\begin{equation}\label{eq:kernelsum}
+ \sum_\tau\sup_{1/8\le t\le8}\abs{K^\tau_t(z)}\lesssim
+ \frac{(\log R)^2}R\Bigl[(1+\abs z)^{-1/2}+\min\{1,(\alpha\abs z)^{-1}\}\Bigr].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix \(z\ne0\), and let \(\rho=\min\{2\alpha\log R,1/5\}\) be as above.
+There are \(O(\log R)\) caps \(\tau\) for which \(\tau^*\) is at
+distance less than \(\rho\) from \(\pm z/\abs z\); by (i), each of them
+contributes at most \(R^{-1}(1+\abs z)^{-1/2}\).  For \(k\ge1\) there are
+\(O(\log R)\) caps with \(k\rho\le\varphi<(k+1)\rho\), and by (ii), each
+of them contributes at most \(R^{-1}\rho(1+k\rho^2\abs z)^{-2}\).  There
+are at most \(4/\rho\) values of \(k\), and
+\(\sum_{k\ge1}(1+kx)^{-2}\lesssim x^{-1}\) for \(x>0\).  Hence
+\(\sum_{k}\rho(1+k\rho^2\abs z)^{-2}\lesssim\min\{1,(\rho\abs z)^{-1}\}\),
+and the lemma follows since \(\rho\ge\alpha\).
+\end{proof}
+
+The first term on the right-hand side of \eqref{eq:kernelsum} is the
+size of the kernel of the full annulus; see \eqref{eq:kernel0}.  The
+second term arises because absolute values are taken separately for
+each cap.  For \(\abs z\le\alpha^{-1}\), each of the approximately
+\(\alpha^{-1}\) kernels \(K^\tau_t\) has size about \(\alpha/R\) and is
+not yet localized in direction; for \(\abs z>\alpha^{-1}\), the kernels
+become concentrated along the directions \(\pm e(\tau)\).
+
+\subsection{Energy of the input in single squares}\label{sec:locenergy}
+Let \(\chi\in C_c^\infty((\frac14,4))\) be a function with \(\chi=1\)
+on \([\frac12,3]\).  For a cap \(\omega\) and \(t\in\RR\), let
+\(\widetilde S_{\omega,t}\) be the operator with multiplier
+\(a_\omega(\xi)\chi(\abs\xi)a(R(t-\abs\xi))\).  For \(R\ge16\) we have
+\(\widetilde S_{\omega,t}=S_{\omega,t}\) when \(1\le t\le2\), and
+\(\widetilde S_{\omega,t}=0\) when \(t\notin[\frac18,8]\).  For a power
+of two \(q\ge1\) and a tube \(T\) of the selection, let
+\[
+ \cD_q(T)=\{Q\in\cD_q:\ \abs{Q\cap E\cap R^\eps T}>0\},
+\]
+and define the \emph{local energy integral}
+\begin{equation}\label{eq:Iq}
+ \cI_q=\sup_{y\in\RR^2}\int_{E\cap B(y,2q)}
+ \Bigl[(1+\abs{y-z})^{-1/2}+\min\{1,(\alpha\abs{y-z})^{-1}\}\Bigr]dz .
+\end{equation}
+
+\begin{lemma}[Local energy]\label{lem:locenergy}
+For every selection and every power of two \(q\ge1\),
+\begin{align}
+ \sum_\tau\sum_{T\in\TT_\tau}\sum_{Q\in\cD_q(T)}\
+ \sup_{t\in\RR}\norm{w_T\,\widetilde S_{\tau^*,t}(f\ind_Q)}_2^2
+ &\oless R^{-1}\abs E\,\cI_q ,\label{eq:locenergy}\\
+ \sum_\tau\sum_{T\in\TT_\tau}\sum_{Q\in\cD_q(T)}\
+ \int_\RR\norm{w_T\,\widetilde S_{\tau^*,t}(f\ind_Q)}_2^2\,dt
+ &\oless R^{-1}\abs E .\label{eq:locplancherel}
+\end{align}
+\end{lemma}
+
+In \eqref{eq:locenergy}, only pairs of points lying in a common square
+of side \(q\) contribute; the estimate \eqref{eq:locplancherel} is a
+consequence of Plancherel's theorem.
+
+\begin{proof}
+Since the operator vanishes for \(t\notin[\frac18,8]\), we may assume
+that \(\frac18\le t\le8\).  Let \(Q\in\cD_q(T)\).  By the last
+statement of Lemma~\ref{lem:kernel}, applied to the cap \(\tau^*\) with
+\(\eps/2\) in place of \(\eps\), the kernel of
+\(\widetilde S_{\tau^*,t}\) is \(O(R^{-L})\) at \(x-y\) when
+\(x\in R^{\eps/2}T\) and \(y\notin R^\eps T\) (the rectangle of
+Lemma~\ref{lem:kernel} for \(\tau^*\) has width \(2\alpha R\log R\), and
+\(R^{\eps/2}T+R^{\eps/2}T_0\subset R^\eps T\) for large \(R\)); moreover,
+\(w_T\le R^{-\eps L/2}\) outside \(R^{\eps/2}T\).  Hence, uniformly in
+\(t\),
+\(\norm{w_T\widetilde S_{\tau^*,t}(f\ind_{Q\setminus R^\eps T})}_2=O(R^{-L})\).
+Writing \(u=f\ind_{Q\cap R^\eps T}\), we obtain
+\begin{align*}
+ \sup_t\norm{\widetilde S_{\tau^*,t}u}_2^2
+ &\lesssim\iint\sup_t\abs{K^\tau_t(y-z)}\,\abs{u(y)}\abs{u(z)}\,dy\,dz\\
+ &\le\iint_{(E\cap Q\cap R^\eps T)^2}\sup_t\abs{K^\tau_t(y-z)}\,dy\,dz ,
+\end{align*}
+where \(K^\tau_t\) is the kernel defined before
+Lemma~\ref{lem:kernelsum}.  A pair
+\((y,z)\) lies in \(R^\eps T\times R^\eps T\) for \(O(R^{2\eps})\) tubes
+\(T\in\TT_\tau\).  Summing over \(T\) and \(Q\), and then over \(\tau\)
+using Lemma~\ref{lem:kernelsum}, we find that
+\begin{align*}
+ &\sum_\tau\sum_{T\in\TT_\tau}\sum_{Q\in\cD_q(T)}\
+ \sup_{t\in\RR}\norm{w_T\,\widetilde S_{\tau^*,t}(f\ind_Q)}_2^2\\
+ &\qquad\oless\frac1R\sum_{Q\in\cD_q}\int_{E\cap Q}\int_{E\cap Q}
+ \Bigl[(1+\abs{y-z})^{-1/2}+\min\{1,(\alpha\abs{y-z})^{-1}\}\Bigr]dz\,dy\\
+ &\qquad\le\frac1R\sum_{Q\in\cD_q}\abs{E\cap Q}\,\cI_q ,
+\end{align*}
+because \(Q\) has diameter less than \(2q\).  This proves
+\eqref{eq:locenergy}.
+
+To prove \eqref{eq:locplancherel}, we note that the bound
+\(\sum_Tw_T^2\lesssim1\) implies
+\[
+ \sum_{T\in\TT_\tau}\sum_{Q\in\cD_q(T)}\norm{w_Tg_Q}_2^2\lesssim\sum_{Q\in\cD_q}\norm{g_Q}_2^2
+\]
+for arbitrary functions \(g_Q\), and that, by Plancherel's theorem,
+for every \(u\in L^2(\RR^2)\),
+\begin{align*}
+ \int_\RR\norm{\widetilde S_{\tau^*,t}u}_2^2\,dt
+ &=(2\pi)^{-2}\int\abs{a_{\tau^*}(\xi)\chi(\abs\xi)\widehat u(\xi)}^2
+ \Bigl(\int_\RR\abs{a(R(t-\abs\xi))}^2dt\Bigr)d\xi\\
+ &=\frac{\norm a_2^2}R\,(2\pi)^{-2}\!\int\abs{a_{\tau^*}\chi\,\widehat u}^2 .
+\end{align*}
+Since the caps \(\tau^*\) overlap at most \(O(\log R)\) times, it
+follows that
+\[
+ \sum_\tau\sum_{T\in\TT_\tau}\sum_{Q\in\cD_q(T)}\
+ \int_\RR\norm{w_T\,\widetilde S_{\tau^*,t}(f\ind_Q)}_2^2\,dt
+ \oless R^{-1}\sum_{Q\in\cD_q}\norm{f\ind_Q}_2^2\le R^{-1}\abs E .
+\]
+\end{proof}
+
+\section{Local constancy in the radial variable}\label{sec:locconst}
+
+If \(f\) is supported in a square of side \(q\), then
+\(\abs{S_{t,R}f(x)}\) is essentially constant as \(t\) ranges over an
+interval of length \(1/q\).  Heuristically, this is because the kernel
+of \(S_{t,R}\) is the product of \(R^{-1}\abs z^{-1/2}e^{\pm it\abs z}\)
+and a smooth factor, while \(\abs{x-y}\) varies by at most \(\sqrt2\,q\)
+as \(y\) ranges over the square.  In this section we make this
+heuristic precise.  Throughout the section, a selection is fixed,
+\(\sigma_0\) denotes the arc of Step~0 in Section~\ref{sec:selection},
+and \(e_0\) denotes its centre.
+
+\begin{lemma}[Local constancy in \(t\)]\label{lem:locconst}
+Let \(\tau\) be an \(\alpha\)-cap as in Step~0, let \(1\le q\le2R\), let
+\(Q\) be a square of side \(q\) with centre \(c\), and let \(g\in L^1\)
+be supported in \(Q\).  For \(x\in\RR^2\), put \(\varrho(x)=\abs{x-c}\)
+if \((x-c)\cdot e_0\ge0\) and \(\varrho(x)=-\abs{x-c}\) otherwise.  Then
+for every \(x\) there is a bounded function \(G_x\) on \(\RR\) whose
+Fourier transform is supported in the interval
+\[
+ \bigl\{s\in\RR:\ \abs{s-\varrho(x)}\le R^\eps(q+\alpha^{-1})\bigr\}
+\]
+and such that
+\(\sup_{t\in\RR}\abs{\widetilde S_{\tau,t}g(x)-G_x(t)}\le C_LR^{-L}\norm g_1\).
+\end{lemma}
+
+Thus, as a function of the radius \(t\), the quantity
+\(\widetilde S_{\tau,t}g(x)\) is, up to a negligible error, the product
+of \(e^{it\varrho(x)}\) and a function that is essentially constant on
+intervals of length \(R^{-\eps}(q+\alpha^{-1})^{-1}\).
+
+\begin{proof}
+\emph{Step 1: Fourier transform in \(t\).}  For fixed \(\xi\),
+\(\int_\RR a(R(t-\abs\xi))e^{-ist}\,dt=R^{-1}\widehat a(s/R)e^{-is\abs\xi}\).
+Hence the Fourier transform of \(t\mapsto\widetilde S_{\tau,t}g(x)\) is
+\[
+ s\longmapsto R^{-1}\widehat a(s/R)\,U(x,s),\qquad
+ U(x,s)=(2\pi)^{-2}\int a_\tau(\xi)\chi(\abs\xi)\widehat g(\xi)e^{i(x\cdot\xi-s\abs\xi)}\,d\xi .
+\]
+The function \(U(\cdot,s)\) is the solution at time \(s\) of the
+half-wave equation whose initial datum is the part of \(g\) with
+frequencies in \(C_\tau\).  We have to show that \(U(x,s)\) is
+negligible unless \(s\) is close to \(\varrho(x)\).
+
+\emph{Step 2: Factorization.}  Let \(b_0\) be a smooth function on
+\(\Sph\) that is equal to \(1\) on the arc of length \(3/10\) concentric
+with \(\sigma_0\) and supported in the concentric arc of length
+\(4/10\).  Then
+\(\omega\cdot e_0>9/10\) on \(\supp b_0\), and \(b_0=1\) on
+\(\supp a_\tau\).  Therefore \(U(\cdot,s)=k_\tau*V(\cdot,s)\), where
+\(k_\tau\) is the inverse Fourier transform of
+\(a_\tau(\xi)\widetilde\chi(\abs\xi)\) for a bump
+\(\widetilde\chi\in C_c^\infty((\frac18,8))\) equal to \(1\) on
+\(\supp\chi\), and
+\begin{gather*}
+ V(x,s)=\int W(x-y,s)g(y)\,dy,\\
+ W(z,s)=(2\pi)^{-2}\int b_0(\xi/\abs\xi)\chi(\abs\xi)e^{i(z\cdot\xi-s\abs\xi)}\,d\xi .
+\end{gather*}
+
+\emph{Step 3: Two kernel estimates.}  First,
+\(\abs{k_\tau(w)}\le C_L\alpha(1+\abs{w\cdot e(\tau)})^{-L}(1+\alpha\abs{w\cdot e(\tau)^\perp})^{-L}\);
+in particular \(\norm{k_\tau}_1\lesssim1\) and
+\(\int_{\abs w>R^\eps\alpha^{-1}}\abs{k_\tau}\le C_LR^{-\eps L}\).
+Second, writing \(\ind_\pm(z)=1\) if \(\pm z/\abs z\in\supp b_0\) and
+\(\ind_\pm(z)=0\) otherwise,
+\begin{equation}\label{eq:wave}
+ \abs{W(z,s)}\le C_L\Bigl[\frac{\ind_+(z)}{(1+\abs{s-\abs z})^{L}}
+ +\frac{\ind_-(z)}{(1+\abs{s+\abs z})^{L}}
+ +\frac1{(1+\abs z)^{L}(1+\abs{\abs s-\abs z})^{L}}\Bigr].
+\end{equation}
+Indeed, in polar coordinates
+\(W(z,s)=(2\pi)^{-2}\int\chi(\rho)\rho\,\widehat{b_0d\sigma}(\rho z)e^{-is\rho}\,d\rho\),
+and by stationary phase \cite[Chapter~VIII]{Ste93}
+\(\widehat{b_0d\sigma}(\zeta)=e^{i\abs\zeta}B_+(\zeta)+e^{-i\abs\zeta}B_-(\zeta)\),
+where for \(\abs\zeta\ge1\) the functions
+\(\rho\mapsto B_\pm(\rho\zeta)\), \(\frac14\le\rho\le4\), have all
+derivatives \(O(\abs\zeta^{-1/2})\), and even \(O(\abs\zeta^{-L})\) when
+\(\pm\zeta/\abs\zeta\notin\supp b_0\).  Integration by parts in \(\rho\)
+yields \eqref{eq:wave}; for \(\abs z\le1\), the function
+\(\rho\mapsto\widehat{b_0d\sigma}(\rho z)\) has bounded derivatives, and
+only the last term is needed.
+
+\emph{Step 4: Estimate for \(V\).}  We claim that for every \(x'\),
+\begin{equation}\label{eq:Vsmall}
+ \abs{s-\varrho(x')}>5q+3R^\eps\quad\Longrightarrow\quad
+ \abs{V(x',s)}\le C_LR^{-\eps L}\norm g_1 .
+\end{equation}
+Let \(y\in Q\), so that \(\abs{y-c}\le q\), put \(z=x'-y\), and suppose
+that one of the three terms in \eqref{eq:wave} exceeds \(R^{-\eps L}\).
+If this is the first term, then \(z\cdot e_0>\frac9{10}\abs z\) and
+\(\abs{s-\abs z}\le R^\eps\).  When \(\abs z\ge2q\), this implies
+\((x'-c)\cdot e_0>0\), so that \(\varrho(x')=\abs{x'-c}\) and
+\(\abs{s-\varrho(x')}\le R^\eps+q\); when \(\abs z<2q\), we have
+\(\abs{x'-c}<3q\) and \(\abs s<2q+R^\eps\).  The second term is treated
+in the same way.  If it is the third term, then \(\abs z\le R^\eps\) and
+\(\abs s\le2R^\eps\), so that \(\abs{x'-c}\le R^\eps+q\).  In all cases
+\(\abs{s-\varrho(x')}\le5q+3R^\eps\).  This proves \eqref{eq:Vsmall}.
+
+\emph{Step 5: Estimate for \(U\).}  Let \(\varrho_0=R^\eps\alpha^{-1}\).
+We claim that
+\begin{equation}\label{eq:Usmall}
+ \abs{s-\varrho(x)}>10(q+\varrho_0)\quad\Longrightarrow\quad
+ \abs{U(x,s)}\le C_LR^{-\eps L}\norm g_1 .
+\end{equation}
+In the representation \(U(x,s)=\int k_\tau(x-x')V(x',s)\,dx'\), the
+contribution of the points \(x'\) with \(\abs{x-x'}>\varrho_0\) is
+\(O(R^{-\eps L})\norm g_1\), by Step~3 and the bound
+\(\abs V\lesssim\norm g_1\).  Now let \(\abs{x-x'}\le\varrho_0\).
+If \((x-c)\cdot e_0\) and \((x'-c)\cdot e_0\) are both non-negative or
+both negative, then \(\abs{\varrho(x)-\varrho(x')}\le\varrho_0\) and
+\eqref{eq:Vsmall} applies, since \(10(q+\varrho_0)-\varrho_0>5q+3R^\eps\).
+Otherwise, \(\abs{(x'-c)\cdot e_0}\le\varrho_0\), and hence
+\(\abs{(x'-y)\cdot e_0}\le\varrho_0+q\) for \(y\in Q\).  For the points
+\(y\) with \(\abs{x'-y}\ge2(\varrho_0+q)\), the directions
+\(\pm(x'-y)/\abs{x'-y}\) are outside \(\supp b_0\) and
+\(\abs{x'-y}>R^\eps\), so that \(\abs{W(x'-y,s)}\le C_LR^{-\eps L}\) by
+\eqref{eq:wave}.  For the remaining points \(y\) we have
+\(\abs{x-c}<3(\varrho_0+q)\), so that \(\abs s>7(\varrho_0+q)\) and
+\(\abs{\abs s-\abs{x'-y}}>5(\varrho_0+q)\ge5R^\eps\); again
+\(\abs{W(x'-y,s)}\le C_LR^{-\eps L}\).  This proves \eqref{eq:Usmall}.
+
+\emph{Step 6: Conclusion.}  Let \(\eta_0\in C_c^\infty((-2,2))\) be
+equal to \(1\) on \([-1,1]\), let \(\Lambda_0=10(q+\varrho_0)\), and define \(G_x\) by
+\(\widehat{G_x}(s)=R^{-1}\widehat a(s/R)U(x,s)\eta_0((s-\varrho(x))/\Lambda_0)\).
+By \eqref{eq:Usmall} and \(\int R^{-1}\abs{\widehat a(s/R)}\,ds\lesssim1\),
+the difference \(\widetilde S_{\tau,t}g(x)-G_x(t)\) is
+\(O(R^{-\eps L})\norm g_1\), and \(\widehat{G_x}\) is supported where
+\(\abs{s-\varrho(x)}\le2\Lambda_0\le40R^\eps(q+\alpha^{-1})\).  Since
+\(\eps\) and \(L\) are arbitrary, the lemma follows after replacing
+\(\eps\) by \(\eps/2\).
+\end{proof}
+
+\begin{corollary}\label{cor:locconst}
+Let \(\tau,\tau'\) be \(\alpha\)-caps as in Step~0, let
+\(\alpha^{-1}\le q\le2R\), and let \(g,g'\in L^1\) be supported in
+squares of side \(q\).  Put \(\ell_0=R^\eps q\).  For all \(x\in\RR^2\)
+and \(t_0\in\RR\),
+\[
+ \abs{\widetilde S_{\tau,t_0}g(x)\,\widetilde S_{\tau',t_0}g'(x)}
+ \le C_L\,\ell_0\int_\RR
+ \frac{\abs{\widetilde S_{\tau,t}g(x)\,\widetilde S_{\tau',t}g'(x)}}{(1+\ell_0\abs{t-t_0})^{L}}\,dt
+ +C_LR^{-L}\norm g_1\norm{g'}_1 .
+\]
+\end{corollary}
+
+\begin{proof}
+Let \(G_x\) and \(G_x'\) be the functions given by
+Lemma~\ref{lem:locconst} (with \(\eps/2\) in place of \(\eps\)).  The
+Fourier transform of the product \(G_xG_x'\) is supported in an
+interval of length at most \(\ell_0\), and hence
+\(G_xG_x'=(G_xG_x')*\phi\) for a function \(\phi\) with
+\(\abs{\phi(t)}\le C_L\ell_0(1+\ell_0\abs t)^{-L}\).  Replacing \(G_x\)
+and \(G_x'\) by \(\widetilde S_{\tau,t}g(x)\) and
+\(\widetilde S_{\tau',t}g'(x)\) introduces an error
+\(O(R^{-L})\norm g_1\norm{g'}_1\), since all four functions are
+\(O(\norm g_1)\) and \(O(\norm{g'}_1)\), respectively.
+\end{proof}
+
+\section{Merging radii}\label{sec:merge}
+
+Let \(T\) be a tube of the selection, and let \(q\ge\alpha^{-1}\) be a
+power of two.  By Lemma~\ref{lem:locconst}, the modulus of the
+contribution of a single square \(Q\in\cD_q(T)\) to \(S_{\tau,j}f\) on
+\(T\) is essentially unchanged when \(t_j\) varies by less than
+\(1/q\).  The radii \(t_j\), \(j\in J_T\), that lie in a common
+interval of length \(1/q\) can therefore be treated as a single radius,
+and the corresponding sets \(T_j\) can be combined into one set.
+Moreover, only the intervals of length \(1/q\) around the
+\(\#J_T\le2\nu\) selected radii contribute, and their total length is
+approximately \(\nu/q\).  On these intervals we estimate the \(L^2\)
+mass of the contributions of single squares by its supremum over the
+radius, which is controlled by the local energy of
+Lemma~\ref{lem:locenergy}.  The cost of this procedure is a factor
+given by the number of squares in \(\cD_q(T)\).
+
+\begin{proposition}[Merging radii]\label{prop:mergeE}
+Let \(\alpha^{-1}\le q\le2R\) be a power of \(2\), and suppose that
+\(\#\cD_q(T)\le J\) for every tube \(T\) of the selection.  Then
+\begin{equation}\label{eq:mergeE}
+ \bigl(h^2\abs F\bigr)^2\oless\nu\,\dens\cdot\frac q{R^2}\,J^2\abs E^2\,\cI_q ,
+\end{equation}
+where \(\cI_q\) is the local energy integral \eqref{eq:Iq}.  By
+\eqref{eq:nu}, the factor \(\nu\abs{T_j}/\abs T\) is bounded by a
+constant.
+\end{proposition}
+
+The factor \(J\) arises from an application of the Cauchy--Schwarz
+inequality to the sum over squares; no orthogonality between different
+squares is used.  The condition \(q\ge\alpha^{-1}\) is due to the term
+\(\alpha^{-1}\) in Lemma~\ref{lem:locconst}.  Since only pairs of points
+at distance at most \(2q\) contribute to \(\cI_q\), the estimate
+\eqref{eq:mergeE} can be applied at two different scales; this is the
+key point of Section~\ref{sec:proof}.
+
+\begin{proof}
+Fix \(T\in\TT_\tau\), and put \(f_Q=f\ind_Q\) for \(Q\in\cD_q(T)\).  The
+function \(f-\sum_{Q\in\cD_q(T)}f_Q\) vanishes almost everywhere on
+\(R^\eps T\); hence, by Lemma~\ref{lem:kernel}, for every \(\alpha\)-cap
+\(\tau'\subset\tau^*\) (including \(\tau'=\tau\)), every \(j\) and every
+\(x\in T\),
+\begin{equation}\label{eq:expand}
+ S_{\tau',j}f(x)=\sum_{Q\in\cD_q(T)}S_{\tau',j}f_Q(x)+O(R^{-L}).
+\end{equation}
+Here we have used that the kernel of \(S_{\tau',j}\) is concentrated on
+a rectangle of dimensions \(\alpha R\times R\) in the direction
+\(e(\tau')\), which makes an angle \(O(\alpha\log R)\) with \(e(\tau)\),
+and that the translates of this rectangle by points of \(T\) lie in
+\(R^{\eps/2}T\).
+
+Suppose first that \(\alpha>R^{-1/2}\).  There are \(O(\log R)\)
+possible positions of the cap \(\tau'\) in (S4) relative to \(\tau\).
+We fix one of them, and we let \(Y_j\subset T_j\) be the set of points
+at which (S4) holds with this cap \(\tau'\).  For \(Q,Q'\in\cD_q(T)\)
+we put
+\[
+ W_{Q,Q'}(x,t)=\widetilde S_{\tau,t}f_Q(x)\,\widetilde S_{\tau',t}f_{Q'}(x).
+\]
+By (S4) and \eqref{eq:expand},
+\begin{equation}\label{eq:merge1}
+ h^2\sum_{j\in J_T}\abs{Y_j}\oless\sum_{Q,Q'\in\cD_q(T)}\ \sum_{j\in J_T}
+ \int_{Y_j}\abs{W_{Q,Q'}(x,t_j)}\,dx+O(R^{-L}).
+\end{equation}
+
+\emph{Merging of radii.}  Fix \(Q,Q'\in\cD_q(T)\).  By
+Corollary~\ref{cor:locconst}, up to an error \(O(R^{-L})\), we have
+\begin{equation}\label{eq:merge2}
+ \sum_{j\in J_T}\int_{Y_j}\abs{W_{Q,Q'}(x,t_j)}\,dx
+ \lesssim\ell_0\int_\RR\int_T\abs{W_{Q,Q'}(x,t)}\,\Omega_t(x)\,dx\,dt,
+\end{equation}
+where
+\(\Omega_t=\sum_{j\in J_T}(1+\ell_0\abs{t-t_j})^{-L}\ind_{Y_j}\).
+Since the sets \(Y_j\) are pairwise disjoint and
+\(\abs{Y_j}\le\abs{T_j}\), we have
+\begin{equation}\label{eq:Omega0}
+ \norm{\Omega_t}_2^2=\sum_{j\in J_T}\frac{\abs{Y_j}}{(1+\ell_0\abs{t-t_j})^{2L}}
+ \le2\,\dens\,\abs T\,\omega_T(t),
+\end{equation}
+where \(\omega_T(t)=\sum_{j\in J_T}(1+\ell_0\abs{t-t_j})^{-2L}\).  Thus
+\(\norm{\Omega_t}_2^2\) is controlled by the number of selected radii
+near \(t\); this reflects the fact that the sets \(Y_j\) with \(t_j\)
+in a common interval of length \(1/\ell_0\) have been combined.
+
+\emph{The bilinear estimate at a fixed radius.}  For
+\(\frac18\le t\le8\), Lemma~\ref{lem:biltube}\,(i), applied to the
+functions \(\chi(\abs D)f_Q\) and \(\chi(\abs D)f_{Q'}\), where
+\(\chi(\abs D)\) denotes the operator with multiplier \(\chi(\abs\xi)\),
+gives
+\begin{equation}\label{eq:bilt}
+ \norm{\ind_TW_{Q,Q'}(\cdot,t)}_2\oless\abs T^{-1/2}
+ \norm{w_T\widetilde S_{\tau^*,t}f_Q}_2\norm{w_T\widetilde S_{\tau^*,t}f_{Q'}}_2 ,
+\end{equation}
+while \(W_{Q,Q'}(\cdot,t)=0\) for all other \(t\).  We put
+\[
+ A_T(t)=\sum_{Q\in\cD_q(T)}\norm{w_T\widetilde S_{\tau^*,t}f_Q}_2^2 .
+\]
+By the Cauchy--Schwarz inequality,
+\(\sum_{Q,Q'}\norm{w_T\widetilde S_{\tau^*,t}f_Q}_2\norm{w_T\widetilde S_{\tau^*,t}f_{Q'}}_2
+\le J\,A_T(t)\).  Combining \eqref{eq:merge1}, \eqref{eq:merge2}, the
+Cauchy--Schwarz inequality in \(x\), \eqref{eq:bilt} and
+\eqref{eq:Omega0}, we obtain
+\[
+ h^2\sum_{j\in J_T}\abs{Y_j}\oless\ell_0\Bigl(\dens\Bigr)^{1/2}J
+ \int_\RR\omega_T(t)^{1/2}A_T(t)\,dt .
+\]
+
+\emph{Energy.}  Writing \(\omega_T^{1/2}A_T=(\omega_TA_T)^{1/2}A_T^{1/2}\)
+and applying the Cauchy--Schwarz inequality in \(t\), we find
+\[
+ \int_\RR\omega_T^{1/2}A_T\,dt
+ \le\Bigl(\int_\RR\omega_T\,dt\Bigr)^{1/2}\Bigl(\sup_tA_T(t)\Bigr)^{1/2}
+ \Bigl(\int_\RR A_T\,dt\Bigr)^{1/2},
+\]
+and \(\int_\RR\omega_T\,dt\lesssim\#J_T/\ell_0\le2\nu/\ell_0\).
+Hence
+\begin{equation}\label{eq:mergeT}
+ h^2\sum_{j\in J_T}\abs{Y_j}\oless\Bigl(\ell_0\,\nu\,\dens\Bigr)^{1/2}J
+ \Bigl(\sup_tA_T(t)\Bigr)^{1/2}\Bigl(\int_\RR A_T\,dt\Bigr)^{1/2}.
+\end{equation}
+We sum over \(T\in\TT_\tau\) and over \(\tau\), apply the
+Cauchy--Schwarz inequality to the resulting sum, and use the bound
+\(\sup_tA_T\le\sum_{Q\in\cD_q(T)}\sup_t\norm{w_T\widetilde S_{\tau^*,t}f_Q}_2^2\)
+together with the two estimates of Lemma~\ref{lem:locenergy}.  This
+gives
+\[
+ h^2\sum_\tau\sum_{T\in\TT_\tau}\sum_{j\in J_T}\abs{Y_j}
+ \oless\Bigl(\ell_0\,\nu\,\dens\Bigr)^{1/2}J
+ \Bigl(\frac{\abs E\,\cI_q}R\Bigr)^{1/2}\Bigl(\frac{\abs E}R\Bigr)^{1/2}.
+\]
+Summing over the \(O(\log R)\) relative positions of \(\tau'\), using
+(S3) and \(\ell_0=R^\eps q\), and squaring, we obtain \eqref{eq:mergeE}.
+
+Finally, suppose that \(\alpha=R^{-1/2}\).  We take
+\(\tau'=\tau=\theta\), \(Y_j=T_j\) and
+\(W_{Q,Q'}(x,t)=\widetilde S_{\theta,t}f_Q(x)\,\widetilde S_{\theta,t}f_{Q'}(x)\);
+then, on \(T\),
+\[
+ \abs{S_{\theta,j}f}^2\le\sum_{Q,Q'\in\cD_q(T)}\abs{W_{Q,Q'}(\cdot,t_j)}+O(R^{-L}),
+\]
+and \eqref{eq:merge1} and \eqref{eq:merge2} hold as before.  Instead of
+\eqref{eq:bilt} and the Cauchy--Schwarz inequality in \(x\), we use the
+bounds
+\begin{gather*}
+ \sup_T\abs{W_{Q,Q'}(\cdot,t)}\lesssim\abs T^{-1}
+ \norm{w_T\widetilde S_{\theta^*,t}f_Q}_2\norm{w_T\widetilde S_{\theta^*,t}f_{Q'}}_2 ,\\
+ \norm{\Omega_t}_1\le2\,\dens\,\abs T\,\omega'_T(t),\qquad
+ \omega'_T(t)=\sum_{j\in J_T}(1+\ell_0\abs{t-t_j})^{-L},
+\end{gather*}
+the first of which follows from Lemma~\ref{lem:biltube}\,(ii).  Since
+\(\omega'_T\le2\nu\) and \(\int\omega'_T\lesssim\nu/\ell_0\), this
+yields
+\begin{align*}
+ h^2\sum_{j\in J_T}\abs{T_j}&\oless\ell_0\,\dens\,J\int_\RR\omega'_TA_T\,dt\\
+ &\le\ell_0\,\dens\,J\,(2\nu)^{1/2}\Bigl(\frac{\nu}{\ell_0}\Bigr)^{1/2}
+ \Bigl(\sup_tA_T\Bigr)^{1/2}\Bigl(\int_\RR A_T\Bigr)^{1/2},
+\end{align*}
+that is, the bound \eqref{eq:mergeT}, multiplied by the factor
+\((\nu\abs{T_j}/\abs T)^{1/2}\), which is \(\lesssim1\) by
+\eqref{eq:nu}.  The proof is completed as before.
+\end{proof}
+
+\section{Counting squares in tubes}\label{sec:incidence}
+
+\subsection{C\'ordoba's argument}
+The merging estimate deteriorates when each tube meets many squares.
+On the other hand, a large family of tubes pointing in many different
+directions cannot all meet many of the same squares.  This is
+quantified by C\'ordoba's \(L^2\) argument for the Nikodym maximal
+function in the plane \cite{Cor77}, which we present in the form
+required here.
+
+\begin{lemma}\label{lem:cordoba}
+Let \(0<w\le L\).  Let \(\{\rho_T\}_{T\in\mathcal T}\) be a finite
+family of closed rectangles of dimensions \(L\times w\), in arbitrary
+positions and with arbitrary orientations, and let \(Z_T\subset\rho_T\) be pairwise
+disjoint measurable sets.  Let \(A\subset\RR^2\) be measurable and
+\(\lambda>0\) with \(\abs{A\cap\rho_T}\ge\lambda\abs{\rho_T}\) for every
+\(T\in\mathcal T\).  Then
+\[
+ \sum_{T\in\mathcal T}\abs{Z_T}\le C\log(2L/w)\,\lambda^{-2}\abs A .
+\]
+\end{lemma}
+
+\begin{proof}
+Let \(c_T=\abs{Z_T}/\abs{\rho_T}=\abs{Z_T}/(Lw)\) and
+\(G=\sum_Tc_T\ind_{\rho_T}\).  Then
+\begin{gather*}
+ \lambda\sum_T\abs{Z_T}\le\sum_Tc_T\abs{A\cap\rho_T}=\int_AG
+ \le\abs A^{1/2}\norm G_2 ,\\
+ \norm G_2^2=\sum_Tc_T\sum_{T'}c_{T'}\abs{\rho_T\cap\rho_{T'}} .
+\end{gather*}
+We claim that for every \(T\)
+\begin{equation}\label{eq:cordobaclaim}
+ \sum_{T'}c_{T'}\abs{\rho_T\cap\rho_{T'}}\le C\log(2L/w)\,Lw .
+\end{equation}
+Then \(\norm G_2^2\le C\log(2L/w)\sum_T\abs{Z_T}\), and the lemma
+follows.
+
+To prove \eqref{eq:cordobaclaim}, fix \(T\).  For each \(T'\) with
+\(\rho_{T'}\cap\rho_T\ne\emptyset\), let \(\varphi\in[0,\pi/2]\) denote
+the angle between the long sides of \(\rho_T\) and \(\rho_{T'}\).  We
+divide these \(T'\) into classes: \(T'\) belongs to class \(0\) if
+\(\varphi<w/L\), and to class \(k\ge1\) if
+\(2^{k-1}w/L\le\varphi<2^kw/L\).  There are at most \(3+\log_2(L/w)\)
+non-empty classes.  For \(T'\) in class \(k\ge1\),
+\(\abs{\rho_T\cap\rho_{T'}}\le w^2/\sin\varphi\le\pi w^2/(2\varphi)
+\le\pi2^{-k}Lw\), and hence
+\(c_{T'}\abs{\rho_T\cap\rho_{T'}}\le\pi2^{-k}\abs{Z_{T'}}\);
+for \(T'\) in class \(0\) we use the bound
+\(c_{T'}\abs{\rho_T\cap\rho_{T'}}\le\abs{Z_{T'}}\).  On the other hand,
+in coordinates \((u,v)\) parallel and perpendicular to the long side of
+\(\rho_T\), centred at the centre of \(\rho_T\), every point \(z\) of a
+rectangle \(\rho_{T'}\) of class \(k\) that meets \(\rho_T\) at a point
+\(p\) satisfies
+\(\abs{u(z)}\le L/2+\abs{z-p}\le5L/2\) and
+\(\abs{v(z)}\le w/2+L\sin\varphi+w\le(\frac32+2^k)w\).  Hence all these
+rectangles are contained in a rectangle of area at most
+\(25\cdot2^kLw\), and since the sets \(Z_{T'}\subset\rho_{T'}\) are
+pairwise disjoint,
+\(\sum_{T'\text{ in class }k}\abs{Z_{T'}}\le25\cdot2^kLw\).
+Consequently, each class contributes at most \(25\pi Lw\) to the
+left-hand side of \eqref{eq:cordobaclaim}, which proves the claim.
+\end{proof}
+
+\begin{corollary}[Squares in tubes]\label{cor:incidence}
+Let \(1\le q\le2R\) be a power of \(2\), let \(N=N_q(E)\), and suppose
+that \(\#\cD_q(T)\ge J\ge1\) for every tube \(T\) of the selection.
+Then
+\begin{equation}\label{eq:incidence}
+ \abs F\oless R^2\Bigl(\frac{\max\{\alpha R,q\}}q\Bigr)^2\frac N{J^2}.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+For \(T\in\TT_\tau\), let \(\rho_T\) be the rectangle concentric with
+\(T\), with long side parallel to \(e(\tau)\), of dimensions
+\(L\times w\), where \(L=10R^{1+\eps}\) and \(w=R^\eps\alpha R+4q\).
+Since \(\alpha R\le R\) and \(q\le2R\), we have \(w\le9R^{1+\eps}<L\).
+Every \(Q\in\cD_q(T)\) meets \(R^\eps T\) and has diameter less than
+\(2q\); hence \(Q\subset\rho_T\).  Let \(A\) be the union of the squares
+of \(\cD_q\) occupied by \(E\).  Then \(\abs A=Nq^2\) and
+\(\abs{A\cap\rho_T}\ge Jq^2=\lambda\abs{\rho_T}\) with
+\(\lambda=Jq^2/(Lw)\).  Let \(Z_T=\bigcup_{j\in J_T}T_j\subset T\subset\rho_T\).
+These sets are pairwise disjoint, for all caps \(\tau\) and all
+\(T\in\TT_\tau\).  By Lemma~\ref{lem:cordoba} and (S3), we obtain
+\[
+ \abs F\oless\sum_T\abs{Z_T}\lesssim(\log R)\,\frac{(Lw)^2}{J^2q^4}\,Nq^2 ,
+\]
+and the corollary follows since
+\(Lw\le50R^{1+2\eps}\max\{\alpha R,q\}\).
+\end{proof}
+
+\subsection{Proof of Proposition~\ref{prop:piece}}\label{sec:proof}
+Let \(E\subset3B_R\) be a set with the property \eqref{eq:uniform} for
+a fixed integer \(m\ge2\), write \(N_i=N_i(E)\), and let \(f\), \(h\),
+\(F_j\) and \(F\) be as in Proposition~\ref{prop:piece}.  By
+Section~\ref{sec:trivial}, we may assume that \(h\), \(\abs E\) and
+\(\abs F\) lie between fixed powers of \(R\).  We fix a selection; in
+particular, the parameter \(\alpha\) is fixed.  Every tube \(T\) of the
+selection satisfies \(\#\cD_q(T)\ge1\) for every \(q\).  Otherwise
+\(f\) would vanish almost everywhere on \(R^\eps T\), which would
+imply \(S_{\tau,j}f=O(R^{-L})\) on \(T\), in contradiction with (S4).
+
+\emph{The local energy integral.}  Let
+\(\Phi(s)=(1+s)^{-1/2}+\min\{1,(\alpha s)^{-1}\}\) denote the integrand
+in \eqref{eq:Iq}.  This function is decreasing, \(\Phi\le2\), and
+\(\Phi(r_{l-1})\le2R^{1/m}\Phi(r_l)\) for \(1\le l\le m\).  We claim
+that
+\begin{equation}\label{eq:shells}
+ \cI_{r_i}\le C_mR^{1/m}\abs E\max_{0\le l\le i}\frac{\Phi(r_l)}{N_l},
+ \qquad0\le i\le m .
+\end{equation}
+Indeed, for \(y\in\RR^2\) we decompose \(E\cap B(y,2r_i)\) into the part
+in the ball \(\abs{y-z}<r_0=1\), the parts in the shells
+\(r_{l-1}\le\abs{y-z}<r_l\), \(1\le l\le i\), and the remaining part,
+which is contained in at most \(25\) squares of \(\cD_{r_i}\).  By
+\eqref{eq:Uball} and \eqref{eq:uniform}, these parts have measure at
+most \(C_m\abs E/N_0\), \(C_m\abs E/N_l\) and \(C_m\abs E/N_i\),
+respectively, and on them the integrand is bounded by
+\(2\le2\Phi(r_0)\), by \(\Phi(r_{l-1})\le2R^{1/m}\Phi(r_l)\) and by
+\(\Phi(r_i)\), respectively.
+
+\emph{The dominant distance.}  Let \(k\) be the smallest index with
+\(r_k\ge\alpha R\), and put \(\bar r=r_k\); then
+\(\bar r\le2R^{1/m}\alpha R\).  Let \(i_0\) be the smallest index with
+\(r_{i_0}\ge\alpha^{-1}\); since \(\alpha^{-1}\le\alpha R\), we have
+\(i_0\le k\).  If \(i_0\ge1\), then \(\Phi(r_l)/N_l\le2/N_{i_0-1}\) for
+\(l<i_0\), by \eqref{eq:Nmono}, whereas
+\(\Phi(r_{i_0})/N_{i_0}\ge(2R^{1/m}N_{i_0-1})^{-1}\), because
+\(\alpha r_{i_0}\le2R^{1/m}\alpha r_{i_0-1}<2R^{1/m}\) and
+\(N_{i_0}\le N_{i_0-1}\).  Consequently, for \(i_0\le i\le k\), the
+maximum in \eqref{eq:shells} is at most \(4R^{1/m}\) times the maximum
+of \(\Phi(r_l)/N_l\) over \(i_0\le l\le k\).  Let \(r=r_{i_*}\),
+\(i_0\le i_*\le k\), be a scale at which the latter maximum is attained,
+and write \(N_r=N_{i_*}\) and \(N_{\bar r}=N_k\).  Then
+\(\alpha^{-1}\le r\le\bar r\), and
+\begin{equation}\label{eq:IqB}
+ \cI_r+\cI_{\bar r}\le C_mR^{2/m}\,\frac{\Phi(r)}{N_r}\,\abs E .
+\end{equation}
+
+\emph{Two scales.}  Since \(1\le\#\cD_{\bar r}(T)\le R^C\), the number
+\(\#\cD_{\bar r}(T)\) lies in one of \(O(\log R)\) dyadic intervals.
+Refining the selection as described in Section~\ref{sec:selection}, we
+may therefore assume that \(J\le\#\cD_{\bar r}(T)<2J\) for every tube
+\(T\) and some \(J\ge1\).  Every square \(Q\in\cD_r(T)\) is contained
+in a square of \(\cD_{\bar r}(T)\), and hence, by
+\eqref{eq:children},
+\[
+ \#\cD_r(T)\le4^{m+1}\frac{N_r}{N_{\bar r}}\,\#\cD_{\bar r}(T)
+ \le2\cdot4^{m+1}\frac{N_r}{N_{\bar r}}\,J
+\]
+for every tube of the refined selection.  Applying
+Proposition~\ref{prop:mergeE} at the scales \(q=\bar r\) and \(q=r\),
+together with \eqref{eq:nu} and \eqref{eq:IqB}, we obtain
+\begin{align}
+ \bigl(h^2\abs F\bigr)^2&\oless R^{2/m}\,\frac{\bar r\,J^2}{R^2}\,
+ \frac{\Phi(r)}{N_r}\,\abs E^3,\label{eq:B1}\\
+ \bigl(h^2\abs F\bigr)^2&\oless R^{2/m}\,\frac{r\,J^2}{R^2}
+ \Bigl(\frac{N_r}{N_{\bar r}}\Bigr)^2\frac{\Phi(r)}{N_r}\,\abs E^3 .\label{eq:B2}
+\end{align}
+By Corollary~\ref{cor:incidence} at the scale \(q=\bar r\), and since
+\(\max\{\alpha R,\bar r\}=\bar r\), we have
+\begin{equation}\label{eq:B3}
+ \abs F\oless R^2\,\frac{N_{\bar r}}{J^2}.
+\end{equation}
+In the product of \eqref{eq:B1}, \eqref{eq:B2} and the square of
+\eqref{eq:B3}, the quantities \(J\), \(N_r\) and \(N_{\bar r}\) cancel,
+and we obtain
+\[
+ h^8\abs F^6\oless R^{4/m}\,\bar r\,r\,\Phi(r)^2\abs E^6 .
+\]
+Since \(r\ge\alpha^{-1}\ge1\), we have
+\(\Phi(r)\le r^{-1/2}+(\alpha r)^{-1}\), and hence
+\(r\Phi(r)^2\le2+2(\alpha^2r)^{-1}\le4\alpha^{-1}\).  Together with
+\(\bar r\le2R^{1/m}\alpha R\), this gives
+\(h^8\abs F^6\oless R^{1+5/m}\abs E^6\), that is,
+\(h^4\abs F^3\oless R^{1/2+3/m}\abs E^3\).  This proves
+Proposition~\ref{prop:piece}.  By Section~\ref{sec:reductions}, it also
+completes the proofs of Proposition~\ref{prop:discrete} and
+Theorem~\ref{thm:local}.  \qed
+
+\section{From the local estimate to Theorem~\ref{thm:global}}\label{sec:global}
+
+In this section we deduce Theorem~\ref{thm:global} from
+Theorem~\ref{thm:local}, following \cite{Tao98,LW20,LW26}.  The main
+points are the passage from restricted weak type estimates to strong
+type estimates on \(B_R\), and the uniformity of all bounds with
+respect to the bump function \(a\).
+
+\subsection{Strong type estimates on balls}
+
+\begin{proposition}\label{prop:strong}
+Let \(1\le p\le2\), where \(\Lambda(1)=\frac12\) is given by
+\eqref{eq:Lambda} with \(p=1\), and let \(a\) be supported in
+\([-1,1]\).  For every \(f\in L^p\) supported in
+\(3B_R\),
+\begin{equation}\label{eq:strong}
+ \norm{S^*_Rf}_{L^p(B_R)}\oless R^{\Lambda(p)}\norm f_p .
+\end{equation}
+The constants depend on \(a\) only through finitely many of the norms
+\(\norm{a^{(k)}}_\infty\).  The same bound holds when the supremum in
+\(S^*_R\) is taken over \(\frac12\le t\le3\).
+\end{proposition}
+
+\begin{proof}
+\emph{The exponent \(4/3\).}  Let \(\norm f_{4/3}=1\).  We write
+\(f=f_{\rm small}+\sum_kf_k+f_{\rm large}\), where
+\(f_k=f\ind_{\{2^k\le\abs f<2^{k+1}\}}\) for the \(O(\log R)\) integers
+\(k\) with \(R^{-20}\le2^k\le R^{20}\), \(f_{\rm small}\) is the part
+where \(\abs f<2R^{-20}\) not covered by these \(f_k\), and
+\(f_{\rm large}\) is the part where \(\abs f>R^{20}\) not covered by
+them.  Since \(\abs{f_k}\le2^{k+1}\ind_{E_k}\) with
+\(E_k=\{\abs f\ge2^k\}\) and \(2^k\abs{E_k}^{3/4}\le1\),
+Theorem~\ref{thm:local} yields
+\(\norm{S^*_Rf_k}_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  Since the
+quasi-norm of \(L^{4/3,\infty}\) is equivalent to a norm, the function
+\(G=\sum_kS^*_Rf_k\) satisfies
+\(\norm G_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  By \eqref{eq:kernel0},
+\(\norm{S^*_Rg}_\infty\lesssim R^{-1}\norm g_1\).  Hence
+\(G\lesssim R^{-1}\norm f_1\lesssim R^{-1/2}\), and
+\(S^*_R(f_{\rm small}+f_{\rm large})\le R^{-7}\) on \(B_R\), because
+\(\norm{f_{\rm small}}_1\lesssim R^{-18}\) and
+\(\norm{f_{\rm large}}_1\le R^{-20/3}\).  Consequently, only the
+heights of \(G\) between \(R^{-10}\) and \(CR^{-1/2}\) are relevant on
+\(B_R\), and
+\[
+ \int_{B_R}G^{4/3}\le\abs{B_R}R^{-40/3}
+ +C(\log R)\sup_{s>0}s^{4/3}\abs{\{x\in B_R:G(x)>s\}}\oless R^{1/6}.
+\]
+Since \(S^*_Rf\le G+R^{-7}\), this proves \eqref{eq:strong} for
+\(p=4/3\), because \(\Lambda(\frac43)=\frac18\).
+
+\emph{The exponents \(1\), \(5/3\) and \(2\).}  By \eqref{eq:kernel0},
+\[
+ \norm{S^*_Rf}_{L^1(B_R)}\lesssim R^{-1}\int_{\abs z\le4R}\abs z^{-1/2}dz\,\norm f_1\lesssim R^{1/2}\norm f_1 .
+\]
+For \(5/3\le p\le2\), the estimate \eqref{eq:strong} with
+\(\Lambda(p)=0\) is \cite[Theorem~1.4]{LW26}.
+
+\emph{Interpolation.}  For a measurable function
+\(t\colon B_R\to[1,2]\), the operator \(f\mapsto S_{t(x),R}f(x)\) is
+linear, and the bounds above hold for it uniformly in \(t(\cdot)\).
+The Riesz--Thorin theorem yields \eqref{eq:strong} for these operators
+for every \(p\) between two consecutive exponents among
+\(1,\frac43,\frac53,2\), with the exponent of \(R\) interpolated
+linearly in \(1/p\); the resulting exponent is \(\Lambda(p)\).  Taking
+the supremum over all such functions \(t(\cdot)\), we obtain
+\eqref{eq:strong}.
+
+\emph{Other radii.}  For \(s_0>0\) we have
+\(S_{t,R}f(x)=S_{t/s_0,Rs_0}[f(\cdot/s_0)](s_0x)\).  Hence the supremum
+over \(s_0\le t\le2s_0\) is controlled by \(S^*_{Rs_0}\) on the ball
+\(s_0B_R\), and the interval \([\frac12,3]\) is covered by three such
+intervals.
+\end{proof}
+
+\subsection{Tao's reduction}
+Let \(K^\lambda\) be the kernel of \(T^\lambda_1\), so that
+\(T^\lambda_tf=K^\lambda_t*f\) with \(K^\lambda_t(x)=t^2K^\lambda(tx)\).
+Let \(1=\sum_{k\ge0}\psi_k\) be a radial partition of unity with
+\(\psi_k(x)=\psi(2^{-k}x)\) for \(k\ge1\), where \(\psi\) is supported
+in \(\{\frac12<\abs x<2\}\).  The term \(k=0\) is controlled by the
+Hardy--Littlewood maximal function.  For \(k\ge1\) and \(R=2^k\) we
+define the radial function \(m_R\) by
+\[
+ \widehat{K^\lambda\psi_k}(\xi)=R^{-\lambda}m_R(\abs\xi),
+ \qquad\text{so that}\qquad
+ (K^\lambda\psi_k)_t*f=R^{-\lambda}\,m_R(\abs D/t)f ,
+\]
+where \(m_R(\abs D/t)\) is the operator with multiplier
+\(m_R(\abs\xi/t)\).  Its kernel is supported in
+\(\{\abs z\le2R/t\}\).  Since
+\(m_R(\abs\xi)=(2\pi)^{-2}R^\lambda\bigl((1-\abs\cdot^2)_+^\lambda*\widehat{\psi_k}\bigr)(\xi)\),
+\(\widehat{\psi_k}(\xi)=R^2\widehat\psi(R\xi)\), all moments of
+\(\widehat\psi\) vanish, and the derivatives of order \(i\) of
+\((1-\abs\xi^2)^\lambda_+\) are \(O(\abs{1-\abs\xi}^{\lambda-i})\), one
+obtains
+\begin{equation}\label{eq:mR}
+ \bigl\lvert\partial_\xi^\beta\bigl[m_R(\abs\xi)\bigr]\bigr\rvert
+ \le C_{\beta,L}\,R^{\abs\beta}\,(1+R\abs{1-\abs\xi})^{-L},\qquad\xi\in\RR^2 .
+\end{equation}
+Thus \(m_R(\abs\xi/t)\) is a bump function adapted to the annulus of
+radius \(t\) and width \(R^{-1}\), with rapidly decaying tails; this is
+a precise version of \cite[(3.5)]{LW26}.
+
+\begin{proposition}[Tao]\label{prop:tao}
+Let \(1<p<2\) and \(\lambda>\lambda_0\ge0\).  Suppose that for every
+\(R=2^k\), \(k\ge1\), and every \(f\in L^p\) supported in \(3B_R\),
+\begin{equation}\label{eq:taohyp}
+ \Bigl\lVert\sup_{1\le t\le2}\abs{m_R(\abs D/t)f}\Bigr\rVert_{L^p(B_R)}
+ \oless R^{\lambda_0}\norm f_p .
+\end{equation}
+Then \(T^\lambda_*\) is of weak type \((p,p)\).
+\end{proposition}
+
+Proposition~\ref{prop:tao} is due to Tao \cite{Tao98}; see also
+\cite[Section~4]{Tao02}.  A detailed proof is given in the appendix of
+\cite{LW20}.  There, the hypothesis \cite[(2.11)]{LW20} is formulated
+for operators with kernels \(R^{-3/2}e^{it\abs{x-y}}a(x,y,t)\), where
+\(a\) is smooth and supported in the region where \(\abs{x-y}\sim R\),
+\(\abs x,\abs y\lesssim R\) and \(t\sim1\).  By the asymptotic
+expansion of \(K^\lambda\) \cite[Chapter~IX]{Ste93}, the operators
+\(m_R(\abs D/t)\), restricted to such \(x\) and \(y\), are sums of two
+operators of this form (one of them with \(e^{-it\abs{x-y}}\) in place
+of \(e^{it\abs{x-y}}\)).  The argument yields a weak type bound
+\(C_\eps R^{\lambda_0+\eps}\) for the operator
+\(f\mapsto\sup_{t>0}\abs{m_R(\abs D/t)f}\), and the sum over
+\(R=2^k\) converges because of the factor \(R^{-\lambda}\).
+
+\begin{lemma}\label{lem:transfer}
+For \(1\le p\le2\) the hypothesis \eqref{eq:taohyp} holds with
+\(\lambda_0=\Lambda(p)\).
+\end{lemma}
+
+\begin{proof}
+Let \(\eta\in C_c^\infty((\frac78,\frac98))\) be equal to \(1\) near
+\(1\).  By \eqref{eq:mR} the multiplier
+\(m_R(\abs\xi/t)(1-\eta(\abs\xi/t))\) and its derivatives of order at
+most \(3\) are \(O(R^{-L}(1+\abs\xi)^{-L})\), uniformly in
+\(1\le t\le2\).  Hence its kernel is \(O(R^{-L}(1+\abs z)^{-3})\), and,
+by Young's inequality, the corresponding part of the maximal operator
+is bounded on \(L^p\) with norm \(O(R^{-L})\).
+
+For the main part we put \(u=R(t-\abs\xi)\), so that
+\(\abs\xi/t=1-u/(Rt)\), and we define
+\[
+ b_R(u,t)=(m_R\eta)\Bigl(1-\frac u{Rt}\Bigr),\qquad u\in\RR,\ \tfrac34\le t\le\tfrac52 .
+\]
+This function vanishes for \(\abs u>5R/16\), and, by \eqref{eq:mR},
+\(\abs{\partial_u^i\partial_t^lb_R(u,t)}\le C_{i,l,L}(1+\abs u)^{-L}\),
+uniformly in \(R\).  Let \(\sum_{\ell\in\ZZ}\phi(u-\ell)=1\) be a
+partition of unity with \(\phi\in C_c^\infty((-1,1))\), and let
+\(\chi_0\in C_c^\infty((\frac34,\frac52))\) be equal to \(1\) on
+\([1,2]\).  Expanding in a Fourier series in \(t\) on \([0,4]\), we
+write
+\[
+ \chi_0(t)\,\phi(v)\,b_R(v+\ell,t)=\sum_{q\in\ZZ}a_{q,\ell}(v)\,e^{i\pi qt/2},
+ \qquad\norm{a_{q,\ell}^{(i)}}_\infty\le C_{i,L}(1+\abs q+\abs\ell)^{-L},
+\]
+where the functions \(a_{q,\ell}\) are supported in \([-1,1]\) and
+vanish for \(\abs\ell>5R/16+1\).  For \(1\le t\le2\) we therefore have
+\[
+ (m_R\eta)(\abs\xi/t)=\sum_{\ell}\phi(u-\ell)b_R(u,t)
+ =\sum_{q,\ell}e^{i\pi qt/2}\,a_{q,\ell}\Bigl(R\bigl(t-\tfrac\ell R-\abs\xi\bigr)\Bigr).
+\]
+Each term is a multiplier of the form \eqref{eq:annulus} with the bump
+\(a_{q,\ell}\) and the radius \(t-\ell/R\in[\frac12,3]\), times a
+factor of modulus one.  Hence Proposition~\ref{prop:strong}, applied
+with the bump functions \(a_{q,\ell}\), yields
+\[
+ \Bigl\lVert\sup_{1\le t\le2}\abs{(m_R\eta)(\abs D/t)f}\Bigr\rVert_{L^p(B_R)}
+ \oless\sum_{q,\ell}(1+\abs q+\abs\ell)^{-L}R^{\Lambda(p)}\norm f_p
+ \lesssim R^{\Lambda(p)}\norm f_p .\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+Let \(1<p<2\) and \(\lambda>\Lambda(p)\).  Since \(\Lambda\) is
+continuous, there are exponents \(1<p_1<p<p_2<2\) such that
+\(\lambda>\Lambda(p_1)\) and \(\lambda>\Lambda(p_2)\).  By
+Lemma~\ref{lem:transfer} and Proposition~\ref{prop:tao}, the operator
+\(T^\lambda_*\) is of weak types \((p_1,p_1)\) and \((p_2,p_2)\).  Since
+\(T^\lambda_*\) is sublinear, the Marcinkiewicz interpolation theorem
+implies that it is bounded on \(L^p\).  The case \(p=2\),
+\(\lambda>0\), is contained in \cite[Theorem~1.3]{LW26}.  Finally, the
+inequality \(\frac3{2p}-1\ge\frac5{6p}-\frac12\) holds if and only if
+\(1/p\ge3/4\); hence \(\Lambda(p)=\frac3{2p}-1\) for \(1<p\le4/3\).
+\end{proof}
+
+\begin{thebibliography}{99}
+\bibitem{Car83} A.~Carbery, The boundedness of the maximal
+Bochner--Riesz operator on \(L^4(\mathbb R^2)\), \emph{Duke Math. J.}
+\textbf{50} (1983), no.~2, 409--416.
+
+\bibitem{Cor77} A.~C\'ordoba, The Kakeya maximal function and the
+spherical summation multipliers, \emph{Amer. J. Math.} \textbf{99}
+(1977), no.~1, 1--22.
+
+\bibitem{GW} S.~Gan and S.~Wu, A weighted decoupling inequality and
+its application to the maximal Bochner--Riesz problem,
+\emph{J. Funct. Anal.} \textbf{289} (2025), no.~3, Paper No.~110943.
+
+\bibitem{Kim} J.~Kim, Weighted decoupling estimates and the
+Bochner--Riesz means, \emph{Forum Math. Sigma} \textbf{13} (2025),
+e167.
+
+\bibitem{LW20} X.~Li and S.~Wu, New estimates of the maximal
+Bochner--Riesz operator in the plane, \emph{Math. Ann.} \textbf{378}
+(2020), 873--890.
+
+\bibitem{LW26} X.~Li and S.~Wu, On almost everywhere convergence of
+planar Bochner--Riesz means,
+\href{https://arxiv.org/abs/2407.20887}{arXiv:2407.20887}.
+
+\bibitem{Ste58} E.~M.~Stein, Localization and summability of multiple
+Fourier series, \emph{Acta Math.} \textbf{100} (1958), 93--147.
+
+\bibitem{Ste93} E.~M.~Stein, \emph{Harmonic analysis: real-variable
+methods, orthogonality, and oscillatory integrals}, Princeton
+Mathematical Series~43, Princeton University Press, 1993.
+
+\bibitem{Tao98} T.~Tao, The weak-type endpoint Bochner--Riesz
+conjecture and related topics, \emph{Indiana Univ. Math. J.}
+\textbf{47} (1998), no.~3, 1097--1124.
+
+\bibitem{Tao02} T.~Tao, On the maximal Bochner--Riesz conjecture in
+the plane for \(p<2\), \emph{Trans. Amer. Math. Soc.} \textbf{354}
+(2002), no.~5, 1947--1959.
+\end{thebibliography}
+\end{document}

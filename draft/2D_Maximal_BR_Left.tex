@@ -182,14 +182,14 @@ right-hand side is at most $R^{O(\delta)}|E|^5$. This is the numerology of
 the exponent $8/5$.
 
 \subsection*{Organization of the paper}
-Section \ref{sec:prelim} collects the tools from \cite{GW}, proves the
-transverse test and states Proposition \ref{prop:discrete}, to which
-Theorem \ref{thm:local} is reduced. Section \ref{sec:tubes} sets up the
+In Section \ref{sec:prelim} we deduce Theorem \ref{thm:BR} from Theorem
+\ref{thm:local}, reduce Theorem \ref{thm:local} to Proposition
+\ref{prop:discrete}, collect the tools from \cite{GW} and prove the
+transverse test. Section \ref{sec:tubes} sets up the
 tubes and the incidence graph. The two-ends decomposition is proved in
 Section \ref{sec:geometry}, and the weighted fourth moment estimate in
 Section \ref{sec:fourth}. Proposition \ref{prop:discrete} is proved in
-Section \ref{sec:proof}, and Theorems \ref{thm:BR} and \ref{thm:local} are
-deduced from it in Section \ref{sec:conclusion}.
+Section \ref{sec:proof}.
 
 \subsection*{Notation}
 We follow \cite{LW,GW}. We write $A\lesssim B$ if $A\le CB$ for a constant
@@ -216,12 +216,208 @@ inequalities and elaborate regularity machinery. GPT-6.2 Astra was used to
 carry out the involved interpolation calculations, and Claude Fable 5.2 was
 responsible for organizing the manuscript and editing its language.
 
-\section{Preliminaries}\label{sec:prelim}
+\section{Reductions and preliminaries}\label{sec:prelim}
 
-\subsection{Caps and angular pieces}
+In this section we deduce Theorem \ref{thm:BR} from Theorem
+\ref{thm:local}, we reduce Theorem \ref{thm:local} to an estimate for
+finitely many radii (Proposition \ref{prop:discrete}), and we collect the
+tools used in the proof of that estimate.
+
+\subsection{Tao's reduction}\label{sec:tao}
+We use the reduction of $T^\lambda_*$ to the operators $S^*_R$ due to Tao
+\cite{Tao98}, in the form given in \cite[Section 2.1]{GW}. Let $K^\lambda$
+be the kernel of $T^\lambda_1$. For $R=2^k$, $k\ge1$, let
+$R^{-\lambda}m_R(|\xi|)$ be the Fourier transform of the smooth truncation
+of $K^\lambda$ to the annulus $\{\frac12R<|x|<2R\}$, and let $m_R(|D|/t)$
+be the operator with multiplier $m_R(|\xi|/t)$. Then $T^\lambda_*f$ is
+bounded by the sum of the Hardy--Littlewood maximal function of $f$ and of
+the functions $R^{-\lambda}\sup_{t>0}|m_R(|D|/t)f|$, $R=2^k$.
+
+\begin{proposition}[{\cite{Tao98}; see \cite[Proposition 2.1]{GW}}]\label{prop:tao}
+Let $1<p<2$ and $\lambda>\lambda_0\ge0$. Suppose that for every $R=2^k$,
+$k\ge1$, and every $f\in L^p$ supported in $3B_R$,
+\begin{equation}\label{taohyp}
+ \Bigl\|\sup_{1\le t\le2}|m_R(|D|/t)f|\Bigr\|_{L^p(B_R)}
+ \lessapprox R^{\lambda_0}\|f\|_p .
+\end{equation}
+Then $T^\lambda_*$ is of weak type $(p,p)$.
+\end{proposition}
+
+\begin{lemma}[{\cite[Lemma 2.2]{GW}}]\label{lem:transfer}
+Let $1\le p\le2$ and $\lambda_0\ge0$. Suppose that for every $R\ge2$, every
+smooth function $a$ supported in $[-1,1]$ and every $f\in L^p$ supported in
+$3B_R$,
+\begin{equation}\label{wide}
+ \Bigl\|\sup_{1/2\le t\le3}|S_{t,R}f|\Bigr\|_{L^p(B_R)}
+ \lessapprox R^{\lambda_0}\|f\|_p ,
+\end{equation}
+where the constants depend on $a$ only through finitely many of the norms
+$\|a^{(k)}\|_\infty$. Then \eqref{taohyp} holds.
+\end{lemma}
+
+\subsection{Strong type estimates on balls}\label{sec:strong}
+For $1\le p\le2$ let
+\[
+ \Lambda(p)=\max\Bigl\{0,\ \frac4{3p}-\frac56\Bigr\} .
+\]
+Thus $\Lambda(1)=\frac12$, $\Lambda$ vanishes on $[\frac85,2]$, and
+$\Lambda$ is linear in $1/p$ on $[1,\frac85]$. Let $a$ be a smooth function
+supported in $[-2,2]$. By \cite[(2.4)]{GW}, the kernel $K_{t,R}$ of
+$S_{t,R}$ satisfies
+\begin{equation}\label{kernel0}
+ \sup_{1/2\le t\le3}|K_{t,R}(z)|\lesssim R^{-1}(1+|z|)^{-1/2} .
+\end{equation}
+
+\begin{proposition}\label{prop:strong}
+Let $1\le p\le2$ and let $a$ be supported in $[-1,1]$. For every $f\in L^p$
+supported in $3B_R$,
+\begin{equation}\label{strong}
+ \|S^*_Rf\|_{L^p(B_R)}\lessapprox R^{\Lambda(p)}\|f\|_p .
+\end{equation}
+The constants depend on $a$ only through finitely many of the norms
+$\|a^{(k)}\|_\infty$. The same bound holds when the supremum in $S^*_R$ is
+taken over $\frac12\le t\le3$; thus \eqref{wide} holds with
+$\lambda_0=\Lambda(p)$.
+\end{proposition}
+
+\begin{proof}
+\emph{The exponent $8/5$.} Let $\|f\|_{8/5}=1$. We write
+$f=f^{\mathrm{lo}}+\sum_kf_k+f^{\mathrm{hi}}$, where $f_k$ is the part of
+$f$ on the set where $2^k\le|f|<2^{k+1}$, for the $O(\log R)$ integers $k$
+with $R^{-20}\le2^k\le R^{20}$, and $f^{\mathrm{lo}}$ and
+$f^{\mathrm{hi}}$ are the parts where $|f|$ is smaller, respectively
+larger. Let $E_k=\{|f|\ge2^k\}$. Then $|f_k|\le2^{k+1}\one_{E_k}$ and
+$2^k|E_k|^{5/8}\le1$, so Theorem \ref{thm:local} gives
+$\|S^*_Rf_k\|_{L^{8/5,\infty}(B_R)}\lessapprox1$. Since the quasi-norm of
+$L^{8/5,\infty}$ is equivalent to a norm, the function
+$G=\sum_kS^*_Rf_k$ satisfies $\|G\|_{L^{8/5,\infty}(B_R)}\lessapprox1$. By
+\eqref{kernel0}, $\|S^*_Rg\|_\infty\lesssim R^{-1}\|g\|_1$. Hence
+$G\lesssim R^{-1}\|f\|_1\lesssim R^{-1/4}$, and
+$S^*_R(f^{\mathrm{lo}}+f^{\mathrm{hi}})\lesssim R^{-13}$, because
+$\|f^{\mathrm{lo}}\|_1\lesssim R^{-18}$ and
+$\|f^{\mathrm{hi}}\|_1\le R^{-12}$. Consequently only the heights of $G$
+between $R^{-10}$ and $O(R^{-1/4})$ are relevant on $B_R$, and
+\[
+ \int_{B_R}G^{8/5}\le|B_R|\,R^{-16}
+ +C(\log R)\sup_{h>0}h^{8/5}|\{x\in B_R:G(x)>h\}|\lessapprox1 .
+\]
+Since $S^*_Rf\le G+O(R^{-13})$, this proves \eqref{strong} for $p=8/5$,
+because $\Lambda(\frac85)=0$.
+
+\emph{The exponents $1$ and $2$.} By \eqref{kernel0}, since $|x-y|\le4R$
+for $x\in B_R$ and $y\in3B_R$,
+\[
+ \|S^*_Rf\|_{L^1(B_R)}\lesssim\|f\|_1\int_{|z|\le4R}R^{-1}(1+|z|)^{-1/2}\,dz
+ \lesssim R^{1/2}\|f\|_1 .
+\]
+For $p=2$ we recall the classical argument. For every $x$,
+\[
+ \sup_{1/2\le t\le3}|S_{t,R}f(x)|^2\le|S_{1/2,R}f(x)|^2
+ +2\int_{1/2}^3|S_{t,R}f(x)|\,|\partial_tS_{t,R}f(x)|\,dt ,
+\]
+and by Plancherel's theorem the $L^2$ norms in $(x,t)$ of $S_{t,R}f$ and
+$\partial_tS_{t,R}f$ are $O(R^{-1/2}\|f\|_2)$ and $O(R^{1/2}\|f\|_2)$,
+respectively. Hence $\|S^*_Rf\|_2\lesssim\|f\|_2$.
+
+\emph{Interpolation.} For a measurable function $t\colon B_R\to[1,2]$, the
+operator $f\mapsto S_{t(x),R}f(x)$ is linear, and the bounds above hold for
+it uniformly in $t(\cdot)$. The Riesz--Thorin theorem, applied between the
+exponents $1$ and $\frac85$ and between $\frac85$ and $2$, yields
+\eqref{strong} for these operators, with the exponent of $R$ interpolated
+linearly in $1/p$; the resulting exponent is $\Lambda(p)$. Taking the
+supremum over all such functions $t(\cdot)$, we obtain \eqref{strong}.
+
+\emph{Other radii.} For $c>0$ we have
+$S_{t,R}f(x)=S_{t/c,cR}[f(\cdot/c)](cx)$. Hence the supremum over
+$c\le t\le2c$ is controlled by $S^*_{cR}$ on a ball of radius $cR$, and the
+interval $[\frac12,3]$ is covered by three such intervals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:BR}]
+Let $\frac85\le p<2$ and $\lambda>0$. Since $\Lambda$ is continuous and
+$\Lambda(p)=0$, there are exponents $1<p_1<p<p_2<2$ such that
+$\Lambda(p_1)<\lambda$ and $\Lambda(p_2)=0$. By Proposition
+\ref{prop:strong}, Lemma \ref{lem:transfer} and Proposition \ref{prop:tao},
+the operator $T^\lambda_*$ is of weak types $(p_1,p_1)$ and $(p_2,p_2)$.
+Since $T^\lambda_*$ is sublinear, the Marcinkiewicz interpolation theorem
+implies that it is bounded on $L^p$. The case $p=2$ is due to Stein
+\cite{Ste58}. The almost everywhere convergence follows from the maximal
+estimate by the usual density argument.
+\end{proof}
+
+The rest of the paper is devoted to the proof of Theorem \ref{thm:local}.
+
+\subsection{The restricted estimate}\label{sec:restricted}
 From now on $a$ denotes a smooth function supported in $[-2,2]$, and all
 constants depend on $a$ only through finitely many of the norms
-$\|a^{(k)}\|_\infty$. A $\rho$-cap is an arc $\tau\subset S^1$ of length
+$\|a^{(k)}\|_\infty$. Let $\{t_j\}$ be a family of $R^{-1}$-separated
+points of $[1,2]$, and let $S_j=S_{t_j,R}$.
+
+\begin{proposition}\label{prop:discrete}
+Let $E\subset3B_R$ be measurable, $|f|\le\one_E$ and $h>0$. Let
+$F_j\subset B_R$ be pairwise disjoint measurable sets such that $|S_jf|>h$
+on $F_j$, and put $F=\bigcup_jF_j$. Then
+\begin{equation}\label{target}
+ h^8|F|^5\lessapprox|E|^5 .
+\end{equation}
+\end{proposition}
+
+\begin{proof}[Proof that Proposition \ref{prop:discrete} implies Theorem
+\ref{thm:local}]
+Let $a$ be supported in $[-1,1]$ and
+$t_j=1+j/R$, $0\le j\le R$. For $t\in[1,2]$ choose $j$ with
+$|t-t_j|\le R^{-1}$. By the fundamental theorem of calculus,
+\[
+ a\bigl(R(t-|\xi|)\bigr)=a\bigl(R(t_j-|\xi|)\bigr)
+ +\int_0^{R(t-t_j)}a'\bigl(R(t_j-|\xi|)+v\bigr)\,dv ,
+\]
+and therefore
+\[
+ S^*_Rf\le\max_j|S_jf|+\int_{-1}^1\max_j|S^{(v)}_jf|\,dv ,
+\]
+where $S^{(v)}_j$ is defined like $S_j$ with the function $a'(\cdot+v)$ in
+place of $a$. These functions are supported in $[-2,2]$, and their
+derivatives are bounded uniformly in $v$. Given one of them and $h>0$, let
+$F_j$ be the set of points $x\in B_R$ such that $|S_jf(x)|>h$ and $j$ is the
+smallest index with this property. These sets are pairwise disjoint, and
+their union is $\{x\in B_R:\max_j|S_jf(x)|>h\}$. Hence Proposition
+\ref{prop:discrete} gives
+$\|\max_j|S_jf|\|_{L^{8/5,\infty}(B_R)}\lessapprox|E|^{5/8}$. The quasi-norm
+of $L^{8/5,\infty}(B_R)$ is equivalent to the norm
+$\sup_U|U|^{-3/8}\int_U|g|$, where the supremum is taken over all measurable
+sets $U\subset B_R$ of positive measure. Therefore Minkowski's inequality
+can be applied to the integral over $v$, and \eqref{local} follows.
+\end{proof}
+
+Sections \ref{sec:tubes}--\ref{sec:proof} are devoted to the proof of
+Proposition \ref{prop:discrete}, and we now fix the conventions used
+there.
+
+\smallskip\noindent
+\emph{Parameters.} We fix $0<\delta<1/100$ and a localization parameter
+$0<s\le c\delta$, where $c$ is a sufficiently small absolute constant.
+Implied constants may depend on $\delta$ and $s$. We shall prove that
+$h^8|F|^5\le C_{\ep}R^{C\delta+\ep}|E|^5$ for every $\ep>0$, with an
+absolute constant $C$ and with $C_\ep$ depending also on $\delta$ and $s$.
+Since $\delta$ is arbitrary, this is \eqref{target}.
+
+\smallskip\noindent
+\emph{Polynomial bounds.} By \eqref{kernel0},
+$h\lesssim|E|/R$. Moreover $|E|\lesssim R^2$ and $|F|\lesssim R^2$. We may
+assume that $h^{8}|F|^5\ge|E|^5$, since otherwise there is nothing to prove.
+Then $h^8\gtrsim|E|^5R^{-10}\gtrsim h^5R^{-5}$, that is,
+\[
+ h\gtrsim R^{-5/3},\qquad |E|\gtrsim hR\gtrsim R^{-2/3},\qquad
+ |F|\ge|E|\,h^{-8/5}\gtrsim|E|^{-3/5}R^{8/5}\gtrsim R^{2/5},
+\]
+while $h\lesssim|E|/R\lesssim R$. Thus $h$, $|E|$ and $|F|$ are bounded
+above and below by fixed powers of $R$. Consequently all dyadic pigeonholing
+arguments below involve $O(\log R)$ values, once classes of negligible total
+mass have been dropped, and errors of size $O(R^{-L})$ in the height are
+negligible. We discard such errors without further comment.
+
+\subsection{Caps and angular pieces}
+A $\rho$-cap is an arc $\tau\subset S^1$ of length
 comparable to $\rho$, and $\cC_\tau=\{\xi:\xi/|\xi|\in\tau\}$. We denote by
 $a_\tau$ a smooth function, homogeneous of degree zero and adapted to
 $\cC_\tau$, whose $k$-th angular derivative is $O(\rho^{-k})$, and we put
@@ -230,17 +426,15 @@ $\cC_\tau$, whose $k$-th angular derivative is $O(\rho^{-k})$, and we put
 \]
 The letter $\theta$ is reserved for $R^{-1/2}$-caps, $e(\tau)$ denotes the
 unit vector at the centre of $\tau$, and $\tau^*$ denotes the cap of length
-$2(\log R)\rho$ concentric with $\tau$. When $R^{-1}$-separated radii
-$t_j\in[1,2]$ are given, we write $S_j=S_{t_j,R}$ and
+$2(\log R)\rho$ concentric with $\tau$. We write
 $S_{\tau,j}=S_{\tau,t_j}$. All multipliers are real valued, so the operators
 $S_{\tau,t}$ are self-adjoint. As in \cite{LW}, the cutoff functions may
 change from line to line.
 
-Throughout Sections \ref{sec:prelim}--\ref{sec:proof} all caps are
-contained in one fixed arc of length $1/5$; the reduction to this situation
-is made in Section \ref{sec:tubes}. In particular, two caps at distance
-$\rho$ from each other are also at distance at least $\rho$ from each
-other's antipodes.
+From now on all caps are contained in one fixed arc of length $1/5$; the
+reduction to this situation is made in Section \ref{sec:tubes}. In
+particular, two caps at distance $\rho$ from each other are also at
+distance at least $\rho$ from each other's antipodes.
 
 \subsection{Three tools}
 The first tool is the localization of the kernels of the angular pieces.
@@ -258,8 +452,7 @@ the origin whose long side is parallel to $e$, then for every $s'>0$
 \end{enumerate}
 \end{lemma}
 
-In particular $\|S_{\omega,t}g\|_\infty\lesssim R^{-1}\|g\|_1$, and the same
-bound holds for $S_{t,R}$.
+In particular $\|S_{\omega,t}g\|_\infty\lesssim R^{-1}\|g\|_1$.
 
 The second tool is a bilinear estimate. For equal radii it is
 \cite[Lemma 3.1]{GW}; we need it for two different radii.
@@ -328,10 +521,9 @@ where $C$ depends only on $s$ and $L$.
 By \cite[Lemma 5.1]{GW} there is a real number $\varrho$, depending on $x$,
 on the square and on $\sigma$, such that for every integer $n\ge0$
 \[
- \sup_t\bigl|(\partial_t-i\varrho)^nS_{\sigma,t}g(x)\bigr|\le C_n\,q^n\|g\|_1 .
+ \sup_{3/4\le t\le5/2}\bigl|(\partial_t-i\varrho)^nS_{\sigma,t}g(x)\bigr|
+ \le C_n\,q^n\|g\|_1 .
 \]
-(The lemma is stated there for the operators with an additional radial
-cutoff, which coincide with $S_{\sigma,t}$ for $\frac34\le t\le\frac52$.)
 Let $n>L/s$ and $\phi(t)=e^{-it\varrho}S_{\sigma,t}g(x)$, so that
 $|\phi^{(n)}|\le C_nq^n\|g\|_1$, and let $P$ be the Taylor polynomial of
 degree $n-1$ of $\phi$ at $t_0$. On $I$ we have
@@ -401,46 +593,6 @@ $x$ by the Cauchy--Schwarz inequality. Integrating with respect to $\nu$ at
 a point of $A$, we get $H^2\lesssim(\alpha/R)\,H^2\alpha R^2k$, which is the
 lower bound for $k$.
 \end{proof}
-
-\subsection{The restricted estimate}\label{sec:restricted}
-Let $\{t_j\}$ be a family of $R^{-1}$-separated points of $[1,2]$.
-
-\begin{proposition}\label{prop:discrete}
-Let $E\subset3B_R$ be measurable, $|f|\le\one_E$ and $h>0$. Let
-$F_j\subset B_R$ be pairwise disjoint measurable sets such that $|S_jf|>h$
-on $F_j$, and put $F=\bigcup_jF_j$. Then
-\begin{equation}\label{target}
- h^8|F|^5\lessapprox|E|^5 .
-\end{equation}
-\end{proposition}
-
-The proof that Proposition \ref{prop:discrete} implies Theorem
-\ref{thm:local} is given in Section \ref{sec:conclusion}. Sections
-\ref{sec:tubes}--\ref{sec:proof} are devoted to the proof of the
-proposition, and we now fix the conventions used there.
-
-\smallskip\noindent
-\emph{Parameters.} We fix $0<\delta<1/100$ and a localization parameter
-$0<s\le c\delta$, where $c$ is a sufficiently small absolute constant.
-Implied constants may depend on $\delta$ and $s$. We shall prove that
-$h^8|F|^5\le C_{\ep}R^{C\delta+\ep}|E|^5$ for every $\ep>0$, with an
-absolute constant $C$ and with $C_\ep$ depending also on $\delta$ and $s$.
-Since $\delta$ is arbitrary, this is \eqref{target}.
-
-\smallskip\noindent
-\emph{Polynomial bounds.} By Lemma \ref{lem:kernel},
-$h\lesssim|E|/R$. Moreover $|E|\lesssim R^2$ and $|F|\lesssim R^2$. We may
-assume that $h^{8}|F|^5\ge|E|^5$, since otherwise there is nothing to prove.
-Then $h^8\gtrsim|E|^5R^{-10}\gtrsim h^5R^{-5}$, that is,
-\[
- h\gtrsim R^{-5/3},\qquad |E|\gtrsim hR\gtrsim R^{-2/3},\qquad
- |F|\ge|E|\,h^{-8/5}\gtrsim|E|^{-3/5}R^{8/5}\gtrsim R^{2/5},
-\]
-while $h\lesssim|E|/R\lesssim R$. Thus $h$, $|E|$ and $|F|$ are bounded
-above and below by fixed powers of $R$. Consequently all dyadic pigeonholing
-arguments below involve $O(\log R)$ values, once classes of negligible total
-mass have been dropped, and errors of size $O(R^{-L})$ in the height are
-negligible. We discard such errors without further comment.
 
 \section{The starting tubes and the input cells}\label{sec:tubes}
 
@@ -1542,160 +1694,8 @@ conclude that
 \]
 because $J\le R^{\delta+o(1)}$, $u\lesssim1$, $\eta_{i-1}\le1$ and
 $\eta_i\ge R^{-\delta}\eta_{i-1}$. As explained in Section
-\ref{sec:restricted}, this proves \eqref{target}. \qed
-
-\section{Proofs of the main results}\label{sec:conclusion}
-
-\subsection{Proof of Theorem \ref{thm:local}}
-We argue as in \cite[Section 2.1]{GW}. Let $a$ be supported in $[-1,1]$ and
-$t_j=1+j/R$, $0\le j\le R$. For $t\in[1,2]$ choose $j$ with
-$|t-t_j|\le R^{-1}$. By the fundamental theorem of calculus,
-\[
- a\bigl(R(t-|\xi|)\bigr)=a\bigl(R(t_j-|\xi|)\bigr)
- +\int_0^{R(t-t_j)}a'\bigl(R(t_j-|\xi|)+v\bigr)\,dv ,
-\]
-and therefore
-\[
- S^*_Rf\le\max_j|S_jf|+\int_{-1}^1\max_j|S^{(v)}_jf|\,dv ,
-\]
-where $S^{(v)}_j$ is defined like $S_j$ with the function $a'(\cdot+v)$ in
-place of $a$. These functions are supported in $[-2,2]$, and their
-derivatives are bounded uniformly in $v$. Given one of them and $h>0$, let
-$F_j$ be the set of points $x\in B_R$ such that $|S_jf(x)|>h$ and $j$ is the
-smallest index with this property. These sets are pairwise disjoint, and
-their union is $\{x\in B_R:\max_j|S_jf(x)|>h\}$. Hence Proposition
-\ref{prop:discrete} gives
-$\|\max_j|S_jf|\|_{L^{8/5,\infty}(B_R)}\lessapprox|E|^{5/8}$. The quasi-norm
-of $L^{8/5,\infty}(B_R)$ is equivalent to the norm
-$\sup_U|U|^{-3/8}\int_U|g|$, where the supremum is taken over all measurable
-sets $U\subset B_R$ of positive measure. Therefore Minkowski's inequality
-can be applied to the integral over $v$, and \eqref{local} follows. \qed
-
-\subsection{Strong type estimates on balls}
-For $1\le p\le2$ let
-\[
- \Lambda(p)=\max\Bigl\{0,\ \frac4{3p}-\frac56\Bigr\} .
-\]
-Thus $\Lambda(1)=\frac12$, $\Lambda$ vanishes on $[\frac85,2]$, and
-$\Lambda$ is linear in $1/p$ on $[1,\frac85]$.
-
-\begin{proposition}\label{prop:strong}
-Let $1\le p\le2$ and let $a$ be supported in $[-1,1]$. For every $f\in L^p$
-supported in $3B_R$,
-\begin{equation}\label{strong}
- \|S^*_Rf\|_{L^p(B_R)}\lessapprox R^{\Lambda(p)}\|f\|_p .
-\end{equation}
-The constants depend on $a$ only through finitely many of the norms
-$\|a^{(k)}\|_\infty$. The same bound holds when the supremum in $S^*_R$ is
-taken over $\frac12\le t\le3$.
-\end{proposition}
-
-\begin{proof}
-\emph{The exponent $8/5$.} Let $\|f\|_{8/5}=1$. We write
-$f=f^{\mathrm{lo}}+\sum_kf_k+f^{\mathrm{hi}}$, where $f_k$ is the part of
-$f$ on the set where $2^k\le|f|<2^{k+1}$, for the $O(\log R)$ integers $k$
-with $R^{-20}\le2^k\le R^{20}$, and $f^{\mathrm{lo}}$ and
-$f^{\mathrm{hi}}$ are the parts where $|f|$ is smaller, respectively
-larger. Let $E_k=\{|f|\ge2^k\}$. Then $|f_k|\le2^{k+1}\one_{E_k}$ and
-$2^k|E_k|^{5/8}\le1$, so Theorem \ref{thm:local} gives
-$\|S^*_Rf_k\|_{L^{8/5,\infty}(B_R)}\lessapprox1$. Since the quasi-norm of
-$L^{8/5,\infty}$ is equivalent to a norm, the function
-$G=\sum_kS^*_Rf_k$ satisfies $\|G\|_{L^{8/5,\infty}(B_R)}\lessapprox1$. By
-Lemma \ref{lem:kernel}, $\|S^*_Rg\|_\infty\lesssim R^{-1}\|g\|_1$. Hence
-$G\lesssim R^{-1}\|f\|_1\lesssim R^{-1/4}$, and
-$S^*_R(f^{\mathrm{lo}}+f^{\mathrm{hi}})\lesssim R^{-13}$, because
-$\|f^{\mathrm{lo}}\|_1\lesssim R^{-18}$ and
-$\|f^{\mathrm{hi}}\|_1\le R^{-12}$. Consequently only the heights of $G$
-between $R^{-10}$ and $O(R^{-1/4})$ are relevant on $B_R$, and
-\[
- \int_{B_R}G^{8/5}\le|B_R|\,R^{-16}
- +C(\log R)\sup_{h>0}h^{8/5}|\{x\in B_R:G(x)>h\}|\lessapprox1 .
-\]
-Since $S^*_Rf\le G+O(R^{-13})$, this proves \eqref{strong} for $p=8/5$,
-because $\Lambda(\frac85)=0$.
-
-\emph{The exponents $1$ and $2$.} By Lemma \ref{lem:kernel}(1), applied to
-$O(1)$ caps of length comparable to one which cover $S^1$, the kernel of
-$S_{t,R}$ is $O(R^{-1}(1+|z|)^{-1/2})$, uniformly in $\frac12\le t\le3$.
-Since $|x-y|\le4R$ for $x\in B_R$ and $y\in3B_R$,
-\[
- \|S^*_Rf\|_{L^1(B_R)}\lesssim\|f\|_1\int_{|z|\le4R}R^{-1}(1+|z|)^{-1/2}\,dz
- \lesssim R^{1/2}\|f\|_1 .
-\]
-For $p=2$ we recall the classical argument. For every $x$,
-\[
- \sup_{1/2\le t\le3}|S_{t,R}f(x)|^2\le|S_{1/2,R}f(x)|^2
- +2\int_{1/2}^3|S_{t,R}f(x)|\,|\partial_tS_{t,R}f(x)|\,dt ,
-\]
-and by Plancherel's theorem the $L^2$ norms in $(x,t)$ of $S_{t,R}f$ and
-$\partial_tS_{t,R}f$ are $O(R^{-1/2}\|f\|_2)$ and $O(R^{1/2}\|f\|_2)$,
-respectively. Hence $\|S^*_Rf\|_2\lesssim\|f\|_2$.
-
-\emph{Interpolation.} For a measurable function $t\colon B_R\to[1,2]$, the
-operator $f\mapsto S_{t(x),R}f(x)$ is linear, and the bounds above hold for
-it uniformly in $t(\cdot)$. The Riesz--Thorin theorem, applied between the
-exponents $1$ and $\frac85$ and between $\frac85$ and $2$, yields
-\eqref{strong} for these operators, with the exponent of $R$ interpolated
-linearly in $1/p$; the resulting exponent is $\Lambda(p)$. Taking the supremum over all
-such functions $t(\cdot)$, we obtain \eqref{strong}.
-
-\emph{Other radii.} By the scaling argument at the end of the proof of
-\cite[Proposition 7.1]{GW}, the supremum over $c\le t\le2c$ is controlled by
-$S^*_{cR}$ on a ball of radius $cR$, and the interval $[\frac12,3]$ is
-covered by three such intervals.
-\end{proof}
-
-\subsection{Tao's reduction}
-We use the reduction of $T^\lambda_*$ to the operators $S^*_R$ due to Tao
-\cite{Tao98}, in the form given in \cite[Section 7.2]{GW}. Let $K^\lambda$
-be the kernel of $T^\lambda_1$. For $R=2^k$, $k\ge1$, let
-$R^{-\lambda}m_R(|\xi|)$ be the Fourier transform of the smooth truncation
-of $K^\lambda$ to the annulus $\{\frac12R<|x|<2R\}$, as in \cite{GW}, and
-let $m_R(|D|/t)$ be the operator with multiplier $m_R(|\xi|/t)$. Then
-$T^\lambda_*f$ is bounded by the sum of the Hardy--Littlewood maximal
-function of $f$ and of the functions
-$R^{-\lambda}\sup_{t>0}|m_R(|D|/t)f|$, $R=2^k$.
-
-\begin{proposition}[{\cite{Tao98}; see \cite[Proposition 7.2]{GW}}]\label{prop:tao}
-Let $1<p<2$. Suppose that for every $R=2^k$, $k\ge1$, and every $f\in L^p$
-supported in $3B_R$,
-\begin{equation}\label{taohyp}
- \Bigl\|\sup_{1\le t\le2}|m_R(|D|/t)f|\Bigr\|_{L^p(B_R)}
- \lessapprox R^{\Lambda(p)}\|f\|_p .
-\end{equation}
-Then $T^\lambda_*$ is of weak type $(p,p)$ for every $\lambda>\Lambda(p)$.
-\end{proposition}
-
-A detailed proof is given in the appendix of \cite{LW20}. The multiplier
-$m_R(|\xi|/t)$ is a bump function adapted to the annulus of radius $t$ and
-width $R^{-1}$, with rapidly decaying tails, and it depends on $t$ also
-through its profile. The following lemma removes these two differences from
-the multiplier of $S_{t,R}$.
-
-\begin{lemma}[{\cite[Lemma 7.3]{GW}}]\label{lem:transfer}
-Let $1\le p\le2$. If \eqref{strong} holds for this $p$, with the uniformity
-in $a$ and for the radii $\frac12\le t\le3$ as stated in Proposition
-\ref{prop:strong}, then \eqref{taohyp} holds.
-\end{lemma}
-
-In \cite{GW} the lemma is stated for the function $\Lambda$ of that paper;
-its proof uses only the estimate \eqref{strong}. Up to an error whose
-operator norm is $O(R^{-L})$, it writes $m_R(|\xi|/t)$ as a rapidly
-convergent sum of multipliers of the form
-$e^{i\pi qt/2}a_{q,\ell}(R(t-\ell/R-|\xi|))$ with bump functions
-$a_{q,\ell}$ supported in $[-1,1]$, and it applies \eqref{strong} to each
-of them.
-
-\subsection{Proof of Theorem \ref{thm:BR}}
-Let $\frac85\le p<2$ and $\lambda>0$. Since $\Lambda$ is continuous and
-$\Lambda(p)=0$, there are exponents $1<p_1<p<p_2<2$ such that
-$\Lambda(p_1)<\lambda$ and $\Lambda(p_2)=0$. By Proposition
-\ref{prop:strong}, Lemma \ref{lem:transfer} and Proposition \ref{prop:tao},
-the operator $T^\lambda_*$ is of weak types $(p_1,p_1)$ and $(p_2,p_2)$.
-Since $T^\lambda_*$ is sublinear, the Marcinkiewicz interpolation theorem
-implies that it is bounded on $L^p$. The case $p=2$ is due to Stein
-\cite{Ste58}. The almost everywhere convergence follows from the maximal
-estimate by the usual density argument. \qed
+\ref{sec:restricted}, this proves \eqref{target}, and with it Theorems
+\ref{thm:local} and \ref{thm:BR}. \qed
 
 \begin{thebibliography}{99}
 \raggedright

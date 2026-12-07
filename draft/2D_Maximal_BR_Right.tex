@@ -123,7 +123,7 @@ Partial results towards Conjecture~\ref{conj:tao} were obtained by Tao
 the range \(5/3\le p\le2\).  Interpolation between their estimate
 at \(p=5/3\) and the elementary estimate at \(p=1\) gives the
 boundedness of \(T^\lambda_*\) on \(L^p(\RR^2)\) for
-\(\lambda>\max\{0,\frac5{4p}-\frac34\}\) (see Section~\ref{sec:global}).
+\(\lambda>\max\{0,\frac5{4p}-\frac34\}\) (see Section~\ref{sec:strong}).
 
 \subsection{Main results}\label{sec:mainresults}
 In this paper we prove Conjecture~\ref{conj:tao} for \(1<p\le4/3\), and
@@ -268,7 +268,7 @@ The factor \(R^{1/8}\) is compensated by \(R^{-\lambda}\) precisely when
 \(\lambda>1/8\).  Interpolation with the elementary estimate at \(p=1\)
 and with the \(L^{5/3}\) estimate of Li and Wu then yields
 Theorem~\ref{thm:global}; the details are given in
-Section~\ref{sec:global}.
+Sections~\ref{sec:global} and~\ref{sec:strong}.
 
 \begin{remark}[Sharpness]\label{rem:sharp}
 The exponent \(1/8\) in \eqref{eq:local} cannot be lowered.  Let
@@ -381,9 +381,10 @@ two applications of Proposition~\ref{prop:mergeE} and cancels in their
 product, and so does \(J\) (Section~\ref{sec:proof}).
 
 \subsection{Organization of the paper}
-In Section~\ref{sec:reductions} we reduce Theorem~\ref{thm:local} to an
-estimate for finitely many radii and for input sets that are uniformly
-distributed across scales.  Section~\ref{sec:tubes} recalls the
+In Section~\ref{sec:reductions} we deduce Theorem~\ref{thm:global}
+from Theorem~\ref{thm:local}, and we reduce Theorem~\ref{thm:local} to
+an estimate for finitely many radii and for input sets that are
+uniformly distributed across scales.  Section~\ref{sec:tubes} recalls the
 selection procedure of Li and Wu and proves a bilinear estimate on
 tubes, which yields the density gain, and Section~\ref{sec:energy}
 estimates the energy of the input in single squares.  In
@@ -393,8 +394,6 @@ estimate.  Section~\ref{sec:incidence}
 contains the incidence bound for squares and tubes and, in
 Section~\ref{sec:proof}, the proof of Proposition~\ref{prop:piece}, in
 which these estimates are combined at two scales.
-Theorem~\ref{thm:global} is deduced from Theorem~\ref{thm:local} in
-Section~\ref{sec:global}.
 
 From the literature we use the broad--narrow lemma
 \cite[Lemma~4.3]{LW26} and the reduction of \cite[Section~4.2]{LW26},
@@ -420,7 +419,7 @@ number \(\eps>0\) is fixed, factors \(R^{C\eps}\) are absorbed into
 from line to line.  We write \(O(R^{-L})\) for a quantity that is
 bounded by \(C_LR^{-L}\) for every \(L\).
 
-\emph{Radii.}  From Section~\ref{sec:reductions} on, \(\{t_j\}\) denotes
+\emph{Radii.}  From Section~\ref{sec:radii} on, \(\{t_j\}\) denotes
 a family of \(R^{-1}\)-separated points of \([1,2]\),
 \(S_j=S_{t_j,R}\), and \(K_j\) is the convolution kernel of \(S_j\).
 
@@ -482,7 +481,7 @@ Symbol & Meaning & Source\\
 \(\widetilde S_{\tau,t}\) & \(S_{\tau,t}\) for all \(t\in\RR\) & Section~\ref{sec:energy}\\
 \(\cD_q\), \(N_q(A)\) & dyadic squares, occupied squares & Section~\ref{sec:notation}\\
 \(J\), \(\cI_q\) & squares per tube, local energy integral & Sections~\ref{sec:energy}, \ref{sec:merge}\\
-\(r_i\), \(N_i\) & mesh of scales, occupied squares & Section~\ref{sec:reductions}\\
+\(r_i\), \(N_i\) & mesh of scales, occupied squares & Section~\ref{sec:uniform}\\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -508,9 +507,204 @@ proofs, and prepared the text of this manuscript.
 
 \section{Reductions}\label{sec:reductions}
 
-In this section we reduce Theorem~\ref{thm:local} to an estimate for a
-single height \(h\), finitely many radii, and input sets that are
-uniformly distributed at all scales.
+In this section we deduce Theorem~\ref{thm:global} from
+Theorem~\ref{thm:local}, and we reduce Theorem~\ref{thm:local} to an
+estimate for a single height \(h\), finitely many radii, and input sets
+that are uniformly distributed at all scales
+(Proposition~\ref{prop:piece}).
+
+\subsection{Tao's reduction}\label{sec:global}
+Let \(K^\lambda\) be the kernel of \(T^\lambda_1\), so that
+\(T^\lambda_tf=K^\lambda_t*f\) with \(K^\lambda_t(x)=t^2K^\lambda(tx)\).
+Let \(1=\sum_{k\ge0}\psi_k\) be a radial partition of unity with
+\(\psi_k(x)=\psi(2^{-k}x)\) for \(k\ge1\), where \(\psi\) is supported
+in \(\{\frac12<\abs x<2\}\).  The term \(k=0\) is controlled by the
+Hardy--Littlewood maximal function.  For \(k\ge1\) and \(R=2^k\) we
+define the radial function \(m_R\) by
+\[
+ \widehat{K^\lambda\psi_k}(\xi)=R^{-\lambda}m_R(\abs\xi),
+ \qquad\text{so that}\qquad
+ (K^\lambda\psi_k)_t*f=R^{-\lambda}\,m_R(\abs D/t)f ,
+\]
+where \(m_R(\abs D/t)\) is the operator with multiplier
+\(m_R(\abs\xi/t)\).  Its kernel is supported in
+\(\{\abs z\le2R/t\}\).  Since
+\(m_R(\abs\xi)=(2\pi)^{-2}R^\lambda\bigl((1-\abs\cdot^2)_+^\lambda*\widehat{\psi_k}\bigr)(\xi)\),
+\(\widehat{\psi_k}(\xi)=R^2\widehat\psi(R\xi)\), all moments of
+\(\widehat\psi\) vanish, and the derivatives of order \(i\) of
+\((1-\abs\xi^2)^\lambda_+\) are \(O(\abs{1-\abs\xi}^{\lambda-i})\), one
+obtains
+\begin{equation}\label{eq:mR}
+ \bigl\lvert\partial_\xi^\beta\bigl[m_R(\abs\xi)\bigr]\bigr\rvert
+ \le C_{\beta,L}\,R^{\abs\beta}\,(1+R\abs{1-\abs\xi})^{-L},\qquad\xi\in\RR^2 .
+\end{equation}
+Thus \(m_R(\abs\xi/t)\) is a bump function adapted to the annulus of
+radius \(t\) and width \(R^{-1}\), with rapidly decaying tails; compare \cite[(3.5)]{LW26}.
+
+\begin{proposition}[Tao]\label{prop:tao}
+Let \(1<p<2\) and \(\lambda>\lambda_0\ge0\).  Suppose that for every
+\(R=2^k\), \(k\ge1\), and every \(f\in L^p\) supported in \(3B_R\),
+\begin{equation}\label{eq:taohyp}
+ \Bigl\lVert\sup_{1\le t\le2}\abs{m_R(\abs D/t)f}\Bigr\rVert_{L^p(B_R)}
+ \oless R^{\lambda_0}\norm f_p .
+\end{equation}
+Then \(T^\lambda_*\) is of weak type \((p,p)\).
+\end{proposition}
+
+This is due to Tao \cite{Tao98}; see also \cite[Section~4]{Tao02} and,
+for a detailed proof, \cite[Proposition~2.1 and Appendix]{LW20}.  The
+next lemma replaces the multipliers \(m_R(\abs\xi/t)\) by those of the
+operators \(S_{t,R}\).
+
+\begin{lemma}\label{lem:transfer}
+Let \(1\le p\le2\) and \(\lambda_0\ge0\).  Suppose that for every
+\(R\ge2\), every smooth function \(a\) supported in \([-1,1]\), with
+\(S_{t,R}\) defined by \eqref{eq:annulus}, and every \(f\in L^p\)
+supported in \(3B_R\),
+\begin{equation}\label{eq:wide}
+ \Bigl\lVert\sup_{1/2\le t\le3}\abs{S_{t,R}f}\Bigr\rVert_{L^p(B_R)}
+ \oless R^{\lambda_0}\norm f_p ,
+\end{equation}
+where the constants depend on \(a\) only through finitely many of the
+norms \(\norm{a^{(k)}}_\infty\).  Then \eqref{eq:taohyp} holds.
+\end{lemma}
+
+\begin{proof}
+Let \(\eta\in C_c^\infty((\frac78,\frac98))\) be equal to \(1\) near
+\(1\).  By \eqref{eq:mR} the multiplier
+\(m_R(\abs\xi/t)(1-\eta(\abs\xi/t))\) and its derivatives of order at
+most \(3\) are \(O(R^{-L}(1+\abs\xi)^{-L})\), uniformly in
+\(1\le t\le2\).  Hence its kernel is \(O(R^{-L}(1+\abs z)^{-3})\), and,
+by Young's inequality, the corresponding part of the maximal operator
+is bounded on \(L^p\) with norm \(O(R^{-L})\).
+
+For the main part we put \(u=R(t-\abs\xi)\), so that
+\(\abs\xi/t=1-u/(Rt)\), and we define
+\[
+ b_R(u,t)=(m_R\eta)\Bigl(1-\frac u{Rt}\Bigr),\qquad u\in\RR,\ \tfrac34\le t\le\tfrac52 .
+\]
+This function vanishes for \(\abs u>5R/16\), and, by \eqref{eq:mR},
+\(\abs{\partial_u^i\partial_t^lb_R(u,t)}\le C_{i,l,L}(1+\abs u)^{-L}\),
+uniformly in \(R\).  Let \(\sum_{\ell\in\ZZ}\phi(u-\ell)=1\) be a
+partition of unity with \(\phi\in C_c^\infty((-1,1))\), and let
+\(\chi_0\in C_c^\infty((\frac34,\frac52))\) be equal to \(1\) on
+\([1,2]\).  Expanding in a Fourier series in \(t\) on \([0,4]\), we
+write
+\[
+ \chi_0(t)\,\phi(v)\,b_R(v+\ell,t)=\sum_{q\in\ZZ}a_{q,\ell}(v)\,e^{i\pi qt/2},
+ \qquad\norm{a_{q,\ell}^{(i)}}_\infty\le C_{i,L}(1+\abs q+\abs\ell)^{-L},
+\]
+where the functions \(a_{q,\ell}\) are supported in \([-1,1]\) and
+vanish for \(\abs\ell>5R/16+1\).  For \(1\le t\le2\) we therefore have
+\[
+ (m_R\eta)(\abs\xi/t)=\sum_{\ell}\phi(u-\ell)b_R(u,t)
+ =\sum_{q,\ell}e^{i\pi qt/2}\,a_{q,\ell}\Bigl(R\bigl(t-\tfrac\ell R-\abs\xi\bigr)\Bigr).
+\]
+Each term is a multiplier of the form \eqref{eq:annulus} with the bump
+\(a_{q,\ell}\) and the radius \(t-\ell/R\in[\frac12,3]\), times a
+factor of modulus one.  Hence \eqref{eq:wide}, applied with the bump
+functions \(a_{q,\ell}\), yields
+\[
+ \Bigl\lVert\sup_{1\le t\le2}\abs{(m_R\eta)(\abs D/t)f}\Bigr\rVert_{L^p(B_R)}
+ \oless\sum_{q,\ell}(1+\abs q+\abs\ell)^{-L}R^{\lambda_0}\norm f_p
+ \lesssim R^{\lambda_0}\norm f_p .\qedhere
+\]
+\end{proof}
+
+\subsection{Strong type estimates on balls}\label{sec:strong}
+Let \(a\) be a smooth function supported in \([-2,2]\).  The kernel of
+\(S_{t,R}\) is
+\[
+ K_{t,R}(z)=(2\pi)^{-2}\int_0^\infty a(R(t-s))\,s\,\widehat{d\sigma}(sz)\,ds,
+\]
+where \(d\sigma\) is the arc length on \(\Sph\).  Since
+\(\abs{\widehat{d\sigma}(\zeta)}\lesssim(1+\abs\zeta)^{-1/2}\) and the
+integration is over an interval of length \(4/R\),
+\begin{equation}\label{eq:kernel0}
+ \sup_{1/2\le t\le3}\abs{K_{t,R}(z)}\lesssim R^{-1}(1+\abs z)^{-1/2}.
+\end{equation}
+
+\begin{proposition}\label{prop:strong}
+Let \(1\le p\le2\), where \(\Lambda(1)=\frac12\) is given by
+\eqref{eq:Lambda} with \(p=1\), and let \(a\) be supported in
+\([-1,1]\).  For every \(f\in L^p\) supported in \(3B_R\),
+\begin{equation}\label{eq:strong}
+ \norm{S^*_Rf}_{L^p(B_R)}\oless R^{\Lambda(p)}\norm f_p .
+\end{equation}
+The constants depend on \(a\) only through finitely many of the norms
+\(\norm{a^{(k)}}_\infty\).  The same bound holds when the supremum in
+\(S^*_R\) is taken over \(\frac12\le t\le3\); thus \eqref{eq:wide}
+holds with \(\lambda_0=\Lambda(p)\).
+\end{proposition}
+
+\begin{proof}
+\emph{The exponent \(4/3\).}  Let \(\norm f_{4/3}=1\).  We write
+\(f=f_{\rm small}+\sum_kf_k+f_{\rm large}\), where
+\(f_k=f\ind_{\{2^k\le\abs f<2^{k+1}\}}\) for the \(O(\log R)\) integers
+\(k\) with \(R^{-20}\le2^k\le R^{20}\), \(f_{\rm small}\) is the part
+where \(\abs f<2R^{-20}\) not covered by these \(f_k\), and
+\(f_{\rm large}\) is the part where \(\abs f>R^{20}\) not covered by
+them.  Since \(\abs{f_k}\le2^{k+1}\ind_{E_k}\) with
+\(E_k=\{\abs f\ge2^k\}\) and \(2^k\abs{E_k}^{3/4}\le1\),
+Theorem~\ref{thm:local} yields
+\(\norm{S^*_Rf_k}_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  Since the
+quasi-norm of \(L^{4/3,\infty}\) is equivalent to a norm, the function
+\(G=\sum_kS^*_Rf_k\) satisfies
+\(\norm G_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  By \eqref{eq:kernel0},
+\(\norm{S^*_Rg}_\infty\lesssim R^{-1}\norm g_1\).  Hence
+\(G\lesssim R^{-1}\norm f_1\lesssim R^{-1/2}\), and
+\(S^*_R(f_{\rm small}+f_{\rm large})\le R^{-7}\) on \(B_R\), because
+\(\norm{f_{\rm small}}_1\lesssim R^{-18}\) and
+\(\norm{f_{\rm large}}_1\le R^{-20/3}\).  Consequently, only the
+heights of \(G\) between \(R^{-10}\) and \(CR^{-1/2}\) are relevant on
+\(B_R\), and
+\[
+ \int_{B_R}G^{4/3}\le\abs{B_R}R^{-40/3}
+ +C(\log R)\sup_{s>0}s^{4/3}\abs{\{x\in B_R:G(x)>s\}}\oless R^{1/6}.
+\]
+Since \(S^*_Rf\le G+R^{-7}\), this proves \eqref{eq:strong} for
+\(p=4/3\), because \(\Lambda(\frac43)=\frac18\).
+
+\emph{The exponents \(1\), \(5/3\) and \(2\).}  By \eqref{eq:kernel0},
+\[
+ \norm{S^*_Rf}_{L^1(B_R)}\lesssim R^{-1}\int_{\abs z\le4R}\abs z^{-1/2}dz\,\norm f_1\lesssim R^{1/2}\norm f_1 .
+\]
+For \(5/3\le p\le2\), the estimate \eqref{eq:strong} with
+\(\Lambda(p)=0\) is \cite[Theorem~1.4]{LW26}.
+
+\emph{Interpolation.}  For a measurable function
+\(t\colon B_R\to[1,2]\), the operator \(f\mapsto S_{t(x),R}f(x)\) is
+linear, and the bounds above hold for it uniformly in \(t(\cdot)\).
+The Riesz--Thorin theorem yields \eqref{eq:strong} for these operators
+for every \(p\) between two consecutive exponents among
+\(1,\frac43,\frac53,2\), with the exponent of \(R\) interpolated
+linearly in \(1/p\); the resulting exponent is \(\Lambda(p)\).  Taking
+the supremum over all such functions \(t(\cdot)\), we obtain
+\eqref{eq:strong}.
+
+\emph{Other radii.}  For \(s_0>0\) we have
+\(S_{t,R}f(x)=S_{t/s_0,Rs_0}[f(\cdot/s_0)](s_0x)\).  Hence the supremum
+over \(s_0\le t\le2s_0\) is controlled by \(S^*_{Rs_0}\) on the ball
+\(s_0B_R\), and the interval \([\frac12,3]\) is covered by three such
+intervals.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:global}]
+Let \(1<p<2\) and \(\lambda>\Lambda(p)\).  Since \(\Lambda\) is
+continuous, there are exponents \(1<p_1<p<p_2<2\) such that
+\(\lambda>\Lambda(p_1)\) and \(\lambda>\Lambda(p_2)\).  By
+Proposition~\ref{prop:strong}, Lemma~\ref{lem:transfer} and
+Proposition~\ref{prop:tao}, the operator
+\(T^\lambda_*\) is of weak types \((p_1,p_1)\) and \((p_2,p_2)\).  Since
+\(T^\lambda_*\) is sublinear, the Marcinkiewicz interpolation theorem
+implies that it is bounded on \(L^p\).  The case \(p=2\),
+\(\lambda>0\), is contained in \cite[Theorem~1.3]{LW26}.  Finally, the
+inequality \(\frac3{2p}-1\ge\frac5{6p}-\frac12\) holds if and only if
+\(1/p\ge3/4\); hence \(\Lambda(p)=\frac3{2p}-1\) for \(1<p\le4/3\).
+\end{proof}
+
+The rest of the paper is devoted to the proof of
+Theorem~\ref{thm:local}.
 
 \subsection{Finitely many radii}\label{sec:radii}
 From now on, \(a\) denotes a smooth function supported in \([-2,2]\),
@@ -559,17 +753,7 @@ Theorem~\ref{thm:local} follows.
 \end{proof}
 
 \subsection{Elementary estimates}\label{sec:trivial}
-The kernel of \(S_{t,R}\) is
-\[
- K_{t,R}(z)=(2\pi)^{-2}\int_0^\infty a(R(t-s))\,s\,\widehat{d\sigma}(sz)\,ds,
-\]
-where \(d\sigma\) is the arc length on \(\Sph\).  Since
-\(\abs{\widehat{d\sigma}(\zeta)}\lesssim(1+\abs\zeta)^{-1/2}\) and the
-integration is over an interval of length \(4/R\),
-\begin{equation}\label{eq:kernel0}
- \sup_{1\le t\le2}\abs{K_{t,R}(z)}\lesssim R^{-1}(1+\abs z)^{-1/2}.
-\end{equation}
-Hence \(\norm{S_jf}_\infty\lesssim R^{-1}\abs E\), and since
+By \eqref{eq:kernel0}, \(\norm{S_jf}_\infty\lesssim R^{-1}\abs E\), and since
 \(\abs F\le\abs{B_R}\le4R^2\),
 \begin{equation}\label{eq:trivial1}
  h^4\abs F^3\lesssim R^{-4}\abs E^4R^6=R^2\abs E^4 .
@@ -1529,195 +1713,8 @@ Since \(r\ge\alpha^{-1}\ge1\), we have
 \(h^8\abs F^6\oless R^{1+5/m}\abs E^6\), that is,
 \(h^4\abs F^3\oless R^{1/2+3/m}\abs E^3\).  This proves
 Proposition~\ref{prop:piece}.  By Section~\ref{sec:reductions}, it also
-completes the proofs of Proposition~\ref{prop:discrete} and
-Theorem~\ref{thm:local}.  \qed
-
-\section{From the local estimate to Theorem~\ref{thm:global}}\label{sec:global}
-
-In this section we deduce Theorem~\ref{thm:global} from
-Theorem~\ref{thm:local}, following \cite{Tao98,LW20,LW26}.  The main
-points are the passage from restricted weak type estimates to strong
-type estimates on \(B_R\), and the uniformity of all bounds with
-respect to the bump function \(a\).
-
-\subsection{Strong type estimates on balls}
-
-\begin{proposition}\label{prop:strong}
-Let \(1\le p\le2\), where \(\Lambda(1)=\frac12\) is given by
-\eqref{eq:Lambda} with \(p=1\), and let \(a\) be supported in
-\([-1,1]\).  For every \(f\in L^p\) supported in
-\(3B_R\),
-\begin{equation}\label{eq:strong}
- \norm{S^*_Rf}_{L^p(B_R)}\oless R^{\Lambda(p)}\norm f_p .
-\end{equation}
-The constants depend on \(a\) only through finitely many of the norms
-\(\norm{a^{(k)}}_\infty\).  The same bound holds when the supremum in
-\(S^*_R\) is taken over \(\frac12\le t\le3\).
-\end{proposition}
-
-\begin{proof}
-\emph{The exponent \(4/3\).}  Let \(\norm f_{4/3}=1\).  We write
-\(f=f_{\rm small}+\sum_kf_k+f_{\rm large}\), where
-\(f_k=f\ind_{\{2^k\le\abs f<2^{k+1}\}}\) for the \(O(\log R)\) integers
-\(k\) with \(R^{-20}\le2^k\le R^{20}\), \(f_{\rm small}\) is the part
-where \(\abs f<2R^{-20}\) not covered by these \(f_k\), and
-\(f_{\rm large}\) is the part where \(\abs f>R^{20}\) not covered by
-them.  Since \(\abs{f_k}\le2^{k+1}\ind_{E_k}\) with
-\(E_k=\{\abs f\ge2^k\}\) and \(2^k\abs{E_k}^{3/4}\le1\),
-Theorem~\ref{thm:local} yields
-\(\norm{S^*_Rf_k}_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  Since the
-quasi-norm of \(L^{4/3,\infty}\) is equivalent to a norm, the function
-\(G=\sum_kS^*_Rf_k\) satisfies
-\(\norm G_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  By \eqref{eq:kernel0},
-\(\norm{S^*_Rg}_\infty\lesssim R^{-1}\norm g_1\).  Hence
-\(G\lesssim R^{-1}\norm f_1\lesssim R^{-1/2}\), and
-\(S^*_R(f_{\rm small}+f_{\rm large})\le R^{-7}\) on \(B_R\), because
-\(\norm{f_{\rm small}}_1\lesssim R^{-18}\) and
-\(\norm{f_{\rm large}}_1\le R^{-20/3}\).  Consequently, only the
-heights of \(G\) between \(R^{-10}\) and \(CR^{-1/2}\) are relevant on
-\(B_R\), and
-\[
- \int_{B_R}G^{4/3}\le\abs{B_R}R^{-40/3}
- +C(\log R)\sup_{s>0}s^{4/3}\abs{\{x\in B_R:G(x)>s\}}\oless R^{1/6}.
-\]
-Since \(S^*_Rf\le G+R^{-7}\), this proves \eqref{eq:strong} for
-\(p=4/3\), because \(\Lambda(\frac43)=\frac18\).
-
-\emph{The exponents \(1\), \(5/3\) and \(2\).}  By \eqref{eq:kernel0},
-\[
- \norm{S^*_Rf}_{L^1(B_R)}\lesssim R^{-1}\int_{\abs z\le4R}\abs z^{-1/2}dz\,\norm f_1\lesssim R^{1/2}\norm f_1 .
-\]
-For \(5/3\le p\le2\), the estimate \eqref{eq:strong} with
-\(\Lambda(p)=0\) is \cite[Theorem~1.4]{LW26}.
-
-\emph{Interpolation.}  For a measurable function
-\(t\colon B_R\to[1,2]\), the operator \(f\mapsto S_{t(x),R}f(x)\) is
-linear, and the bounds above hold for it uniformly in \(t(\cdot)\).
-The Riesz--Thorin theorem yields \eqref{eq:strong} for these operators
-for every \(p\) between two consecutive exponents among
-\(1,\frac43,\frac53,2\), with the exponent of \(R\) interpolated
-linearly in \(1/p\); the resulting exponent is \(\Lambda(p)\).  Taking
-the supremum over all such functions \(t(\cdot)\), we obtain
-\eqref{eq:strong}.
-
-\emph{Other radii.}  For \(s_0>0\) we have
-\(S_{t,R}f(x)=S_{t/s_0,Rs_0}[f(\cdot/s_0)](s_0x)\).  Hence the supremum
-over \(s_0\le t\le2s_0\) is controlled by \(S^*_{Rs_0}\) on the ball
-\(s_0B_R\), and the interval \([\frac12,3]\) is covered by three such
-intervals.
-\end{proof}
-
-\subsection{Tao's reduction}
-Let \(K^\lambda\) be the kernel of \(T^\lambda_1\), so that
-\(T^\lambda_tf=K^\lambda_t*f\) with \(K^\lambda_t(x)=t^2K^\lambda(tx)\).
-Let \(1=\sum_{k\ge0}\psi_k\) be a radial partition of unity with
-\(\psi_k(x)=\psi(2^{-k}x)\) for \(k\ge1\), where \(\psi\) is supported
-in \(\{\frac12<\abs x<2\}\).  The term \(k=0\) is controlled by the
-Hardy--Littlewood maximal function.  For \(k\ge1\) and \(R=2^k\) we
-define the radial function \(m_R\) by
-\[
- \widehat{K^\lambda\psi_k}(\xi)=R^{-\lambda}m_R(\abs\xi),
- \qquad\text{so that}\qquad
- (K^\lambda\psi_k)_t*f=R^{-\lambda}\,m_R(\abs D/t)f ,
-\]
-where \(m_R(\abs D/t)\) is the operator with multiplier
-\(m_R(\abs\xi/t)\).  Its kernel is supported in
-\(\{\abs z\le2R/t\}\).  Since
-\(m_R(\abs\xi)=(2\pi)^{-2}R^\lambda\bigl((1-\abs\cdot^2)_+^\lambda*\widehat{\psi_k}\bigr)(\xi)\),
-\(\widehat{\psi_k}(\xi)=R^2\widehat\psi(R\xi)\), all moments of
-\(\widehat\psi\) vanish, and the derivatives of order \(i\) of
-\((1-\abs\xi^2)^\lambda_+\) are \(O(\abs{1-\abs\xi}^{\lambda-i})\), one
-obtains
-\begin{equation}\label{eq:mR}
- \bigl\lvert\partial_\xi^\beta\bigl[m_R(\abs\xi)\bigr]\bigr\rvert
- \le C_{\beta,L}\,R^{\abs\beta}\,(1+R\abs{1-\abs\xi})^{-L},\qquad\xi\in\RR^2 .
-\end{equation}
-Thus \(m_R(\abs\xi/t)\) is a bump function adapted to the annulus of
-radius \(t\) and width \(R^{-1}\), with rapidly decaying tails; compare \cite[(3.5)]{LW26}.
-
-\begin{proposition}[Tao]\label{prop:tao}
-Let \(1<p<2\) and \(\lambda>\lambda_0\ge0\).  Suppose that for every
-\(R=2^k\), \(k\ge1\), and every \(f\in L^p\) supported in \(3B_R\),
-\begin{equation}\label{eq:taohyp}
- \Bigl\lVert\sup_{1\le t\le2}\abs{m_R(\abs D/t)f}\Bigr\rVert_{L^p(B_R)}
- \oless R^{\lambda_0}\norm f_p .
-\end{equation}
-Then \(T^\lambda_*\) is of weak type \((p,p)\).
-\end{proposition}
-
-Proposition~\ref{prop:tao} is due to Tao \cite{Tao98}; see also
-\cite[Section~4]{Tao02}.  A detailed proof is given in the appendix of
-\cite{LW20}.  There, the hypothesis \cite[(2.11)]{LW20} is formulated
-for operators with kernels \(R^{-3/2}e^{it\abs{x-y}}a(x,y,t)\), where
-\(a\) is smooth and supported in the region where \(\abs{x-y}\sim R\),
-\(\abs x,\abs y\lesssim R\) and \(t\sim1\).  By the asymptotic
-expansion of \(K^\lambda\) \cite[Chapter~IX]{Ste93}, the operators
-\(m_R(\abs D/t)\), restricted to such \(x\) and \(y\), are sums of two
-operators of this form (one of them with \(e^{-it\abs{x-y}}\) in place
-of \(e^{it\abs{x-y}}\)).  The argument yields a weak type bound
-\(C_\eps R^{\lambda_0+\eps}\) for the operator
-\(f\mapsto\sup_{t>0}\abs{m_R(\abs D/t)f}\), and the sum over
-\(R=2^k\) converges because of the factor \(R^{-\lambda}\).
-
-\begin{lemma}\label{lem:transfer}
-For \(1\le p\le2\) the hypothesis \eqref{eq:taohyp} holds with
-\(\lambda_0=\Lambda(p)\).
-\end{lemma}
-
-\begin{proof}
-Let \(\eta\in C_c^\infty((\frac78,\frac98))\) be equal to \(1\) near
-\(1\).  By \eqref{eq:mR} the multiplier
-\(m_R(\abs\xi/t)(1-\eta(\abs\xi/t))\) and its derivatives of order at
-most \(3\) are \(O(R^{-L}(1+\abs\xi)^{-L})\), uniformly in
-\(1\le t\le2\).  Hence its kernel is \(O(R^{-L}(1+\abs z)^{-3})\), and,
-by Young's inequality, the corresponding part of the maximal operator
-is bounded on \(L^p\) with norm \(O(R^{-L})\).
-
-For the main part we put \(u=R(t-\abs\xi)\), so that
-\(\abs\xi/t=1-u/(Rt)\), and we define
-\[
- b_R(u,t)=(m_R\eta)\Bigl(1-\frac u{Rt}\Bigr),\qquad u\in\RR,\ \tfrac34\le t\le\tfrac52 .
-\]
-This function vanishes for \(\abs u>5R/16\), and, by \eqref{eq:mR},
-\(\abs{\partial_u^i\partial_t^lb_R(u,t)}\le C_{i,l,L}(1+\abs u)^{-L}\),
-uniformly in \(R\).  Let \(\sum_{\ell\in\ZZ}\phi(u-\ell)=1\) be a
-partition of unity with \(\phi\in C_c^\infty((-1,1))\), and let
-\(\chi_0\in C_c^\infty((\frac34,\frac52))\) be equal to \(1\) on
-\([1,2]\).  Expanding in a Fourier series in \(t\) on \([0,4]\), we
-write
-\[
- \chi_0(t)\,\phi(v)\,b_R(v+\ell,t)=\sum_{q\in\ZZ}a_{q,\ell}(v)\,e^{i\pi qt/2},
- \qquad\norm{a_{q,\ell}^{(i)}}_\infty\le C_{i,L}(1+\abs q+\abs\ell)^{-L},
-\]
-where the functions \(a_{q,\ell}\) are supported in \([-1,1]\) and
-vanish for \(\abs\ell>5R/16+1\).  For \(1\le t\le2\) we therefore have
-\[
- (m_R\eta)(\abs\xi/t)=\sum_{\ell}\phi(u-\ell)b_R(u,t)
- =\sum_{q,\ell}e^{i\pi qt/2}\,a_{q,\ell}\Bigl(R\bigl(t-\tfrac\ell R-\abs\xi\bigr)\Bigr).
-\]
-Each term is a multiplier of the form \eqref{eq:annulus} with the bump
-\(a_{q,\ell}\) and the radius \(t-\ell/R\in[\frac12,3]\), times a
-factor of modulus one.  Hence Proposition~\ref{prop:strong}, applied
-with the bump functions \(a_{q,\ell}\), yields
-\[
- \Bigl\lVert\sup_{1\le t\le2}\abs{(m_R\eta)(\abs D/t)f}\Bigr\rVert_{L^p(B_R)}
- \oless\sum_{q,\ell}(1+\abs q+\abs\ell)^{-L}R^{\Lambda(p)}\norm f_p
- \lesssim R^{\Lambda(p)}\norm f_p .\qedhere
-\]
-\end{proof}
-
-\begin{proof}[Proof of Theorem~\ref{thm:global}]
-Let \(1<p<2\) and \(\lambda>\Lambda(p)\).  Since \(\Lambda\) is
-continuous, there are exponents \(1<p_1<p<p_2<2\) such that
-\(\lambda>\Lambda(p_1)\) and \(\lambda>\Lambda(p_2)\).  By
-Lemma~\ref{lem:transfer} and Proposition~\ref{prop:tao}, the operator
-\(T^\lambda_*\) is of weak types \((p_1,p_1)\) and \((p_2,p_2)\).  Since
-\(T^\lambda_*\) is sublinear, the Marcinkiewicz interpolation theorem
-implies that it is bounded on \(L^p\).  The case \(p=2\),
-\(\lambda>0\), is contained in \cite[Theorem~1.3]{LW26}.  Finally, the
-inequality \(\frac3{2p}-1\ge\frac5{6p}-\frac12\) holds if and only if
-\(1/p\ge3/4\); hence \(\Lambda(p)=\frac3{2p}-1\) for \(1<p\le4/3\).
-\end{proof}
+completes the proofs of Proposition~\ref{prop:discrete} and of
+Theorems~\ref{thm:local} and~\ref{thm:global}.  \qed
 
 \begin{thebibliography}{99}
 \bibitem{Car83} A.~Carbery, The boundedness of the maximal

@@ -120,12 +120,10 @@ every \(\lambda>\max\{0,\frac3{2p}-1\}\).
 Partial results towards Conjecture~\ref{conj:tao} were obtained by Tao
 \cite{Tao02}, Li and Wu \cite{LW20}, Gan and Wu \cite{GW} and Kim
 \cite{Kim}.  Recently, Li and Wu \cite{LW26} proved the conjecture in
-the range \(5/3\le p\le2\).  By interpolation between their estimate
-at \(p=5/3\) and the elementary estimate at \(p=1\), carried out for the
-localized operators introduced in Section~\ref{sec:mainresults} (see
-Section~\ref{sec:global}), one obtains the boundedness of
-\(T^\lambda_*\) on \(L^p(\RR^2)\) for
-\(\lambda>\max\{0,\frac5{4p}-\frac34\}\).
+the range \(5/3\le p\le2\).  Interpolation between their estimate
+at \(p=5/3\) and the elementary estimate at \(p=1\) gives the
+boundedness of \(T^\lambda_*\) on \(L^p(\RR^2)\) for
+\(\lambda>\max\{0,\frac5{4p}-\frac34\}\) (see Section~\ref{sec:global}).
 
 \subsection{Main results}\label{sec:mainresults}
 In this paper we prove Conjecture~\ref{conj:tao} for \(1<p\le4/3\), and
@@ -331,13 +329,15 @@ In the product of the two bounds, the density cancels against \(\nu\).
 
 \emph{Step~3: The spatial scale determines the resolution in the
 radius.}  If \(f\) is supported in a square of side \(q\), then, as a
-function of \(t\), the quantity \(S_{t,R}f(x)\) equals
-\(e^{it\varrho(x)}\) times a function that is essentially constant on
-intervals of length \(1/q\) (Lemma~\ref{lem:locconst}).  Consequently,
-the modulus of the output, as well as the product of two such outputs,
-is essentially constant on intervals of length \(1/q\), and all radii
-in such an interval can be treated as a single radius.  Thus it
-matters not only how many
+function of \(t\), each angular piece of \(S_{t,R}f(x)\) varies at
+scale \(1/q\) after a modulation: there is a real number \(\varrho\),
+depending on \(x\), on the square and on the angular piece, such that
+each application of \(\partial_t-i\varrho\) costs a factor \(q\)
+(Lemma~\ref{lem:locconst}).  Consequently, the modulus of a product of
+two such pieces at a radius \(t_0\) is controlled by its average over
+the radii at distance at most \(1/q\) from \(t_0\)
+(Corollary~\ref{cor:locconst}), and all radii in such an interval can
+be treated as a single radius.  Thus it matters not only how many
 radii a tube uses, but also how these radii are distributed among the
 intervals of length \(1/q\).  Combining this merging procedure with the
 energy carried by the intervals that contain selected radii, we obtain
@@ -387,9 +387,9 @@ distributed across scales.  Section~\ref{sec:tubes} recalls the
 selection procedure of Li and Wu and proves a bilinear estimate on
 tubes, which yields the density gain, and Section~\ref{sec:energy}
 estimates the energy of the input in single squares.  In
-Section~\ref{sec:locconst} we establish the local constancy of the
-output in the radial variable, and in Section~\ref{sec:merge} we use
-this to establish the merging estimate.  Section~\ref{sec:incidence}
+Section~\ref{sec:merge} we establish the local constancy of the
+output in the radial variable and use it to prove the merging
+estimate.  Section~\ref{sec:incidence}
 contains the incidence bound for squares and tubes and, in
 Section~\ref{sec:proof}, the proof of Proposition~\ref{prop:piece}, in
 which these estimates are combined at two scales.
@@ -399,18 +399,17 @@ Section~\ref{sec:global}.
 From the literature we use the broad--narrow lemma
 \cite[Lemma~4.3]{LW26} and the reduction of \cite[Section~4.2]{LW26},
 the estimate \cite[Theorem~1.4]{LW26} at \(p=5/3\), C\'ordoba's argument
-\cite{Cor77}, which we reproduce in the form needed
-(Lemma~\ref{lem:cordoba}), and Tao's reduction of \(T^\lambda_*\) to
+\cite{Cor77} (Lemma~\ref{lem:cordoba}), and Tao's reduction of \(T^\lambda_*\) to
 \(S^*_R\) \cite{Tao98} in the form of \cite[Proposition~2.1]{LW20}.
 The new ingredients are the local energy estimate
 (Lemma~\ref{lem:locenergy}), the local constancy in the radius
-(Lemma~\ref{lem:locconst}), the merging estimate
+(Lemma~\ref{lem:locconst} and Corollary~\ref{cor:locconst}), the merging estimate
 (Proposition~\ref{prop:mergeE}), the incidence bound
 (Corollary~\ref{cor:incidence}) and their combination at two scales in
 Section~\ref{sec:proof}.
 
 \subsection{Notation}\label{sec:notation}
-We follow the notation of \cite{LW26,LW20} as closely as possible;
+We follow the notation of \cite{LW26,LW20};
 Table~\ref{tab:notation} lists the main symbols and their sources.  We
 write \(A\lesssim B\) if \(A\le CB\) for a constant \(C\), \(A\sim B\) if
 \(A\lesssim B\lesssim A\), and \(A\oless B\) if for every \(\eps>0\)
@@ -581,8 +580,7 @@ Plancherel's theorem,
  h^2\abs F\le\sum_j\norm{S_jf}_2^2\lesssim\norm f_2^2\le\abs E ,
  \qquad\text{hence}\qquad h^4\abs F^3\lesssim\abs E^2\abs F\lesssim R^2\abs E^2 .
 \end{equation}
-These bounds hold for every measurable set \(E\subset3B_R\) and every
-function \(f\) with \(\abs f\le\ind_E\).  The first one implies
+The first of these bounds implies
 \eqref{eq:disc} when \(\abs E\le R^{-3/2}\), and the second one when
 \(\abs E\ge R^{3/2}\).  If \(R^{-3/2}<\abs E<R^{3/2}\), then
 \eqref{eq:disc} follows directly from the bounds
@@ -715,13 +713,12 @@ points of \(F\) at which the corresponding operator exceeds \(h/63\)
 has measure at least \(\abs F/63\).  We replace each \(F_j\) by its
 intersection with this set, \(S_j\) by \(S_{\sigma_0,j}\), and \(h\) by
 \(h/63\).  From now on, all caps lie in the arc of length \(2/10\)
-concentric with \(\sigma_0\), and \(e_0\) denotes the centre of
-\(\sigma_0\).  In particular, two caps at distance \(\rho\) from each
+concentric with \(\sigma_0\).  In particular, two caps at distance \(\rho\) from each
 other are also at distance at least \(\rho\) from each other's
 antipodes.
 
 \emph{Step 1: Broad and narrow points.}  By \cite[Lemma~4.3]{LW26},
-whose proof applies verbatim to \(S_{\sigma_0,j}f\), every point
+applied to \(S_{\sigma_0,j}f\), every point
 \(x\in F_j\) is of one of the following two kinds.
 \begin{itemize}
 \item \(x\) is \(\alpha\)-\emph{broad} for some \(\alpha\) with
@@ -784,7 +781,7 @@ of a factor \((\log R)^C\).  In Section~\ref{sec:proof} this
 observation is used to ensure that the number of squares of a given
 size met by a tube is essentially the same for all tubes.
 
-The tube structure is natural for the following reason.  By
+By
 Lemma~\ref{lem:kernel}\,(ii),\,(iii) below, the kernel of
 \(S_{\tau,j}\) is concentrated on the rectangle of dimensions
 \(\alpha R\times R\) centred at the origin whose long side is parallel
@@ -869,8 +866,7 @@ a scale at which \(w_T\) is essentially constant; hence
 \begin{equation}\label{eq:projection}
  \norm{w_TS_{\tau',t}g'}_2\lesssim\norm{w_TS_{\tau^*,t}g'}_2 ,
 \end{equation}
-and the same bound holds for \(\tau\) (with a slightly smaller exponent
-\(L\) in the weight on the right-hand side).  This proves (i).
+and the same bound holds for \(\tau\).  This proves (i).
 
 (ii) The Fourier transform of \(g_1=\sT S_{\theta,t}g\) is supported in
 a rectangle of dimensions \(CR^{-1/2}\times CR^{-1}\), dual to \(T\).
@@ -1085,183 +1081,137 @@ follows that
 \]
 \end{proof}
 
-\section{Local constancy in the radial variable}\label{sec:locconst}
+\section{Local constancy and merging of radii}\label{sec:merge}
 
-If \(f\) is supported in a square of side \(q\), then
-\(\abs{S_{t,R}f(x)}\) is essentially constant as \(t\) ranges over an
-interval of length \(1/q\).  Heuristically, this is because the kernel
-of \(S_{t,R}\) is the product of \(R^{-1}\abs z^{-1/2}e^{\pm it\abs z}\)
-and a smooth factor, while \(\abs{x-y}\) varies by at most \(\sqrt2\,q\)
-as \(y\) ranges over the square.  In this section we make this
-heuristic precise.  Throughout the section, a selection is fixed,
-\(\sigma_0\) denotes the arc of Step~0 in Section~\ref{sec:selection},
-and \(e_0\) denotes its centre.
+If \(f\) is supported in a square of side \(q\), then the angular pieces
+of \(S_{t,R}f(x)\) vary at scale \(1/q\) in the radius \(t\), after a
+modulation.  We prove this in Section~\ref{sec:locconst} and use it in
+Section~\ref{sec:mergeest} to treat the radii in an interval of length
+\(1/q\) as a single radius.
+
+\subsection{Local constancy in the radial variable}\label{sec:locconst}
+Recall from Section~\ref{sec:locenergy} that \(\widetilde S_{\tau,t}\)
+has the multiplier \(a_\tau(\xi)\chi(\abs\xi)a(R(t-\abs\xi))\), where
+\(\chi\) is supported in \((\frac14,4)\).  We transfer the
+differentiation in \(t\) to the amplitude by integrating by parts along
+a vector field that differentiates the phase at a constant rate.
 
 \begin{lemma}[Local constancy in \(t\)]\label{lem:locconst}
-Let \(\tau\) be an \(\alpha\)-cap as in Step~0, let \(1\le q\le2R\), let
-\(Q\) be a square of side \(q\) with centre \(c\), and let \(g\in L^1\)
-be supported in \(Q\).  For \(x\in\RR^2\), put \(\varrho(x)=\abs{x-c}\)
-if \((x-c)\cdot e_0\ge0\) and \(\varrho(x)=-\abs{x-c}\) otherwise.  Then
-for every \(x\) there is a bounded function \(G_x\) on \(\RR\) whose
-Fourier transform is supported in the interval
+Let \(\tau\) be an \(\alpha\)-cap as in Step~0 of
+Section~\ref{sec:selection}, let \(q\ge1\), and let \(g\in L^1\) be
+supported in a square of side \(q\) with centre \(c\).  For every
+\(x\in\RR^2\) there is a real number \(\varrho=\varrho(x,c,\tau)\) such
+that, for every integer \(n\ge0\),
 \[
- \bigl\{s\in\RR:\ \abs{s-\varrho(x)}\le R^\eps(q+\alpha^{-1})\bigr\}
+ \sup_{t\in\RR}\bigl\lvert(\partial_t-i\varrho)^n\,\widetilde S_{\tau,t}g(x)\bigr\rvert
+ \le C_n\,\frac\alpha R\,q^n\norm g_1 .
 \]
-and such that
-\(\sup_{t\in\RR}\abs{\widetilde S_{\tau,t}g(x)-G_x(t)}\le C_LR^{-L}\norm g_1\).
 \end{lemma}
 
-Thus, as a function of the radius \(t\), the quantity
-\(\widetilde S_{\tau,t}g(x)\) is, up to a negligible error, the product
-of \(e^{it\varrho(x)}\) and a function that is essentially constant on
-intervals of length \(R^{-\eps}(q+\alpha^{-1})^{-1}\).
-
 \begin{proof}
-\emph{Step 1: Fourier transform in \(t\).}  For fixed \(\xi\),
-\(\int_\RR a(R(t-\abs\xi))e^{-ist}\,dt=R^{-1}\widehat a(s/R)e^{-is\abs\xi}\).
-Hence the Fourier transform of \(t\mapsto\widetilde S_{\tau,t}g(x)\) is
+We parametrize an arc containing the angular support of \(a_\tau\) by
+\(\omega(u)=(\cos(\psi_0+\delta u),\sin(\psi_0+\delta u))\),
+\(\abs u\le1\), where \(\psi_0\) and \(\delta\sim\alpha\),
+\(\delta\le1/5\), are chosen so that \(a_\tau(\omega(u))\) vanishes
+near \(u=\pm1\).  We write \(\phi(u)=(x-c)\cdot\omega(u)\) and
+\(g_c(y)=g(c+y)\).  In polar coordinates \(\xi=r\omega(u)\),
+\begin{equation}\label{eq:polar}
+ \widetilde S_{\tau,t}g(x)=\frac\delta{(2\pi)^2}\iint
+ a(R(t-r))\,e^{ir\phi(u)}A(r,u)\,dr\,du,
+\end{equation}
+where \(A(r,u)=r\chi(r)\,a_\tau(\omega(u))\,\widehat{g_c}(r\omega(u))\).
+The function \(u\mapsto a_\tau(\omega(u))\) has bounded derivatives of
+every order, and \(g_c\) is supported in \(B(0,q)\).  Hence the
+derivatives of \(A\) of order at most \(n\) are bounded by
+\(C_nq^n\norm g_1\).
+
+We choose \(\varrho\) and a function \(b\) on \([-1,1]\), whose
+derivatives of every order are bounded uniformly in \(x\), \(c\) and
+\(\tau\), such that \(\phi-\varrho=b\phi'\) on \([-1,1]\).  If
+\(\phi'(u_*)=0\) for some \(\abs{u_*}\le2\), we take
+\(\varrho=\phi(u_*)\); then \(\phi(u)=\varrho\cos(\delta(u-u_*))\) and
+\(b(u)=\delta^{-1}\tan(\delta(u-u_*)/2)\).  Otherwise we take
+\(\varrho=\phi(0)\) and \(b=(\phi-\phi(0))/\phi'\).  In this case the
+zeros of \(\phi'\) are at distance at least \(1\) from \([-1,1]\), so
+that \(\mu=\inf_{[-1,1]}\abs{\phi'}\gtrsim\delta^2\abs{x-c}\).  The
+derivatives of \(\phi'\) of positive order are
+\(O(\delta^2\abs{x-c})\); hence \(\phi'/\mu\) and
+\((\phi-\phi(0))/\mu\) have bounded derivatives of every order, and so
+does their quotient \(b\).
+
+The vector field \(V=\partial_r-r^{-1}b(u)\partial_u\) satisfies
+\(V(r\phi)=\varrho\) and \(V[a(R(t-r))]=-\partial_t[a(R(t-r))]\).
+Integrating by parts in \eqref{eq:polar}, we obtain
 \[
- s\longmapsto R^{-1}\widehat a(s/R)\,U(x,s),\qquad
- U(x,s)=(2\pi)^{-2}\int a_\tau(\xi)\chi(\abs\xi)\widehat g(\xi)e^{i(x\cdot\xi-s\abs\xi)}\,d\xi .
+ (\partial_t-i\varrho)\widetilde S_{\tau,t}g(x)
+ =\frac\delta{(2\pi)^2}\iint a(R(t-r))\,e^{ir\phi(u)}
+ \bigl[\partial_rA-r^{-1}\partial_u(bA)\bigr]\,dr\,du .
 \]
-The function \(U(\cdot,s)\) is the solution at time \(s\) of the
-half-wave equation whose initial datum is the part of \(g\) with
-frequencies in \(C_\tau\).  We have to show that \(U(x,s)\) is
-negligible unless \(s\) is close to \(\varrho(x)\).
-
-\emph{Step 2: Factorization.}  Let \(b_0\) be a smooth function on
-\(\Sph\) that is equal to \(1\) on the arc of length \(3/10\) concentric
-with \(\sigma_0\) and supported in the concentric arc of length
-\(4/10\).  Then
-\(\omega\cdot e_0>9/10\) on \(\supp b_0\), and \(b_0=1\) on
-\(\supp a_\tau\).  Therefore \(U(\cdot,s)=k_\tau*V(\cdot,s)\), where
-\(k_\tau\) is the inverse Fourier transform of
-\(a_\tau(\xi)\widetilde\chi(\abs\xi)\) for a bump
-\(\widetilde\chi\in C_c^\infty((\frac18,8))\) equal to \(1\) on
-\(\supp\chi\), and
-\begin{gather*}
- V(x,s)=\int W(x-y,s)g(y)\,dy,\\
- W(z,s)=(2\pi)^{-2}\int b_0(\xi/\abs\xi)\chi(\abs\xi)e^{i(z\cdot\xi-s\abs\xi)}\,d\xi .
-\end{gather*}
-
-\emph{Step 3: Two kernel estimates.}  First,
-\(\abs{k_\tau(w)}\le C_L\alpha(1+\abs{w\cdot e(\tau)})^{-L}(1+\alpha\abs{w\cdot e(\tau)^\perp})^{-L}\);
-in particular \(\norm{k_\tau}_1\lesssim1\) and
-\(\int_{\abs w>R^\eps\alpha^{-1}}\abs{k_\tau}\le C_LR^{-\eps L}\).
-Second, writing \(\ind_\pm(z)=1\) if \(\pm z/\abs z\in\supp b_0\) and
-\(\ind_\pm(z)=0\) otherwise,
-\begin{equation}\label{eq:wave}
- \abs{W(z,s)}\le C_L\Bigl[\frac{\ind_+(z)}{(1+\abs{s-\abs z})^{L}}
- +\frac{\ind_-(z)}{(1+\abs{s+\abs z})^{L}}
- +\frac1{(1+\abs z)^{L}(1+\abs{\abs s-\abs z})^{L}}\Bigr].
-\end{equation}
-Indeed, in polar coordinates
-\(W(z,s)=(2\pi)^{-2}\int\chi(\rho)\rho\,\widehat{b_0d\sigma}(\rho z)e^{-is\rho}\,d\rho\),
-and by stationary phase \cite[Chapter~VIII]{Ste93}
-\(\widehat{b_0d\sigma}(\zeta)=e^{i\abs\zeta}B_+(\zeta)+e^{-i\abs\zeta}B_-(\zeta)\),
-where for \(\abs\zeta\ge1\) the functions
-\(\rho\mapsto B_\pm(\rho\zeta)\), \(\frac14\le\rho\le4\), have all
-derivatives \(O(\abs\zeta^{-1/2})\), and even \(O(\abs\zeta^{-L})\) when
-\(\pm\zeta/\abs\zeta\notin\supp b_0\).  Integration by parts in \(\rho\)
-yields \eqref{eq:wave}; for \(\abs z\le1\), the function
-\(\rho\mapsto\widehat{b_0d\sigma}(\rho z)\) has bounded derivatives, and
-only the last term is needed.
-
-\emph{Step 4: Estimate for \(V\).}  We claim that for every \(x'\),
-\begin{equation}\label{eq:Vsmall}
- \abs{s-\varrho(x')}>5q+3R^\eps\quad\Longrightarrow\quad
- \abs{V(x',s)}\le C_LR^{-\eps L}\norm g_1 .
-\end{equation}
-Let \(y\in Q\), so that \(\abs{y-c}\le q\), put \(z=x'-y\), and suppose
-that one of the three terms in \eqref{eq:wave} exceeds \(R^{-\eps L}\).
-If this is the first term, then \(z\cdot e_0>\frac9{10}\abs z\) and
-\(\abs{s-\abs z}\le R^\eps\).  When \(\abs z\ge2q\), this implies
-\((x'-c)\cdot e_0>0\), so that \(\varrho(x')=\abs{x'-c}\) and
-\(\abs{s-\varrho(x')}\le R^\eps+q\); when \(\abs z<2q\), we have
-\(\abs{x'-c}<3q\) and \(\abs s<2q+R^\eps\).  The second term is treated
-in the same way.  If it is the third term, then \(\abs z\le R^\eps\) and
-\(\abs s\le2R^\eps\), so that \(\abs{x'-c}\le R^\eps+q\).  In all cases
-\(\abs{s-\varrho(x')}\le5q+3R^\eps\).  This proves \eqref{eq:Vsmall}.
-
-\emph{Step 5: Estimate for \(U\).}  Let \(\varrho_0=R^\eps\alpha^{-1}\).
-We claim that
-\begin{equation}\label{eq:Usmall}
- \abs{s-\varrho(x)}>10(q+\varrho_0)\quad\Longrightarrow\quad
- \abs{U(x,s)}\le C_LR^{-\eps L}\norm g_1 .
-\end{equation}
-In the representation \(U(x,s)=\int k_\tau(x-x')V(x',s)\,dx'\), the
-contribution of the points \(x'\) with \(\abs{x-x'}>\varrho_0\) is
-\(O(R^{-\eps L})\norm g_1\), by Step~3 and the bound
-\(\abs V\lesssim\norm g_1\).  Now let \(\abs{x-x'}\le\varrho_0\).
-If \((x-c)\cdot e_0\) and \((x'-c)\cdot e_0\) are both non-negative or
-both negative, then \(\abs{\varrho(x)-\varrho(x')}\le\varrho_0\) and
-\eqref{eq:Vsmall} applies, since \(10(q+\varrho_0)-\varrho_0>5q+3R^\eps\).
-Otherwise, \(\abs{(x'-c)\cdot e_0}\le\varrho_0\), and hence
-\(\abs{(x'-y)\cdot e_0}\le\varrho_0+q\) for \(y\in Q\).  For the points
-\(y\) with \(\abs{x'-y}\ge2(\varrho_0+q)\), the directions
-\(\pm(x'-y)/\abs{x'-y}\) are outside \(\supp b_0\) and
-\(\abs{x'-y}>R^\eps\), so that \(\abs{W(x'-y,s)}\le C_LR^{-\eps L}\) by
-\eqref{eq:wave}.  For the remaining points \(y\) we have
-\(\abs{x-c}<3(\varrho_0+q)\), so that \(\abs s>7(\varrho_0+q)\) and
-\(\abs{\abs s-\abs{x'-y}}>5(\varrho_0+q)\ge5R^\eps\); again
-\(\abs{W(x'-y,s)}\le C_LR^{-\eps L}\).  This proves \eqref{eq:Usmall}.
-
-\emph{Step 6: Conclusion.}  Let \(\eta_0\in C_c^\infty((-2,2))\) be
-equal to \(1\) on \([-1,1]\), let \(\Lambda_0=10(q+\varrho_0)\), and define \(G_x\) by
-\(\widehat{G_x}(s)=R^{-1}\widehat a(s/R)U(x,s)\eta_0((s-\varrho(x))/\Lambda_0)\).
-By \eqref{eq:Usmall} and \(\int R^{-1}\abs{\widehat a(s/R)}\,ds\lesssim1\),
-the difference \(\widetilde S_{\tau,t}g(x)-G_x(t)\) is
-\(O(R^{-\eps L})\norm g_1\), and \(\widehat{G_x}\) is supported where
-\(\abs{s-\varrho(x)}\le2\Lambda_0\le40R^\eps(q+\alpha^{-1})\).  Since
-\(\eps\) and \(L\) are arbitrary, the lemma follows after replacing
-\(\eps\) by \(\eps/2\).
+This is \eqref{eq:polar} with a new amplitude, obtained from \(A\) by a
+first-order differential operator whose coefficients have bounded
+derivatives of every order on the support of \(A\).  Iterating \(n\)
+times and using \(\int_\RR\abs{a(R(t-r))}\,dr=R^{-1}\norm a_1\), we
+obtain the lemma.
 \end{proof}
 
 \begin{corollary}\label{cor:locconst}
-Let \(\tau,\tau'\) be \(\alpha\)-caps as in Step~0, let
-\(\alpha^{-1}\le q\le2R\), and let \(g,g'\in L^1\) be supported in
-squares of side \(q\).  Put \(\ell_0=R^\eps q\).  For all \(x\in\RR^2\)
-and \(t_0\in\RR\),
+Let \(\tau,\tau'\) be \(\alpha\)-caps as in Step~0, let \(q\ge1\), and
+let \(g,g'\in L^1\) be supported in squares \(Q\) and \(Q'\) of side
+\(q\).  For \(x\in\RR^2\) put
+\(W(t)=\widetilde S_{\tau,t}g(x)\,\widetilde S_{\tau',t}g'(x)\), and let
+\(\ell_0=R^\eps q\).  Then, for all \(t_0\in\RR\) and \(L>0\),
 \[
- \abs{\widetilde S_{\tau,t_0}g(x)\,\widetilde S_{\tau',t_0}g'(x)}
- \le C_L\,\ell_0\int_\RR
- \frac{\abs{\widetilde S_{\tau,t}g(x)\,\widetilde S_{\tau',t}g'(x)}}{(1+\ell_0\abs{t-t_0})^{L}}\,dt
+ \abs{W(t_0)}\le C_L\,\ell_0\int_{\abs{t-t_0}\le1/\ell_0}\abs{W(t)}\,dt
+ +C_LR^{-L}\norm g_1\norm{g'}_1 .
+\]
+In particular,
+\[
+ \abs{W(t_0)}\le C_L\,\ell_0\int_\RR
+ \frac{\abs{W(t)}}{(1+\ell_0\abs{t-t_0})^{L}}\,dt
  +C_LR^{-L}\norm g_1\norm{g'}_1 .
 \]
 \end{corollary}
 
 \begin{proof}
-Let \(G_x\) and \(G_x'\) be the functions given by
-Lemma~\ref{lem:locconst} (with \(\eps/2\) in place of \(\eps\)).  The
-Fourier transform of the product \(G_xG_x'\) is supported in an
-interval of length at most \(\ell_0\), and hence
-\(G_xG_x'=(G_xG_x')*\phi\) for a function \(\phi\) with
-\(\abs{\phi(t)}\le C_L\ell_0(1+\ell_0\abs t)^{-L}\).  Replacing \(G_x\)
-and \(G_x'\) by \(\widetilde S_{\tau,t}g(x)\) and
-\(\widetilde S_{\tau',t}g'(x)\) introduces an error
-\(O(R^{-L})\norm g_1\norm{g'}_1\), since all four functions are
-\(O(\norm g_1)\) and \(O(\norm{g'}_1)\), respectively.
+Let \(\varrho\) and \(\varrho'\) be the numbers given by
+Lemma~\ref{lem:locconst} for \((g,\tau)\) and \((g',\tau')\), and let
+\(n>L/\eps\) be an integer.  By Leibniz's rule and
+Lemma~\ref{lem:locconst}, the \(n\)-th derivative of
+\(e^{-it(\varrho+\varrho')}W(t)\) is bounded by
+\(C_nq^n\norm g_1\norm{g'}_1\).  Let
+\(I=[t_0-\ell_0^{-1},t_0+\ell_0^{-1}]\), and let \(P\) be the Taylor
+polynomial of degree \(n-1\) of this function at \(t_0\).  On \(I\) the
+remainder is bounded by
+\(C_n(q/\ell_0)^n\norm g_1\norm{g'}_1=C_nR^{-\eps n}\norm g_1\norm{g'}_1\).
+Since all norms on the space of polynomials of degree less than \(n\)
+on \([-1,1]\) are equivalent, we obtain after rescaling
+\[
+ \abs{W(t_0)}=\abs{P(t_0)}\le C_n\abs I^{-1}\int_I\abs{P(t)}\,dt
+ \le C_n\abs I^{-1}\int_I\abs{W(t)}\,dt+C_nR^{-\eps n}\norm g_1\norm{g'}_1 .
+\]
+This is the first inequality, because \(\abs I^{-1}=\ell_0/2\) and
+\(\eps n>L\).  The second one follows, since
+\((1+\ell_0\abs{t-t_0})^{-L}\ge2^{-L}\) on \(I\).
 \end{proof}
 
-\section{Merging radii}\label{sec:merge}
-
-Let \(T\) be a tube of the selection, and let \(q\ge\alpha^{-1}\) be a
-power of two.  By Lemma~\ref{lem:locconst}, the modulus of the
-contribution of a single square \(Q\in\cD_q(T)\) to \(S_{\tau,j}f\) on
-\(T\) is essentially unchanged when \(t_j\) varies by less than
-\(1/q\).  The radii \(t_j\), \(j\in J_T\), that lie in a common
-interval of length \(1/q\) can therefore be treated as a single radius,
-and the corresponding sets \(T_j\) can be combined into one set.
-Moreover, only the intervals of length \(1/q\) around the
-\(\#J_T\le2\nu\) selected radii contribute, and their total length is
-approximately \(\nu/q\).  On these intervals we estimate the \(L^2\)
-mass of the contributions of single squares by its supremum over the
-radius, which is controlled by the local energy of
-Lemma~\ref{lem:locenergy}.  The cost of this procedure is a factor
+\subsection{Merging radii}\label{sec:mergeest}
+Let \(T\) be a tube of the selection, and let \(q\ge1\) be a power of
+two.  By Corollary~\ref{cor:locconst}, the product of the contributions
+of two squares \(Q,Q'\in\cD_q(T)\) to \(S_{\tau,j}f\) and
+\(S_{\tau',j}f\) at a point of \(T\) is controlled by its average over
+the radii at distance less than \(1/q\) from \(t_j\).  The radii
+\(t_j\), \(j\in J_T\), that lie in a common interval of length \(1/q\)
+can therefore be treated as a single radius, and the corresponding sets
+\(T_j\) can be combined into one set.  Moreover, only the intervals of
+length \(1/q\) around the \(\#J_T\le2\nu\) selected radii contribute,
+and their total length is approximately \(\nu/q\).  On these intervals
+we estimate the \(L^2\) mass of the contributions of single squares by
+its supremum over the radius, which is controlled by the local energy
+of Lemma~\ref{lem:locenergy}.  The cost of this procedure is a factor
 given by the number of squares in \(\cD_q(T)\).
 
 \begin{proposition}[Merging radii]\label{prop:mergeE}
-Let \(\alpha^{-1}\le q\le2R\) be a power of \(2\), and suppose that
+Let \(1\le q\le2R\) be a power of \(2\), and suppose that
 \(\#\cD_q(T)\le J\) for every tube \(T\) of the selection.  Then
 \begin{equation}\label{eq:mergeE}
  \bigl(h^2\abs F\bigr)^2\oless\nu\,\dens\cdot\frac q{R^2}\,J^2\abs E^2\,\cI_q ,
@@ -1272,10 +1222,8 @@ constant.
 \end{proposition}
 
 The factor \(J\) arises from an application of the Cauchy--Schwarz
-inequality to the sum over squares; no orthogonality between different
-squares is used.  The condition \(q\ge\alpha^{-1}\) is due to the term
-\(\alpha^{-1}\) in Lemma~\ref{lem:locconst}.  Since only pairs of points
-at distance at most \(2q\) contribute to \(\cI_q\), the estimate
+inequality to the sum over squares.  Since only pairs of points at
+distance at most \(2q\) contribute to \(\cI_q\), the estimate
 \eqref{eq:mergeE} can be applied at two different scales; this is the
 key point of Section~\ref{sec:proof}.
 
@@ -1412,8 +1360,7 @@ The merging estimate deteriorates when each tube meets many squares.
 On the other hand, a large family of tubes pointing in many different
 directions cannot all meet many of the same squares.  This is
 quantified by C\'ordoba's \(L^2\) argument for the Nikodym maximal
-function in the plane \cite{Cor77}, which we present in the form
-required here.
+function in the plane \cite{Cor77}.
 
 \begin{lemma}\label{lem:cordoba}
 Let \(0<w\le L\).  Let \(\{\rho_T\}_{T\in\mathcal T}\) be a finite
@@ -1686,8 +1633,7 @@ obtains
  \le C_{\beta,L}\,R^{\abs\beta}\,(1+R\abs{1-\abs\xi})^{-L},\qquad\xi\in\RR^2 .
 \end{equation}
 Thus \(m_R(\abs\xi/t)\) is a bump function adapted to the annulus of
-radius \(t\) and width \(R^{-1}\), with rapidly decaying tails; this is
-a precise version of \cite[(3.5)]{LW26}.
+radius \(t\) and width \(R^{-1}\), with rapidly decaying tails; compare \cite[(3.5)]{LW26}.
 
 \begin{proposition}[Tao]\label{prop:tao}
 Let \(1<p<2\) and \(\lambda>\lambda_0\ge0\).  Suppose that for every

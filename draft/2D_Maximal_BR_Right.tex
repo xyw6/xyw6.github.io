@@ -60,12 +60,7 @@
 We prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator
 \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
 \(\lambda>\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}\).  This settles a
-conjecture of Tao for \(1<p\le4/3\) and improves the known range for
-\(4/3<p<5/3\).  The main step is a sharp local estimate of restricted
-weak type \((\frac43,\frac43)\) for the maximal operator associated with
-annuli of width \(R^{-1}\), whose proof does not rely on decoupling
-inequalities.
-
+conjecture of Tao for \(1<p\le4/3\). Its proof rests on the observation that an input supported in a square of side \(q\) cannot distinguish radii that are closer than \(1/q\), so that such radii can be merged.  This is combined with a bilinear \(L^2\) estimate and with C\'ordoba's argument for the Nikodym maximal function.
 
 \end{abstract}
 \subjclass[2020]{Primary 42B15; Secondary 42B25}
@@ -301,8 +296,59 @@ following asymmetry: the single function \(f\) has to produce large
 values for many different radii, whereas each point of \(F\) uses only
 one radius.  The operators \(S_{t_j,R}\) corresponding to different
 radii are almost orthogonal on \(L^2(\RR^2)\), but the sets \(F_j\) are
-arbitrary.  The proof converts this asymmetry into a gain.  It consists
-of the following four steps.
+arbitrary.  The proof converts this asymmetry into a gain.
+
+\emph{The mechanism.}  The gain comes from the following fact: an
+input that is concentrated in space cannot distinguish nearby radii.
+Consider first a unit point mass \(f\) at a point \(c\).  Then
+\(S_{t,R}f(x)=K_{t,R}(x-c)\), where \(K_{t,R}\) is the kernel of
+\(S_{t,R}\), and for \(1\le\abs z\le4R\) the method of stationary phase
+gives, to leading order,
+\[
+ K_{t,R}(z)=R^{-1}\abs z^{-1/2}
+ \bigl(A_+(z,t)\,e^{it\abs z}+A_-(z,t)\,e^{-it\abs z}\bigr),
+\]
+where \(A_\pm\) and \(\partial_tA_\pm\) are bounded.  An angular piece of
+\(S_{t,R}f(x)\) retains one of the two terms.  As a function of \(t\), it
+is therefore an oscillation \(e^{\pm it\abs{x-c}}\) with a slowly varying
+amplitude: its value oscillates rapidly when \(\abs{x-c}\) is large, but
+its modulus is essentially the same for all radii.  Now let \(f\) be
+supported in a square of side \(q\) centred at \(c\).  Then an angular
+piece of \(S_{t,R}f(x)\) is a superposition of oscillations
+\(e^{\pm it\abs{x-y}}\) with \(\abs{x-y}=\abs{x-c}+O(q)\).  After
+multiplication by \(e^{\mp it\abs{x-c}}\), its frequencies in the
+variable \(t\) are \(O(q)\), and hence its modulus is essentially
+constant on intervals of \(t\) of length \(1/q\).  By contrast, an input
+that is spread over a ball of radius \(R\) can single out one of the
+\(R^{-1}\)-separated radii.
+
+To see what is gained, suppose that \(E\) is contained in a single
+square of side \(q\), and let us ignore the difference between
+\(S_{t,R}\) and its angular pieces.  If \(x\in F_j\), then
+\(\abs{S_{t_j,R}f(x)}>h\), and by the local constancy the average of
+\(\abs{S_{t,R}f(x)}^2\) over the radii \(t\) with \(\abs{t-t_j}\le1/q\)
+is \(\gtrsim h^2\).  Integrating over \(x\in F\) and applying
+Plancherel's theorem in \(x\) and in \(t\), we obtain
+\[
+ \frac{h^2\abs F}q\lesssim\int_{1/2}^3\norm{S_{t,R}f}_2^2\,dt
+ \lesssim\frac{\norm f_2^2}R\le\frac{\abs E}R ,
+ \qquad\text{that is,}\qquad
+ h^2\abs F\lesssim\frac qR\,\abs E .
+\]
+The orthogonality of the operators \(S_{t_j,R}\) alone gives only
+\(h^2\abs F\lesssim\abs E\).  The factor \(q/R\) expresses that the
+input distinguishes only about \(q\) of the \(R\) radii.  In the example
+of Remark~\ref{rem:sharp} we have \(q=R^{1/2}\), \(\abs E=R^{1/2}\),
+\(h\approx R^{-1}\) and \(\abs F\approx R^2\), so that both sides of the
+last inequality are comparable to \(1\), whereas the bound
+\(h^2\abs F\lesssim\abs E\) is off by the factor \(R^{1/2}\).
+
+For a general set \(E\), the input has to be divided into squares of
+side \(q\), and the contributions of different squares to the same point
+\(x\) carry different modulations.  Only the squares met by a tube
+through \(x\) in the relevant direction contribute, and treating them
+separately costs a factor given by their number.  The proof consists of
+the following four steps.
 
 \emph{Step~1: Tubes.}  By the broad--narrow analysis of Li and Wu
 \cite{LW26}, at each point of \(F\) either a single frequency direction
@@ -328,11 +374,11 @@ the distances between points of \(E\) (Lemma~\ref{lem:locenergy}).
 In the product of the two bounds, the density cancels against \(\nu\).
 
 \emph{Step~3: The spatial scale determines the resolution in the
-radius.}  If \(f\) is supported in a square of side \(q\), then, as a
-function of \(t\), each angular piece of \(S_{t,R}f(x)\) varies at
-scale \(1/q\) after a modulation: there is a real number \(\varrho\),
-depending on \(x\), on the square and on the angular piece, such that
-each application of \(\partial_t-i\varrho\) costs a factor \(q\)
+radius.}  The local constancy described above takes the following
+form.  If \(f\) is supported in a square of side \(q\), there is a real
+number \(\varrho\), depending on \(x\), on the square and on the angular
+piece, such that each application of \(\partial_t-i\varrho\) to an
+angular piece of \(S_{t,R}f(x)\) costs a factor \(q\)
 (Lemma~\ref{lem:locconst}).  Consequently, the modulus of a product of
 two such pieces at a radius \(t_0\) is controlled by its average over
 the radii at distance at most \(1/q\) from \(t_0\)
@@ -492,9 +538,11 @@ namely Conjecture~1.3 of Gan and Wu~\cite{GW}. Following the approach of
 \cite{LW20} and \cite{GW}, X.~Wang combined this inequality with the
 argument of those papers and obtained the boundedness of
 \(T^\lambda_*\) on \(L^{10/7}(\RR^2)\) for \(\lambda>7/60\).
-X.~Wang then consulted GPT-6.2 Astra about further refinements. GPT-6.2 Astra observed that the decoupling inequality is not needed at all: a
-geometric argument avoiding it gives the boundedness at \(p=10/7\) for
-\(\lambda>1/10\). X.~Wang noticed that, unlike the decoupling approach,
+X.~Wang then consulted GPT-6.2 Astra about further refinements.
+GPT-6.2 Astra observed that the decoupling inequality is not needed at
+all: a geometric argument avoiding it, namely the local constancy and
+merging of radii of Section~\ref{sec:merge}, gives the boundedness at
+\(p=10/7\) for \(\lambda>1/10\). X.~Wang noticed that, unlike the decoupling approach,
 this argument imposes only mild restrictions on \(p\), and could
 therefore improve the known range at other exponents as well. He asked
 GPT-6.2 Astra and Claude Fable 5.2 to apply the same method to obtain further

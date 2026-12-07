@@ -37,7 +37,7 @@
 \author{Xiangyu Wang} \address{Xiangyu Wang \\ Department of Mathematics University of Illinois Urbana-Champaign\newline \orcid{0009-0003-5983-6961}} \email{xw70@illinois.edu}
 
 \begin{abstract}
-We prove that the planar Bochner--Riesz means of any positive order converge almost everywhere for $f\in L^p(\mathbb R^2)$ with $8/5\le p\le 2$, improving the range $5/3\le p\le 2$ of Li and Wu. The proof combines a bilinear estimate, which turns the large values of one angular sector into weights for the dual fourth moment of a transverse sector, with a two-ends Furstenberg estimate at each crossing angle and with local constancy in the radius.
+We prove that the planar Bochner--Riesz means of any positive order converge almost everywhere for $f\in L^p(\mathbb R^2)$ with $8/5\le p\le 2$. The proof combines a bilinear estimate, which turns the large values of one angular sector into weights for the dual fourth moment of a transverse sector, with a two-ends Furstenberg estimate at each crossing angle and with local constancy in the radius.
 \end{abstract}
 
 \subjclass[2020]{Primary 42B15, 42B25; Secondary 42B08}
@@ -127,20 +127,60 @@ angular pieces $S_{\tau,j}f$ and $S_{\tau',j}f$ are large on
 $T_j=F_j\cap T$. The rest of the argument has three ingredients.
 
 \smallskip\noindent
-\emph{Transverse testing.} By a bilinear estimate, the product of two
-functions with frequencies in the sectors of $\tau$ and $\tau'$ of two thin
-annuli satisfies
+\emph{Transverse testing.} The central idea comes from the transverse
+covering $L^2$ argument of the author's earlier paper \cite[Section 3.2]{W}
+on local smoothing for Fourier integral operators. There one considers a
+union $X$ of small balls, each of which meets at least $\mu$ wave packets
+whose directions are transverse to a tested cap $\tau$, so that
+\[
+ \mu\,\one_X\lesssim\sum_{T'}\one_{T'} ,
+\]
+where the sum runs over the planks $T'$ of these transverse wave packets.
+On each single plank $T'$, the part $g_\tau$ of the function with
+frequencies in $\tau$ satisfies an $L^2$ estimate
+\cite[Lemma 3.17]{GHLW}, because its wave packets cross $T'$
+transversally. Integrating $|g_\tau|^2$ against the covering inequality
+and summing these estimates over the $m$ covering planks, one obtains an
+$L^2$ estimate for $g_\tau$ on $X$ with the factor $m/\mu$
+\cite[Lemma 3.2]{W}: the more often $X$ is covered by transverse planks,
+the better the estimate. In other words, the transverse part of the
+function, which a priori has nothing to do with the tested cap, supplies a
+restriction estimate for the tested cap on exactly the set where both are
+present.
+
+Here the same idea takes the following form. By a bilinear estimate, the
+product of two functions with frequencies in the sectors of $\tau$ and
+$\tau'$ of two thin annuli satisfies
 $\|GG'\|_2^2\lesssim(\alpha R^2)^{-1}\|G\|_2^2\|G'\|_2^2$. Hence, if $b$ has
 frequencies in the sector of $\tau'$ and $|b|\ge H$ on a set $A$, then every
 $G$ with frequencies in the sector of $\tau$ satisfies
 \[
- \int_A|G|^2\lesssim k\,\|G\|_2^2,\qquad k=\frac{\|b\|_2^2}{H^2\,\alpha R^2}
+ \int_A|G|^2\le H^{-2}\int|G\,b|^2\lesssim k\,\|G\|_2^2,
+ \qquad k=\frac{\|b\|_2^2}{H^2\,\alpha R^2}
 \]
-(Lemma \ref{lem:test}). Thus the large values of the second sector provide a
-restriction estimate for the first sector on exactly the set where it is
-needed, with a constant given by the energy of the second sector. We use
-these constants as weights in an application of the Cauchy--Schwarz
-inequality to the dual fourth moment (Section \ref{sec:fourth}).
+(Lemma \ref{lem:test}). The pointwise bound $H^2\one_A\le|b|^2$ plays the
+role of the covering inequality, with the height $H$ in place of the
+multiplicity $\mu$, and the bilinear estimate plays the role of the $L^2$
+estimate on a single transverse plank.
+
+The simplest example is a single wave packet $b$: suppose that
+$|b|\approx H$ on a tube $P$ of dimensions $R^{1/2}\times R$ whose
+direction lies in $\tau'$, and that $b$ is negligible elsewhere, so that
+$\|b\|_2^2\approx H^2R^{3/2}$ and $k\approx R^{-1/2}/\alpha$. A function
+$G$ with frequencies in the sector of $\tau$ is a sum of wave packets on
+tubes of the same dimensions, whose directions make an angle at least
+$\alpha$ with that of $P$. Such a tube meets $P$ in a piece of length about
+$R^{1/2}/\alpha$, which is the fraction $R^{-1/2}/\alpha$ of its length.
+Thus each wave packet of $G$ leaves only this fraction of its mass in $P$,
+and the inequality above says that the same is true of $G$ itself:
+$\int_P|G|^2\lesssim(R^{-1/2}/\alpha)\|G\|_2^2$. Lemma \ref{lem:test}
+replaces the tube $P$ by an arbitrary set $A$ on which the second sector
+is large; the constant $k$ then measures how much energy the second sector
+needs in order to reach the height $H$ on $A$. In this way the large
+values of the second sector provide a restriction estimate for the first
+sector on exactly the set where it is needed. We use the constants $k$ as
+weights in an application of the Cauchy--Schwarz inequality to the dual
+fourth moment (Section \ref{sec:fourth}).
 
 \smallskip\noindent
 \emph{Two-ends at each crossing angle.} We regard the pairs consisting of a
@@ -159,8 +199,11 @@ moment by $R^{O(\delta)}V^2/(u\eta)$, where $V$ is the largest total weight
 of a tube. The multiplicity $\mu$ enters this argument twice, once as a
 loss, in the count of overlapping products, and once as a gain, in the bound
 for the number of cells along a tube, and the two occurrences cancel. This
-use of one multiplicity with two opposite effects is modelled on the
-transverse covering argument of \cite[Section 3.2]{W}.
+use of one multiplicity with two opposite effects is also taken from
+\cite[Section 3]{W}. There the number $\mu$ of transverse packets through a
+ball is a loss in the refined decoupling inequality and a gain in the
+transverse covering estimate, and the exponents are chosen so that the two
+powers of $\mu$ cancel.
 
 \smallskip\noindent
 \emph{Radial averaging at adjacent scales.} The input removed at one scale
@@ -540,9 +583,16 @@ $|P(t_0)|^2\le C_n|I|^{-1}\int_I|P|^2$.
 \end{proof}
 
 \subsection{The transverse test}
-The next lemma is the basic device of this paper. It is a direct
-consequence of the bilinear estimate. We state it for averages over the
-radius of the second sector. When $\nu$ is the unit point mass at $t'$, the
+The next lemma is the basic device of this paper. It is the form taken
+here by the transverse covering argument of \cite[Lemma 3.2]{W}. In
+\cite{W} a set is covered by the planks of wave packets transverse to a
+tested cap, and an $L^2$ estimate for the tested cap on each plank is
+summed over the covering. Here the covering is replaced by a pointwise lower bound for the
+transverse sector on the set $A$, and the estimate on a single packet by
+the bilinear estimate of Lemma \ref{lem:bilinear}; the resulting constant
+$k$ is small when the transverse sector is large on $A$ compared with its
+energy. We state the lemma for averages over the radius of the second
+sector. When $\nu$ is the unit point mass at $t'$, the
 hypothesis says that $|S_{\sigma',t'}g|\ge H$ on $A$, and
 $k=\|S_{\sigma',t'}g\|_2^2/(H^2\alpha R^2)$.
 
@@ -1703,6 +1753,10 @@ $\eta_i\ge R^{-\delta}\eta_{i-1}$. As explained in Section
 \bibitem{CRdFV88} A. Carbery, J. L. Rubio de Francia and L. Vega,
 \emph{Almost everywhere summability of Fourier integrals}, J. London Math.
 Soc. (2) \textbf{38} (1988), no. 3, 513--524.
+
+\bibitem{GHLW} S. Gan, D. He, X. Li and S. Wu, \emph{On local smoothing
+estimates for wave equations}, preprint,
+\href{https://arxiv.org/abs/2502.05973}{arXiv:2502.05973}.
 
 \bibitem{GanWu} S. Gan and S. Wu, \emph{A weighted decoupling inequality and
 its application to the maximal Bochner--Riesz problem}, J. Funct. Anal.

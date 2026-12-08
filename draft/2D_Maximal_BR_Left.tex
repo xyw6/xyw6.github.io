@@ -1,5 +1,6 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,tikz}
 \usepackage{hyperref}
 \newtheorem{remark}{Remark}
 \hypersetup{
@@ -37,7 +38,7 @@
 \author{Xiangyu Wang} \address{Xiangyu Wang \\ Department of Mathematics University of Illinois Urbana-Champaign\newline \orcid{0009-0003-5983-6961}} \email{xw70@illinois.edu}
 
 \begin{abstract}
-We prove that the planar Bochner--Riesz means of any positive order converge almost everywhere for $f\in L^p(\mathbb R^2)$ with $8/5\le p\le 2$. The proof combines the framework of Li-Wu and the transverse covering argument of the author's earlier paper.
+We prove that the planar Bochner--Riesz means of any positive order converge almost everywhere for $f\in L^p(\mathbb R^2)$ with $8/5\le p\le 2$. The proof combines the framework of Li--Wu and the transverse covering argument of the author's earlier paper.
 \end{abstract}
 
 \subjclass[2020]{Primary 42B15, 42B25; Secondary 42B08}
@@ -86,6 +87,112 @@ Conjecture \ref{conj} is true when $n=2$ and $8/5\le p\le 2$. In particular,
 for every $\lambda>0$ and every $f\in L^p(\R^2)$ with $8/5\le p\le 2$, the
 means $T^\lambda_t f$ converge to $f$ almost everywhere as $t\to\infty$.
 \end{theorem}
+
+The estimate behind Theorem \ref{thm:BR} can be interpolated with the
+estimate of Guo and the author \cite{GW} at $p=4/3$. This gives the
+following improvement for $4/3<p<8/5$.
+
+\begin{corollary}\label{cor:global}
+For $1<p\le2$ let
+\begin{equation}\label{Lambda}
+ \Lambda(p)=\max\Bigl\{0,\ \frac1p-\frac58,\ \frac3{2p}-1\Bigr\} .
+\end{equation}
+If $\lambda>\Lambda(p)$, then $T^\lambda_*$ is bounded on $L^p(\R^2)$.
+\end{corollary}
+
+In the coordinates $(1/p,\lambda)$, the graph of $\Lambda$ is the polygonal
+line through the points
+\[
+ (\tfrac12,0),\qquad(\tfrac58,0),\qquad(\tfrac34,\tfrac18),\qquad(1,\tfrac12).
+\]
+The point $(\frac58,0)$ is Theorem \ref{thm:BR}, the point
+$(\frac34,\frac18)$ is the theorem of Guo and the author \cite{GW}, and the
+point $(1,\frac12)$ corresponds to the elementary bound of $T^\lambda_*$ by
+the Hardy--Littlewood maximal function when $\lambda>\frac12$. Thus
+$\Lambda$ coincides with the threshold of Conjecture \ref{conj} for
+$1/p\le5/8$ and for $1/p\ge3/4$. In the range $5/8<1/p<3/4$ it is the
+linear interpolation between the two endpoints, and its distance to the
+conjectured threshold is largest at $p=3/2$, where it equals $1/24$. Before
+Theorem \ref{thm:BR}, the best bounds in this range were those of
+\cite{GW}, which interpolate between $(\frac35,0)$, the endpoint of Li and
+Wu, and $(\frac34,\frac18)$. Table \ref{tab:orders} and Figure
+\ref{fig:region} compare $\Lambda$ with the previously known thresholds and
+with the conjecture.
+
+\begin{table}[ht]
+\centering
+\caption{Thresholds for $\lambda$: the estimate holds for $\lambda$
+strictly larger than the entry. The rows are
+$\max\{\frac3{4p}-\frac38,\frac7{6p}-\frac23\}$ from \cite{Tao02};
+$\max\{\frac3{4p}-\frac38,\frac6{5p}-\frac7{10}\}$ from \cite{LW20};
+the interpolation of the estimate $\lambda>\frac{21}{145}$ at
+$p=\frac{10}7$ from \cite[Theorem~1.5]{GanWu} with the bounds of
+\cite{LW20};
+$\max\{\frac{24}{23p}-\frac{27}{46},\frac9{14p}-\frac9{28},\frac6{5p}-\frac7{10}\}$
+from \cite{Kim}; $\max\{0,\frac5{4p}-\frac34\}$ from \cite{LW};
+$\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}$ from \cite{GW}; and
+$\Lambda(p)$ from \eqref{Lambda}.}\label{tab:orders}
+\smallskip
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$p$&$5/4$&$4/3$&$10/7$&$3/2$&$8/5$&$33/20$\\
+\midrule
+Tao (2002) &$4/15$&$5/24$&$3/20$&$1/8$&$3/32$&$7/88$\\
+Li--Wu (2019) &$13/50$&$1/5$&$3/20$&$1/8$&$3/32$&$7/88$\\
+Gan--Wu (2024) &$13/50$&$1/5$&$21/145$&$7/58$&$21/232$&$49/638$\\
+Kim (2024) &$13/50$&$1/5$&$33/230$&$5/46$&$9/112$&$3/44$\\
+Li--Wu (2024) &$1/4$&$3/16$&$1/8$&$1/12$&$1/32$&$1/132$\\
+Guo--Wang (2026) &$1/5$&$1/8$&$1/12$&$1/18$&$1/48$&$1/198$\\
+Corollary \ref{cor:global} &$1/5$&$1/8$&$3/40$&$1/24$&$0$&$0$\\
+Conjecture \ref{conj} &$1/5$&$1/8$&$1/20$&$0$&$0$&$0$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=30cm,y=21cm,font=\small]
+ \definecolor{LWblue}{RGB}{39,77,132}
+ \definecolor{oldgray}{RGB}{109,115,123}
+ \definecolor{draftgreen}{RGB}{0,112,97}
+ \definecolor{taobrown}{RGB}{143,77,44}
+ \definecolor{gwpurple}{RGB}{150,60,140}
+ \foreach \v in {.1,.2,.3}{\draw[black!11] (.55,\v)--(.85,\v);}
+ \fill[draftgreen!25] (.6,0)--(.625,0)--(.75,.125)--cycle;
+ \draw[->,black!75] (.545,0)--(.865,0) node[right] {$1/p$};
+ \draw[->,black!75] (.55,-.006)--(.55,.335) node[above] {$\lambda$};
+ \draw[oldgray,line width=.9pt,dash dot] (.55,.0375)--(.7,.15)--(.85,{13/40});
+ \draw[LWblue,line width=1.2pt] (.55,0)--(.6,0)--(.85,.3125);
+ \draw[gwpurple,line width=1.2pt,dashed] (.55,0)--(.6,0)--(.75,.125)--(.85,.275);
+ \draw[draftgreen,line width=2.2pt] (.55,0)--(.625,0)--(.75,.125)--(.85,.275);
+ \draw[taobrown,line width=1.1pt,densely dotted] (.55,0)--({2/3},0)--(.85,.275);
+ \foreach \v/\lab in {.6/{3/5},.625/{5/8},.6667/{2/3},.7/{7/10},.75/{3/4},.8/{4/5}}{
+   \draw[black!70] (\v,.004)--(\v,-.004) node[below] {$\lab$};}
+ \foreach \v/\lab in {.1/{1/10},.2/{1/5},.3/{3/10}}{
+   \draw[black!70] (.5525,\v)--(.5475,\v) node[left] {$\lab$};}
+ \fill[draftgreen!70!black] (.625,0) circle[radius=1.9pt];
+ \begin{scope}[shift={(.565,.305)}]
+  \draw[oldgray,line width=.9pt,dash dot] (0,0)--(.022,0);
+  \node[anchor=west] at (.026,0) {Tao (2002)};
+  \draw[LWblue,line width=1.2pt] (0,-.026)--(.022,-.026);
+  \node[anchor=west] at (.026,-.026) {Li--Wu (2024)};
+  \draw[gwpurple,line width=1.2pt,dashed] (0,-.052)--(.022,-.052);
+  \node[anchor=west] at (.026,-.052) {Guo--Wang (2026)};
+  \draw[draftgreen,line width=2.2pt] (0,-.078)--(.022,-.078);
+  \node[anchor=west] at (.026,-.078) {Corollary \ref{cor:global}};
+  \draw[taobrown,line width=1.1pt,densely dotted] (0,-.104)--(.022,-.104);
+  \node[anchor=west] at (.026,-.104) {Conjecture \ref{conj}};
+ \end{scope}
+\end{tikzpicture}
+\caption{Thresholds for $\lambda$ in the range $0.55\le1/p\le0.85$. Each
+estimate holds strictly above the corresponding curve, and all curves
+continue as straight lines to $(1,\frac12)$. For $1/p\ge3/4$ the curves of
+\cite{GW}, of Corollary \ref{cor:global} and of the conjecture coincide.
+The dot marks the endpoint $(\frac58,0)$ of Theorem \ref{thm:BR}, and
+the shaded region is the improvement of Corollary \ref{cor:global} over
+\cite{GW}.}
+\label{fig:region}
+\end{figure}
 
 As in \cite{LW,GW}, Theorem \ref{thm:BR} is deduced from an estimate for a maximal
 operator associated with thin annuli. Fix a smooth function $a$ supported in
@@ -225,8 +332,8 @@ right-hand side is at most $R^{O(\delta)}|E|^5$. This is the numerology of
 the exponent $8/5$.
 
 \subsection*{Organization of the paper}
-In Section \ref{sec:prelim} we deduce Theorem \ref{thm:BR} from Theorem
-\ref{thm:local}, reduce Theorem \ref{thm:local} to Proposition
+In Section \ref{sec:prelim} we deduce Theorem \ref{thm:BR} and Corollary
+\ref{cor:global} from Theorem \ref{thm:local}, reduce Theorem \ref{thm:local} to Proposition
 \ref{prop:discrete}, collect the tools from \cite{GW} and prove the
 transverse test. Section \ref{sec:tubes} sets up the
 tubes and the incidence graph. The two-ends decomposition is proved in
@@ -250,19 +357,15 @@ and the implied constants are allowed to depend on them; an explicit power
 $R^{O(\delta)}$ or $R^{O(s)}$ always has an absolute implied constant in the
 exponent.
 
+\subsection*{Acknowledgments} The author thanks Prof.~Xiaochun Li and Prof.~Shukun Wu for several helpful conversations.
+
 \subsection*{AI Declaration}
-The author observed that, within the framework of Li and Wu \cite{LW}, a
-direct use of the geometric argument of Guo and the author \cite{GW}, together
-with the transverse covering argument from the author's earlier paper
-\cite{W}, yields better estimates than those obtained with decoupling
-inequalities and elaborate regularity machinery. GPT-6.2 Astra was used to
-carry out the involved interpolation calculations, and Claude Fable 5.2 was
-responsible for organizing the manuscript and editing its language.
+GPT-6.2 Astra provided substantial technical assistance with Section~\ref{sec:geometry}, and was also used to carry out the involved interpolation calculations. Claude Fable 5.2 was responsible for organizing the manuscript and editing its language.
 
 \section{Reductions and preliminaries}\label{sec:prelim}
 
-In this section we deduce Theorem \ref{thm:BR} from Theorem
-\ref{thm:local}, we reduce Theorem \ref{thm:local} to an estimate for
+In this section we deduce Theorem \ref{thm:BR} and Corollary
+\ref{cor:global} from Theorem \ref{thm:local}, we reduce Theorem \ref{thm:local} to an estimate for
 finitely many radii (Proposition \ref{prop:discrete}), and we collect the
 tools used in the proof of that estimate.
 
@@ -299,12 +402,10 @@ $\|a^{(k)}\|_\infty$. Then \eqref{taohyp} holds.
 \end{lemma}
 
 \subsection{Strong type estimates on balls}\label{sec:strong}
-For $1\le p\le2$ let
-\[
- \Lambda(p)=\max\Bigl\{0,\ \frac4{3p}-\frac56\Bigr\} .
-\]
-Thus $\Lambda(1)=\frac12$, $\Lambda$ vanishes on $[\frac85,2]$, and
-$\Lambda$ is linear in $1/p$ on $[1,\frac85]$. Let $a$ be a smooth function
+Let $\Lambda$ be the function defined in \eqref{Lambda}, with
+$\Lambda(1)=\frac12$ given by the same formula. Thus $\Lambda$ vanishes on
+$[\frac85,2]$, $\Lambda(\frac43)=\frac18$, and $\Lambda$ is linear in $1/p$
+on $[1,\frac43]$ and on $[\frac43,\frac85]$. Let $a$ be a smooth function
 supported in $[-2,2]$. By \cite[(2.4)]{GW}, the kernel $K_{t,R}$ of
 $S_{t,R}$ satisfies
 \begin{equation}\label{kernel0}
@@ -347,6 +448,10 @@ between $R^{-10}$ and $O(R^{-1/4})$ are relevant on $B_R$, and
 Since $S^*_Rf\le G+O(R^{-13})$, this proves \eqref{strong} for $p=8/5$,
 because $\Lambda(\frac85)=0$.
 
+\emph{The exponent $4/3$.} For $p=4/3$, the estimate \eqref{strong}, with
+the uniformity in $a$ and for the radii $\frac12\le t\le3$, is
+\cite[Proposition 2.3]{GW}, since $\Lambda(\frac43)=\frac18$.
+
 \emph{The exponents $1$ and $2$.} By \eqref{kernel0}, since $|x-y|\le4R$
 for $x\in B_R$ and $y\in3B_R$,
 \[
@@ -364,8 +469,8 @@ respectively. Hence $\|S^*_Rf\|_2\lesssim\|f\|_2$.
 
 \emph{Interpolation.} For a measurable function $t\colon B_R\to[1,2]$, the
 operator $f\mapsto S_{t(x),R}f(x)$ is linear, and the bounds above hold for
-it uniformly in $t(\cdot)$. The Riesz--Thorin theorem, applied between the
-exponents $1$ and $\frac85$ and between $\frac85$ and $2$, yields
+it uniformly in $t(\cdot)$. The Riesz--Thorin theorem, applied between two
+consecutive exponents among $1,\frac43,\frac85,2$, yields
 \eqref{strong} for these operators, with the exponent of $R$ interpolated
 linearly in $1/p$; the resulting exponent is $\Lambda(p)$. Taking the
 supremum over all such functions $t(\cdot)$, we obtain \eqref{strong}.
@@ -376,16 +481,18 @@ $c\le t\le2c$ is controlled by $S^*_{cR}$ on a ball of radius $cR$, and the
 interval $[\frac12,3]$ is covered by three such intervals.
 \end{proof}
 
-\begin{proof}[Proof of Theorem \ref{thm:BR}]
-Let $\frac85\le p<2$ and $\lambda>0$. Since $\Lambda$ is continuous and
-$\Lambda(p)=0$, there are exponents $1<p_1<p<p_2<2$ such that
-$\Lambda(p_1)<\lambda$ and $\Lambda(p_2)=0$. By Proposition
+\begin{proof}[Proof of Theorem \ref{thm:BR} and Corollary \ref{cor:global}]
+Let $1<p<2$ and $\lambda>\Lambda(p)$. Since $\Lambda$ is continuous, there
+are exponents $1<p_1<p<p_2<2$ such that $\Lambda(p_1)<\lambda$ and
+$\Lambda(p_2)<\lambda$. By Proposition
 \ref{prop:strong}, Lemma \ref{lem:transfer} and Proposition \ref{prop:tao},
 the operator $T^\lambda_*$ is of weak types $(p_1,p_1)$ and $(p_2,p_2)$.
 Since $T^\lambda_*$ is sublinear, the Marcinkiewicz interpolation theorem
 implies that it is bounded on $L^p$. The case $p=2$ is due to Stein
-\cite{Ste58}. The almost everywhere convergence follows from the maximal
-estimate by the usual density argument.
+\cite{Ste58}. This proves Corollary \ref{cor:global}. Since $\Lambda=0$ on
+$[\frac85,2]$, Theorem \ref{thm:BR} is the special case $\frac85\le p\le2$;
+the almost everywhere convergence follows from the maximal estimate by the
+usual density argument.
 \end{proof}
 
 The rest of the paper is devoted to the proof of Theorem \ref{thm:local}.

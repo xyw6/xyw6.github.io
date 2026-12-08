@@ -265,25 +265,6 @@ and with the \(L^{5/3}\) estimate of Li and Wu then yields
 Theorem~\ref{thm:global}; the details are given in
 Sections~\ref{sec:global} and~\ref{sec:strong}.
 
-\begin{remark}[Sharpness]\label{rem:sharp}
-The exponent \(1/8\) in \eqref{eq:local} cannot be lowered.  Let
-\(a(0)=1\), let \(E\) be a rectangle of dimensions \(R^{1/2}\times1\)
-whose long side is parallel to the \(x_1\)-axis and whose distance to
-the centre of \(B_R\) is approximately \(2R\), and let
-\(f(x)=e^{ix_1}\ind_E(x)\); this is the example of Tao \cite{Tao98}.
-Let \(x\in B_R\) lie at distance comparable to \(R\) from \(E\), in a
-direction that makes an angle \(\varphi\) with the \(x_1\)-axis, where
-\(\abs\varphi\le1/10\).  For the radius \(t=1/\cos\varphi\), the phase
-of the kernel of \(S_{t,R}\) cancels the phase of \(f\) on \(E\) up to
-\(O(1)\), so that \(\abs{S_{t,R}f(x)}\) is comparable to
-\(R^{-3/2}\abs E=R^{-1}\).  Since this holds on a set of measure
-comparable to \(R^2\), we obtain, for \(h\) comparable to \(R^{-1}\),
-\[
- h^4\abs F^3\approx R^{-4}R^6=R^{1/2}\bigl(R^{1/2}\bigr)^3=R^{1/2}\abs E^3 .
-\]
-Hence \eqref{eq:local} is sharp up to the factor \(R^\eps\).
-\end{remark}
-
 \subsection{Outline of the proof}\label{sec:words}
 We now describe the main ideas of the proof of
 Theorem~\ref{thm:local}.  Fix a height \(h\) and let \(F\) be the set of
@@ -338,10 +319,14 @@ Plancherel's theorem in \(x\) and in \(t\), we obtain
 The orthogonality of the operators \(S_{t_j,R}\) alone gives only
 \(h^2\abs F\lesssim\abs E\).  The factor \(q/R\) expresses that the
 input distinguishes only about \(q\) of the \(R\) radii.  In the example
-of Remark~\ref{rem:sharp} we have \(q=R^{1/2}\), \(\abs E=R^{1/2}\),
-\(h\approx R^{-1}\) and \(\abs F\approx R^2\), so that both sides of the
-last inequality are comparable to \(1\), whereas the bound
-\(h^2\abs F\lesssim\abs E\) is off by the factor \(R^{1/2}\).
+of Tao \cite{Tao98}, which shows that the exponent \(1/8\) in
+\eqref{eq:local} cannot be lowered, \(E\) is a rectangle of dimensions
+\(R^{1/2}\times1\) at distance about \(2R\) from \(B_R\), and
+\(\abs{S^*_Rf}\approx R^{-1}\) on a set of measure comparable to \(R^2\).
+Thus \(q=R^{1/2}\), \(\abs E=R^{1/2}\), \(h\approx R^{-1}\) and
+\(\abs F\approx R^2\), so that both sides of the last inequality are
+comparable to \(1\), whereas the bound \(h^2\abs F\lesssim\abs E\) is off
+by the factor \(R^{1/2}\).
 
 For a general set \(E\), the input has to be divided into squares of
 side \(q\), and the contributions of different squares to the same point

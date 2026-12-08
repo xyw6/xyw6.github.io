@@ -57,8 +57,17 @@
 \author{Xiangyu Wang} \address{Xiangyu Wang, Department of Mathematics, University of Illinois Urbana-Champaign} \email{xw70@illinois.edu}
 
 \begin{abstract}
-Using a streamlined geometric argument, we prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
-\(\lambda>\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}\).  This settles a conjecture of Tao for \(1<p\le4/3\). 
+We prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator
+\(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
+\(\lambda>\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}\).  This settles a
+conjecture of Tao for \(1<p\le4/3\).  The main step is a sharp local estimate of restricted
+weak type \((\frac43,\frac43)\) for the maximal operator associated with
+annuli of width \(R^{-1}\).  Its proof rests on the observation that,
+for functions supported in a square of side \(q\), these annular
+multipliers cannot distinguish radii that are closer than \(1/q\), so
+that such radii can be merged.  This is
+combined with a bilinear \(L^2\) estimate and with C\'ordoba's argument
+for the Nikodym maximal function.
 
 \end{abstract}
 \subjclass[2020]{Primary 42B15; Secondary 42B25}
@@ -277,8 +286,9 @@ one radius.  The operators \(S_{t_j,R}\) corresponding to different
 radii are almost orthogonal on \(L^2(\RR^2)\), but the sets \(F_j\) are
 arbitrary.  The proof converts this asymmetry into a gain.
 
-\emph{The mechanism.}  The gain comes from the following fact: an
-input that is concentrated in space cannot distinguish nearby radii.
+\emph{The mechanism.}  The gain comes from the following fact: if
+\(f\) is concentrated in space, then \(S_{t,R}f\) cannot distinguish
+nearby radii.
 Consider first a unit point mass \(f\) at a point \(c\).  Then
 \(S_{t,R}f(x)=K_{t,R}(x-c)\), where \(K_{t,R}\) is the kernel of
 \(S_{t,R}\), and for \(1\le\abs z\le4R\) the method of stationary phase
@@ -297,9 +307,9 @@ piece of \(S_{t,R}f(x)\) is a superposition of oscillations
 \(e^{\pm it\abs{x-y}}\) with \(\abs{x-y}=\abs{x-c}+O(q)\).  After
 multiplication by \(e^{\mp it\abs{x-c}}\), its frequencies in the
 variable \(t\) are \(O(q)\), and hence its modulus is essentially
-constant on intervals of \(t\) of length \(1/q\).  By contrast, an input
-that is spread over a ball of radius \(R\) can single out one of the
-\(R^{-1}\)-separated radii.
+constant on intervals of \(t\) of length \(1/q\).  By contrast, if \(f\)
+is spread over a ball of radius \(R\), then \(S_{t,R}f\) can single out
+one of the \(R^{-1}\)-separated radii.
 
 To see what is gained, suppose that \(E\) is contained in a single
 square of side \(q\), and let us ignore the difference between
@@ -315,8 +325,8 @@ Plancherel's theorem in \(x\) and in \(t\), we obtain
  h^2\abs F\lesssim\frac qR\,\abs E .
 \]
 The orthogonality of the operators \(S_{t_j,R}\) alone gives only
-\(h^2\abs F\lesssim\abs E\).  The factor \(q/R\) expresses that the
-input distinguishes only about \(q\) of the \(R\) radii.  In the example
+\(h^2\abs F\lesssim\abs E\).  The factor \(q/R\) expresses that
+\(S_{t,R}f\) distinguishes only about \(q\) of the \(R\) radii.  In the example
 of Tao \cite{Tao98}, which shows that the exponent \(1/8\) in
 \eqref{eq:local} cannot be lowered, \(E\) is a rectangle of dimensions
 \(R^{1/2}\times1\) at distance about \(2R\) from \(B_R\), and
@@ -326,8 +336,8 @@ Thus \(q=R^{1/2}\), \(\abs E=R^{1/2}\), \(h\approx R^{-1}\) and
 comparable to \(1\), whereas the bound \(h^2\abs F\lesssim\abs E\) is off
 by the factor \(R^{1/2}\).
 
-For a general set \(E\), the input has to be divided into squares of
-side \(q\), and the contributions of different squares to the same point
+For a general set \(E\), the function \(f\) has to be decomposed into
+its restrictions to squares of side \(q\), and the contributions of different squares to the same point
 \(x\) carry different modulations.  Only the squares met by a tube
 through \(x\) in the relevant direction contribute, and treating them
 separately costs a factor given by their number.  The proof consists of
@@ -345,11 +355,11 @@ of relative size \(\abs{T_j}/\abs T\).  Since these pieces are
 disjoint, \(\nu\abs{T_j}/\abs T\lesssim1\).  This inequality connects
 the two estimates of Step~2.
 
-\emph{Step~2: Density of the output and energy of the input.}  On the
-output side, two transversal angular pieces cannot both be large on a
+\emph{Step~2: Density and energy.}  On the one hand, two transversal
+angular pieces cannot both be large on a
 set of small density, so that a small value of \(\abs{T_j}/\abs T\)
 yields a gain through a bilinear \(L^2\) estimate
-(Lemma~\ref{lem:biltube}).  On the input side, a tube uses only \(\nu\)
+(Lemma~\ref{lem:biltube}).  On the other hand, a tube uses only \(\nu\)
 of the approximately \(R\) available radii, and only the \(L^2\) mass
 of \(f\) on the corresponding \(\nu\) thin annuli is relevant.  Written
 as a quadratic form, this energy is controlled by the distribution of
@@ -412,13 +422,13 @@ product, and so does \(J\) (Section~\ref{sec:proof}).
 \subsection{Organization of the paper}
 In Section~\ref{sec:reductions} we deduce Theorem~\ref{thm:global}
 from Theorem~\ref{thm:local}, and we reduce Theorem~\ref{thm:local} to
-an estimate for finitely many radii and for input sets that are
+an estimate for finitely many radii and for sets \(E\) that are
 uniformly distributed across scales.  Section~\ref{sec:tubes} recalls the
 selection procedure of Li and Wu and proves a bilinear estimate on
 tubes, which yields the density gain, and Section~\ref{sec:energy}
-estimates the energy of the input in single squares.  In
-Section~\ref{sec:merge} we establish the local constancy of the
-output in the radial variable and use it to prove the merging
+estimates the energy of \(f\) in single squares.  In
+Section~\ref{sec:merge} we establish the local constancy of
+\(S_{t,R}f\) in the radial variable and use it to prove the merging
 estimate.  Section~\ref{sec:incidence}
 contains the incidence bound for squares and tubes and, in
 Section~\ref{sec:proof}, the proof of Proposition~\ref{prop:piece}, in
@@ -540,8 +550,8 @@ proofs, and prepared the text of this manuscript.
 
 In this section we deduce Theorem~\ref{thm:global} from
 Theorem~\ref{thm:local}, and we reduce Theorem~\ref{thm:local} to an
-estimate for a single height \(h\), finitely many radii, and input sets
-that are uniformly distributed at all scales
+estimate for a single height \(h\), finitely many radii, and sets
+\(E\) that are uniformly distributed at all scales
 (Proposition~\ref{prop:piece}).
 
 \subsection{Tao's reduction}\label{sec:global}
@@ -1093,7 +1103,7 @@ centre of \(T\), and therefore
 from \eqref{eq:projection} with \(\theta\) in place of \(\tau'\).
 \end{proof}
 
-\section{The energy of the input}\label{sec:energy}
+\section{Local energy}\label{sec:energy}
 
 A tube \(T\) uses only the \(\#J_T\le2\nu\) radii \(t_j\),
 \(j\in J_T\), among approximately \(R\) possible radii.  If the mass of
@@ -1208,7 +1218,7 @@ each cap.  For \(\abs z\le\alpha^{-1}\), each of the approximately
 not yet localized in direction; for \(\abs z>\alpha^{-1}\), the kernels
 become concentrated along the directions \(\pm e(\tau)\).
 
-\subsection{Energy of the input in single squares}\label{sec:locenergy}
+\subsection{Energy in single squares}\label{sec:locenergy}
 Let \(\chi\in C_c^\infty((\frac14,4))\) be a function with \(\chi=1\)
 on \([\frac12,3]\).  For a cap \(\omega\) and \(t\in\RR\), let
 \(\widetilde S_{\omega,t}\) be the operator with multiplier

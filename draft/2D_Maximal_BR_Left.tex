@@ -37,7 +37,7 @@
 \author{Xiangyu Wang} \address{Xiangyu Wang \\ Department of Mathematics University of Illinois Urbana-Champaign\newline \orcid{0009-0003-5983-6961}} \email{xw70@illinois.edu}
 
 \begin{abstract}
-We prove that the planar Bochner--Riesz means of any positive order converge almost everywhere for $f\in L^p(\mathbb R^2)$ with $8/5\le p\le 2$. The proof combines the framework of Li-Wu and the transverse covering argument of the author's earlier paper.
+We prove that the planar Bochner--Riesz means of any positive order converge almost everywhere for $f\in L^p(\mathbb R^2)$ with $8/5\le p\le 2$, improving the range $5/3\le p\le 2$ of Li and Wu. The proof combines a bilinear estimate, which turns the large values of one angular sector into weights for the dual fourth moment of a transverse sector, with a two-ends Furstenberg estimate at each crossing angle and with local constancy in the radius.
 \end{abstract}
 
 \subjclass[2020]{Primary 42B15, 42B25; Secondary 42B08}
@@ -184,17 +184,17 @@ fourth moment (Section \ref{sec:fourth}).
 
 \smallskip\noindent
 \emph{Two-ends at each crossing angle.} We regard the pairs consisting of a
-tube $T$ and an $R\alpha$-square $B$ of the input close to $T$ as the edges
+tube $T$ and an $R\alpha$-square $B$ close to $T$ as the edges
 of a bipartite graph. Fix a spatial scale $\eta\in[\alpha,R^{-\delta}]$ and a
 crossing angle $\gamma$. A peeling argument, combined with the two-ends
 Furstenberg estimate of Wang and Wu \cite{WW} in coordinates adapted to
-$\gamma$, shows the following (Lemma \ref{peel}). After removing from each
-tube the part of its input that lies in $R^{\delta+o(1)}$ squares of side
+$\gamma$, shows the following (Lemma \ref{peel}). After removing, for
+each tube, the restriction of $f$ to $R^{\delta+o(1)}$ squares of side
 $\eta R$, the remaining graph splits into $O_\delta(1)$ classes. In each
 class the number $\mu$ of tubes through a cell and the number of cells along
 a tube are tied together by a bound of the form
 $R^{O(\delta)}\gamma/(u^2\mu^2\eta\alpha)$, where $u=|\bigcup_jT_j|/|T|$ is
-the density of the output in a tube. A Schur test then bounds the fourth
+the density of the sets $T_j$ in a tube. A Schur test then bounds the fourth
 moment by $R^{O(\delta)}V^2/(u\eta)$, where $V$ is the largest total weight
 of a tube. The multiplicity $\mu$ enters this argument twice, once as a
 loss, in the count of overlapping products, and once as a gain, in the bound
@@ -206,12 +206,12 @@ transverse covering estimate, and the exponents are chosen so that the two
 powers of $\mu$ cancel.
 
 \smallskip\noindent
-\emph{Radial averaging at adjacent scales.} The input removed at one scale
-is passed to the next smaller scale. Consequently the input of a tube that
-is treated at the $i$-th scale $\eta_i$ is contained in $R^{\delta+o(1)}$
+\emph{Radial averaging at adjacent scales.} The part of $f$ removed at one
+scale is passed to the next smaller scale. Consequently, the part of $f$
+that is treated for a tube at the $i$-th scale $\eta_i$ is contained in $R^{\delta+o(1)}$
 squares of side $R\eta_{i-1}$, where $\eta_{i-1}\le R^{\delta}\eta_i$. By the
-local constancy in the radius established in \cite{GW}, for an input $g$
-supported in such a square the values of $S_{\sigma,t}g(x)$ are controlled
+local constancy in the radius established in \cite{GW}, for a function
+$g$ supported in such a square the values of $S_{\sigma,t}g(x)$ are controlled
 by their averages over intervals of $t$ of length about
 $(R\eta_{i-1})^{-1}$. Hence all radii in such an interval can be merged, and
 the weights can be defined through the energy of the second sector averaged
@@ -255,7 +255,9 @@ The author observed that, within the framework of Li and Wu \cite{LW}, a
 direct use of the geometric argument of Guo and the author \cite{GW}, together
 with the transverse covering argument from the author's earlier paper
 \cite{W}, yields better estimates than those obtained with decoupling
-inequalities and elaborate regularity machinery. GPT-6.2 Astra provided substantial technical assistance with Section~\ref{sec:geometry}, and was used to carry out the involved interpolation calculations. Claude Fable 5.2 was responsible for organizing the manuscript and editing its language.
+inequalities and elaborate regularity machinery. GPT-6.2 Astra was used to
+carry out the involved interpolation calculations, and Claude Fable 5.2 was
+responsible for organizing the manuscript and editing its language.
 
 \section{Reductions and preliminaries}\label{sec:prelim}
 
@@ -540,9 +542,9 @@ $4R^{-1}$. Therefore $|A\cap(z-A')|\lesssim R^{-2}\gamma^{-1}$.
 The same bounds hold, with the same proof, when $2R^{-1}$ is replaced by
 any fixed multiple of $R^{-1}$.
 
-The third tool is the local constancy in the radius from \cite{GW}: if the
-input is supported in a square of side $q$, then an angular piece of the
-output varies at scale $1/q$ in $t$, after a modulation.
+The third tool is the local constancy in the radius from \cite{GW}: if $g$
+is supported in a square of side $q$, then an angular piece of
+$S_{t,R}g$ varies at scale $1/q$ in $t$, after a modulation.
 
 \begin{lemma}[Local constancy]\label{lem:locconst}
 Let $\sigma$ be an $\alpha$-cap, $R^{-1/2}\le\alpha\le1$, let $q\ge1$, and
@@ -642,7 +644,7 @@ a point of $A$, we get $H^2\lesssim(\alpha/R)\,H^2\alpha R^2k$, which is the
 lower bound for $k$.
 \end{proof}
 
-\section{The starting tubes and the input cells}\label{sec:tubes}
+\section{Tubes and cells}\label{sec:tubes}
 
 \subsection{Reduction to a sector}
 As in \cite[Section 3.1]{GW}, we cover $S^1$ by $O(1)$ arcs of length $1/10$
@@ -781,9 +783,9 @@ have slopes and intercepts in a common square of side $\rho\ge\alpha$ has at
 most $O(\rho/(u\alpha))$ members. Tubes which differ only in their labels
 are counted separately in \eqref{packing}.
 
-\subsection{Input cells, edges and masks}
+\subsection{Cells, edges and masks}
 We fix a dyadic grid of squares $B$ of side comparable to $R\alpha$ covering
-$3B_R$, and call them input cells. A pair $(T,B)$ with $T\in\TT$ is an edge
+$3B_R$, and call them cells. A pair $(T,B)$ with $T\in\TT$ is an edge
 if $B$ meets $R^sT$; we then say that $B$ is joined to $T$. For a fixed cell
 $B$ and a fixed labelled cap, $O(R^{s})$ tubes of the corresponding parallel
 family are joined to $B$; hence for a fixed arc, $R^{s+o(1)}$ tubes are
@@ -818,7 +820,7 @@ the whole cell $B$ is used on each of its edges $(T,B)$. A mask may assign
 different sets of cells to different tubes, but it never depends on the
 radius.
 
-\subsection{The energy of masked inputs}
+\subsection{Energy estimates}
 For $T\in\TT$ let $P_T$ be the Fourier multiplier operator whose symbol is a
 smooth function which equals one on $\cC_{3\tau(T)^*}\cap\{\frac14\le|\xi|\le4\}$
 and is supported in a slightly larger sector and annulus. We take the same
@@ -883,11 +885,11 @@ $T$ contribute to the two angular pieces on $T$.
 
 Throughout this section $\eta$ is a dyadic number with
 $\alpha\le\eta\le R^{-\delta}$; it is a spatial scale measured in units of
-$R$. The construction below is carried out afresh for
-each such $\eta$. Two operations have to be distinguished. One is a physical
-deletion of part of the input of each tube, made once per tube and per scale.
-The other is a piece of bookkeeping, a colouring of the remaining edges, made
-separately for each crossing angle.
+$R$. The construction below is carried out afresh for each such $\eta$.
+Two operations have to be distinguished. One is the deletion, for each tube,
+of the part of $f$ in certain squares, made once per tube and per scale.
+The other is a colouring of the remaining edges, which deletes nothing and
+is made separately for each crossing angle.
 
 \begin{lemma}\label{peel}
 Let $\alpha\le\eta\le R^{-\delta}$. For each $T\in\TT$ there is a set
@@ -1151,7 +1153,8 @@ contained in $\cH_{\eta_{i'}}(T)$ or disjoint from it. A cell joined to $T$
 belongs to $\cZ_i(T)$ exactly when $i$ is the first index for which it is
 not contained in $\cH_{\eta_i}(T)$, and such an index exists because
 $\cH_{\eta_{i_*}}(T)$ is empty. Hence the masks $\cZ_1,\dots,\cZ_{i_*}$
-partition the input of each tube, and every cell of a mask is kept whole.
+partition, for each tube, the set of cells joined to it, and every cell of
+a mask is kept whole.
 Moreover $\cZ_i$ is a submask of $\cG_{\eta_i}$, where $\cG_{\eta_{i_*}}$ is
 the set of all edges. Finally, since $\cZ_i(T)\subset\cH_{\eta_{i-1}}(T)$
 for $i\ge2$, the cells of $\cZ_i(T)$ are contained in at most
@@ -1169,7 +1172,7 @@ which the restriction constants supplied by Lemma \ref{lem:test} serve as
 weights. It combines the two degree bounds of Lemma \ref{peel}.
 
 \subsection{The setting}
-Throughout this section the following data are given. For each $T\in\TT$ we
+Throughout this section we work in the following setting. For each $T\in\TT$ we
 have a cap $\sigma_T\in\{\tau(T),\tau'(T)\}$ and finitely many measurable
 sets $A_{Tl}\subset\bigcup_jT_j$, called atoms, indexed by a label $l$. All
 atoms are pairwise disjoint, and their total number is at most a fixed power
@@ -1540,8 +1543,8 @@ By \eqref{wit} and since $i_*\le1/\delta$, there is an index for which the
 corresponding term is at least $\delta/2$ times $|S_{\sigma,j}f(x)|$ in
 modulus. In this way every point receives a pair of indices, one for the
 cap $\tau(T)$ and one for the cap $\tau'(T)$. There are at most
-$\delta^{-2}$ pairs, so one of them occurs on a part of the output which
-carries at least the fraction $\delta^2$ of the mass; we fix this pair and
+$\delta^{-2}$ pairs, so one of them occurs on a part of
+$\bigcup_{T,j}T_j$ which carries at least the fraction $\delta^2$ of the mass; we fix this pair and
 keep only the corresponding points.
 
 Let $i$ be the smaller and $i'$ the larger of the two indices. For each $T$
@@ -1574,7 +1577,7 @@ keeps at least the fraction $J^{-2}$ of the mass of each tube. Let
  f_T=f\one_{\cZ_i(T)}\one_{Q_T}\qquad\text{and}\qquad
  f'_T=f\one_{\cZ_{i'}(T)}\one_{Q'_T}
 \]
-be the two masked inputs of $T$. Each is the restriction of $f$ to a union
+be the two masked functions of $T$. Each is the restriction of $f$ to a union
 of whole cells joined to $T$ which lie in one square.
 
 To summarize, there is a number $H\gtrapprox h/J$ such that, after these
@@ -1695,7 +1698,7 @@ $t_{Tl}\in I_l$ such that
 \]
 
 The caps $\sigma_T$, the remaining atoms, the radii $t_{Tl}$ and the weights
-$k_{Tl}$ now form a set of data as in Section \ref{sec:fourth}: the number
+$k_{Tl}$ now satisfy the assumptions of Section \ref{sec:fourth}: the number
 of atoms is at most a power of $R$, and \eqref{restr} and the lower bound
 for the weights hold by Lemma \ref{lem:weights}. We apply Proposition
 \ref{prop:four} with the following choices. The function $a_{Tl}$ has

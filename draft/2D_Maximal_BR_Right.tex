@@ -50,24 +50,15 @@
 
 \begin{document}
 
-\title[Working Draft]{The maximal Bochner--Riesz conjecture in the plane for \(1<p\le4/3\)}
+\title[2D Maximal Bochner--Riesz \(1<p\le4/3\)]{The maximal Bochner--Riesz conjecture in the plane for \(1<p\le4/3\)}
 
 \author{Feilong Guo} \address{Feilong Guo, School of Mathematical Sciences, Dalian University of Technology} \email{feilongguo2022@163.com}
 
 \author{Xiangyu Wang} \address{Xiangyu Wang, Department of Mathematics, University of Illinois Urbana-Champaign} \email{xw70@illinois.edu}
 
 \begin{abstract}
-We prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator
-\(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
-\(\lambda>\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}\).  This settles a
-conjecture of Tao for \(1<p\le4/3\).  The main step is a sharp local estimate of restricted
-weak type \((\frac43,\frac43)\) for the maximal operator associated with
-annuli of width \(R^{-1}\).  Its proof rests on the observation that,
-for functions supported in a square of side \(q\), these annular
-multipliers cannot distinguish radii that are closer than \(1/q\), so
-that such radii can be merged.  This is
-combined with a bilinear \(L^2\) estimate and with C\'ordoba's argument
-for the Nikodym maximal function.
+Using a streamlined geometric argument, we prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
+\(\lambda>\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}\).  This settles a conjecture of Tao for \(1<p\le4/3\).
 
 \end{abstract}
 \subjclass[2020]{Primary 42B15; Secondary 42B25}
@@ -397,9 +388,9 @@ squares.
 \emph{Step~4: Counting squares in tubes.}  If the tubes through many
 points of \(F\) each meet many squares occupied by \(E\) (that is,
 squares meeting \(E\) in a set of positive measure), then the union of
-these squares must be large.  C\'ordoba's \(L^2\) argument for the
-Nikodym maximal function in the plane \cite{Cor77} makes this
-quantitative and gives (Corollary~\ref{cor:incidence})
+these squares must be large.  A \(TT^*\) argument, as in C\'ordoba's
+estimate for the Nikodym maximal function in the plane \cite{Cor77},
+makes this quantitative and gives (Corollary~\ref{cor:incidence})
 \[
  \abs F\oless R^2\Bigl(\frac{\max\{\alpha R,q\}}q\Bigr)^2\frac N{J^2},
 \]
@@ -436,7 +427,7 @@ which these estimates are combined at two scales.
 
 From the literature we use the broad--narrow lemma
 \cite[Lemma~4.3]{LW26} and the reduction of \cite[Section~4.2]{LW26},
-the estimate \cite[Theorem~1.4]{LW26} at \(p=5/3\), C\'ordoba's argument
+the estimate \cite[Theorem~1.4]{LW26} at \(p=5/3\), C\'ordoba's estimate
 \cite{Cor77} (Lemma~\ref{lem:cordoba}), and Tao's reduction of \(T^\lambda_*\) to
 \(S^*_R\) \cite{Tao98} in the form of \cite[Proposition~2.1]{LW20}.
 The new ingredients are the local energy estimate
@@ -1580,11 +1571,12 @@ that is, the bound \eqref{eq:mergeT}, multiplied by the factor
 
 \section{Counting squares in tubes}\label{sec:incidence}
 
-\subsection{C\'ordoba's argument}
+\subsection{A \texorpdfstring{\(TT^*\)}{TT*} argument}\label{sec:cordoba}
 The merging estimate deteriorates when each tube meets many squares.
 On the other hand, a large family of tubes pointing in many different
 directions cannot all meet many of the same squares.  This is
-quantified by C\'ordoba's \(L^2\) argument for the Nikodym maximal
+quantified by the following lemma, which we prove by a \(TT^*\)
+argument; it is a form of C\'ordoba's estimate for the Nikodym maximal
 function in the plane \cite{Cor77}.
 
 \begin{lemma}\label{lem:cordoba}
@@ -1600,44 +1592,58 @@ disjoint measurable sets.  Let \(A\subset\RR^2\) be measurable and
 \end{lemma}
 
 \begin{proof}
-Let \(c_T=\abs{Z_T}/\abs{\rho_T}=\abs{Z_T}/(Lw)\) and
-\(G=\sum_Tc_T\ind_{\rho_T}\).  Then
-\begin{gather*}
- \lambda\sum_T\abs{Z_T}\le\sum_Tc_T\abs{A\cap\rho_T}=\int_AG
- \le\abs A^{1/2}\norm G_2 ,\\
- \norm G_2^2=\sum_Tc_T\sum_{T'}c_{T'}\abs{\rho_T\cap\rho_{T'}} .
-\end{gather*}
-We claim that for every \(T\)
+Let \(Z=\bigcup_TZ_T\), and for \(g\in L^2(\RR^2)\) define the function
+\(\mathcal Ng\) on \(Z\) by
+\[
+ \mathcal Ng(z)=\frac1{\abs{\rho_T}}\int_{\rho_T}g,\qquad z\in Z_T .
+\]
+Since \(\mathcal N\ind_A\ge\lambda\) on \(Z\), we have
+\[
+ \lambda^2\sum_T\abs{Z_T}\le\norm{\mathcal N\ind_A}_{L^2(Z)}^2
+ \le\norm{\mathcal N\mathcal N^*}\,\abs A ,
+\]
+where \(\norm{\mathcal N\mathcal N^*}\) denotes the operator norm on
+\(L^2(Z)\).  The adjoint of \(\mathcal N\) is given by
+\(\mathcal N^*b=\sum_T(Lw)^{-1}\bigl(\int_{Z_T}b\bigr)\ind_{\rho_T}\), and
+hence
+\[
+ \mathcal N\mathcal N^*b(z)=\sum_{T'}\frac{\abs{\rho_T\cap\rho_{T'}}}{(Lw)^2}
+ \int_{Z_{T'}}b,\qquad z\in Z_T .
+\]
+The kernel of this operator is non-negative and symmetric.  By Schur's
+test, it therefore suffices to prove that, for every \(T\),
 \begin{equation}\label{eq:cordobaclaim}
- \sum_{T'}c_{T'}\abs{\rho_T\cap\rho_{T'}}\le C\log(2L/w)\,Lw .
+ \sum_{T'}\abs{Z_{T'}}\,\abs{\rho_T\cap\rho_{T'}}\le C\log(2L/w)\,(Lw)^2 .
 \end{equation}
-Then \(\norm G_2^2\le C\log(2L/w)\sum_T\abs{Z_T}\), and the lemma
-follows.
 
-To prove \eqref{eq:cordobaclaim}, fix \(T\).  For each \(T'\) with
-\(\rho_{T'}\cap\rho_T\ne\emptyset\), let \(\varphi\in[0,\pi/2]\) denote
-the angle between the long sides of \(\rho_T\) and \(\rho_{T'}\).  We
-divide these \(T'\) into classes: \(T'\) belongs to class \(0\) if
-\(\varphi<w/L\), and to class \(k\ge1\) if
-\(2^{k-1}w/L\le\varphi<2^kw/L\).  There are at most \(3+\log_2(L/w)\)
-non-empty classes.  For \(T'\) in class \(k\ge1\),
-\(\abs{\rho_T\cap\rho_{T'}}\le w^2/\sin\varphi\le\pi w^2/(2\varphi)
-\le\pi2^{-k}Lw\), and hence
-\(c_{T'}\abs{\rho_T\cap\rho_{T'}}\le\pi2^{-k}\abs{Z_{T'}}\);
-for \(T'\) in class \(0\) we use the bound
-\(c_{T'}\abs{\rho_T\cap\rho_{T'}}\le\abs{Z_{T'}}\).  On the other hand,
-in coordinates \((u,v)\) parallel and perpendicular to the long side of
-\(\rho_T\), centred at the centre of \(\rho_T\), every point \(z\) of a
-rectangle \(\rho_{T'}\) of class \(k\) that meets \(\rho_T\) at a point
-\(p\) satisfies
-\(\abs{u(z)}\le L/2+\abs{z-p}\le5L/2\) and
-\(\abs{v(z)}\le w/2+L\sin\varphi+w\le(\frac32+2^k)w\).  Hence all these
-rectangles are contained in a rectangle of area at most
-\(25\cdot2^kLw\), and since the sets \(Z_{T'}\subset\rho_{T'}\) are
-pairwise disjoint,
-\(\sum_{T'\text{ in class }k}\abs{Z_{T'}}\le25\cdot2^kLw\).
-Consequently, each class contributes at most \(25\pi Lw\) to the
-left-hand side of \eqref{eq:cordobaclaim}, which proves the claim.
+Fix \(T\), and let \((u,v)\) be coordinates parallel and perpendicular
+to the long side of \(\rho_T\), centred at the centre of \(\rho_T\).
+Let \(\rho_{T'}\) meet \(\rho_T\) at a point \(p\), let
+\(\varphi\in[0,\pi/2]\) be the angle between the long sides of the two
+rectangles, and let \(z\in\rho_{T'}\).  Since \(\abs{z-p}\le2L\), we have
+\(\abs{u(z)}\le5L/2\) and \(\abs{v(z)}\le5L/2\).  Moreover,
+\[
+ \abs{v(z)}\le\abs{v(p)}+L\sin\varphi+w\le\tfrac32w+L\sin\varphi ,
+ \qquad
+ \abs{\rho_T\cap\rho_{T'}}\le\min\Bigl\{Lw,\frac{w^2}{\sin\varphi}\Bigr\}.
+\]
+If \(\abs{v(z)}\ge3w\), the first inequality gives
+\(L\sin\varphi\ge\abs{v(z)}/2\), and then the second one gives
+\(\abs{\rho_T\cap\rho_{T'}}\le2Lw^2/\abs{v(z)}\).  Thus, in all cases,
+\[
+ \abs{\rho_T\cap\rho_{T'}}\le Lw\,\min\Bigl\{1,\frac{3w}{\abs{v(z)}}\Bigr\}
+ \qquad\text{for all }z\in\rho_{T'} .
+\]
+We integrate this bound over \(z\in Z_{T'}\) and sum over \(T'\).
+Since the sets \(Z_{T'}\subset\rho_{T'}\) are pairwise disjoint, we
+obtain
+\begin{align*}
+ \sum_{T'}\abs{Z_{T'}}\,\abs{\rho_T\cap\rho_{T'}}
+ &\le Lw\int_{\abs u\le5L/2}\int_{\abs v\le5L/2}
+ \min\Bigl\{1,\frac{3w}{\abs v}\Bigr\}\,dv\,du\\
+ &\le C\log(2L/w)\,(Lw)^2 ,
+\end{align*}
+which is \eqref{eq:cordobaclaim}.
 \end{proof}
 
 \begin{corollary}[Squares in tubes]\label{cor:incidence}

@@ -278,8 +278,9 @@ $G$ with frequencies in the sector of $\tau$ is a sum of wave packets on
 tubes of the same dimensions, whose directions make an angle at least
 $\alpha$ with that of $P$. Such a tube meets $P$ in a piece of length about
 $R^{1/2}/\alpha$, which is the fraction $R^{-1/2}/\alpha$ of its length.
-Thus each wave packet of $G$ leaves only this fraction of its mass in $P$,
-and the inequality above says that the same is true of $G$ itself:
+Thus each wave packet of $G$ leaves only this fraction of its mass in $P$
+(see Figure \ref{fig:test}), and the inequality above says that the same is
+true of $G$ itself:
 $\int_P|G|^2\lesssim(R^{-1/2}/\alpha)\|G\|_2^2$. Lemma \ref{lem:test}
 replaces the tube $P$ by an arbitrary set $A$ on which the second sector
 is large; the constant $k$ then measures how much energy the second sector
@@ -288,6 +289,61 @@ values of the second sector provide a restriction estimate for the first
 sector on exactly the set where it is needed. We use the constants $k$ as
 weights in an application of the Cauchy--Schwarz inequality to the dual
 fourth moment (Section \ref{sec:fourth}).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.84,font=\small]
+ \definecolor{LWblue}{RGB}{39,77,132}
+ \definecolor{draftgreen}{RGB}{0,112,97}
+ \fill[draftgreen!20] (0,-.3) rectangle (9.6,.3);
+ \begin{scope}
+  \clip (0,-1.05) rectangle (9.6,1.2);
+  \foreach \c in {1.4,4.8,8.2}{
+   \begin{scope}[shift={(\c,0)},rotate=28]
+    \fill[LWblue!10] (-5,-.3) rectangle (5,.3);
+    \draw[LWblue,line width=.8pt] (-5,-.3)--(5,-.3) (-5,.3)--(5,.3);
+   \end{scope}}
+  \clip (0,-.3) rectangle (9.6,.3);
+  \foreach \c in {1.4,4.8,8.2}{
+   \begin{scope}[shift={(\c,0)},rotate=28]
+    \fill[LWblue!55] (-5,-.3) rectangle (5,.3);
+   \end{scope}}
+ \end{scope}
+ \draw[draftgreen!70!black,line width=1.2pt] (0,-.3) rectangle (9.6,.3);
+ \node[draftgreen!60!black,anchor=east] at (-.1,0) {$P\colon\ |b|\approx H$};
+ \node[LWblue,anchor=east] at (2.1,.8) {$G$};
+ % the angle between P and a wave packet of G
+ \draw[black!60,line width=.35pt,densely dashed] (8.2,0)--(9.45,0) (8.2,0)--++(28:1.35);
+ \draw[line width=.45pt] (9.3,0) arc[start angle=0,end angle=28,radius=1.1];
+ \node[anchor=west,inner sep=1pt] at (9.68,.33) {$\ge\alpha$};
+ % the length of an intersection
+ \begin{scope}[shift={(4.8,0)},rotate=28]
+  \draw[|<->|,line width=.4pt] (-.64,.5)--(.64,.5);
+ \end{scope}
+ \draw[line width=.3pt] (4.565,.47)--(4.565,1.3);
+ \node[anchor=south,inner sep=1.5pt] at (4.565,1.3) {$\approx R^{1/2}/\alpha$};
+ % the two caps in frequency space
+ \begin{scope}[shift={(11.1,-.45)}]
+  \draw[black!35,line width=.4pt] (-15:1.1) arc[start angle=-15,end angle=55,radius=1.1];
+  \draw[black!35,line width=.3pt] (0,0)--(0:1.1) (0,0)--(28:1.1);
+  \draw[draftgreen!70!black,line width=2.2pt] (-5:1.1) arc[start angle=-5,end angle=5,radius=1.1];
+  \draw[LWblue,line width=2.2pt] (23:1.1) arc[start angle=23,end angle=33,radius=1.1];
+  \fill (0,0) circle[radius=.8pt];
+  \node[draftgreen!60!black,anchor=west,inner sep=2pt] at (0:1.12) {$\tau'$};
+  \node[LWblue,anchor=south west,inner sep=2pt] at (28:1.1) {$\tau$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The transverse test in its simplest case; not to scale. A wave
+packet \(b\) with frequencies in the sector of \(\tau'\) satisfies
+\(|b|\approx H\) on a tube \(P\) of dimensions \(R^{1/2}\times R\). The
+wave packets of a function \(G\) with frequencies in the sector of
+\(\tau\) are tubes of the same dimensions, whose directions make an angle
+at least \(\alpha\) with that of \(P\) (on the right, the two caps on
+the unit circle). Each of them meets \(P\) in a piece of length about
+\(R^{1/2}/\alpha\) (dark), and hence leaves only the fraction
+\(R^{-1/2}/\alpha\) of its mass in \(P\).}
+\label{fig:test}
+\end{figure}
 
 \smallskip\noindent
 \emph{Two-ends at each crossing angle.} We regard the pairs consisting of a

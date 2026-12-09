@@ -57,7 +57,7 @@
 \author{Xiangyu Wang} \address{Xiangyu Wang, Department of Mathematics, University of Illinois Urbana-Champaign} \email{xw70@illinois.edu}
 
 \begin{abstract}
-Using a streamlined geometric argument, we prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
+Using local constancy in the radial variable, we prove that, for \(1<p\le2\), the maximal Bochner--Riesz operator \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) whenever
 \(\lambda>\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}\).  This settles a conjecture of Tao for \(1<p\le4/3\).
 
 \end{abstract}
@@ -298,7 +298,8 @@ piece of \(S_{t,R}f(x)\) is a superposition of oscillations
 \(e^{\pm it\abs{x-y}}\) with \(\abs{x-y}=\abs{x-c}+O(q)\).  After
 multiplication by \(e^{\mp it\abs{x-c}}\), its frequencies in the
 variable \(t\) are \(O(q)\), and hence its modulus is essentially
-constant on intervals of \(t\) of length \(1/q\).  By contrast, if \(f\)
+constant on intervals of \(t\) of length \(1/q\) (see
+Figure~\ref{fig:mechanism}).  By contrast, if \(f\)
 is spread over a ball of radius \(R\), then \(S_{t,R}f\) can single out
 one of the \(R^{-1}\)-separated radii.
 
@@ -326,6 +327,68 @@ Thus \(q=R^{1/2}\), \(\abs E=R^{1/2}\), \(h\approx R^{-1}\) and
 \(\abs F\approx R^2\), so that both sides of the last inequality are
 comparable to \(1\), whereas the bound \(h^2\abs F\lesssim\abs E\) is off
 by the factor \(R^{1/2}\).
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[scale=.88,font=\small]
+ \definecolor{LWblue}{RGB}{39,77,132}
+ \definecolor{draftgreen}{RGB}{0,112,97}
+ \definecolor{taobrown}{RGB}{143,77,44}
+ % ---------- (a) squares and a tube ----------
+ \begin{scope}
+  \foreach \i/\r in {1/3,2/0,2/3,4/3,6/0,6/3}
+   \fill[black!13] ({.6*\i},{.6*\r}) rectangle ++(.6,.6);
+  \foreach \i/\r in {0/1,1/1,3/1,3/2,5/2,7/2}
+   \fill[draftgreen!32] ({.6*\i},{.6*\r}) rectangle ++(.6,.6);
+  \fill[draftgreen!75] (4.8,1.2) rectangle ++(.6,.6);
+  \draw[black!22,line width=.3pt] (0,0) grid[step=.6] (5.4,2.4);
+  \begin{scope}[shift={(2.7,1.2)},rotate=10]
+   \draw[LWblue,line width=1.1pt] (-2.75,-.28) rectangle (2.75,.28);
+  \end{scope}
+  \node[LWblue,anchor=east] at (-.1,.75) {$T$};
+  \fill (1.5,.99) circle[radius=1.4pt] node[below left,inner sep=1.5pt] {$x$};
+  \fill (5.1,1.5) circle[radius=1.1pt];
+  \node[anchor=west,inner sep=1pt] at (5.45,1.62) {$Q$};
+  \node[anchor=west,inner sep=1pt] at (5.45,1.32) {$c$};
+  \draw[densely dashed,line width=.5pt] (1.5,.99)--(5.1,1.5);
+  \node[above,inner sep=2pt,fill=white,fill opacity=.8,text opacity=1]
+   at (3.15,1.42) {$\abs{x-c}$};
+  \draw[|<->|,line width=.35pt] (4.8,-.18)--(5.4,-.18);
+  \node[below,inner sep=1.5pt] at (5.1,-.18) {$q$};
+  \node at (2.7,-.75) {(a)};
+ \end{scope}
+ % ---------- (b) the radial variable ----------
+ \begin{scope}[xshift=6.5cm,yshift=1.2cm]
+  \foreach \a/\b in {.4/1.5,2.7/3.8,4.9/6.0}
+   \fill[draftgreen!16] (\a,-1.05) rectangle (\b,1.05);
+  \draw[black!30,line width=.3pt] (0,0)--(6.4,0);
+  \draw[black!75,line width=.5pt,domain=0:6.4,samples=500,smooth]
+   plot (\x,{(.55+.2*sin(.9*\x r)+.12*cos(1.7*\x r+.7))*cos(14*\x r)});
+  \draw[draftgreen!70!black,line width=1.6pt,domain=0:6.4,samples=120,smooth]
+   plot (\x,{.55+.2*sin(.9*\x r)+.12*cos(1.7*\x r+.7)});
+  \draw[->,black!75] (0,-1.2)--(6.6,-1.2) node[right] {$t$};
+  \foreach \t in {.6,.75,1.05,1.3,3.0,3.45,5.5}
+   \draw[taobrown,line width=.9pt] (\t,-1.32)--(\t,-1.08);
+  \node[below,taobrown,inner sep=2pt] at (.95,-1.32) {$t_j$, $j\in J_T$};
+  \draw[<->,line width=.35pt] (.4,1.18)--(1.5,1.18);
+  \node[above,inner sep=1.5pt] at (.95,1.18) {$1/q$};
+  \node at (3.2,-1.95) {(b)};
+ \end{scope}
+\end{tikzpicture}
+\caption{Schematic picture of the local constancy in the radius; not to
+scale.  (a)~A tube \(T\) of dimensions \(\alpha R\times R\) and the
+squares of side \(q\) occupied by \(E\); those met by \(T\) are shaded
+green.  For a point \(x\in T\) and such a square \(Q\) with centre \(c\),
+the distances \(\abs{x-y}\), \(y\in Q\), differ from \(\abs{x-c}\) by
+\(O(q)\).  (b)~As a function of \(t\), the angular piece
+\(S_{\tau,t}f_Q(x)\), where \(f_Q=f\ind_Q\), oscillates at frequency
+about \(\abs{x-c}\) (thin line: its real part), but its modulus (thick
+line) varies only at scale \(1/q\).  The selected radii \(t_j\),
+\(j\in J_T\), that lie in a common interval of length \(1/q\) (shaded)
+are merged.  Smaller squares give longer intervals, but \(T\) meets more
+of them.}
+\label{fig:mechanism}
+\end{figure}
 
 For a general set \(E\), the function \(f\) has to be decomposed into
 its restrictions to squares of side \(q\), and the contributions of different squares to the same point
@@ -525,10 +588,11 @@ namely Conjecture~1.3 of Gan and Wu~\cite{GW}. Following the approach of
 argument of those papers and obtained the boundedness of
 \(T^\lambda_*\) on \(L^{10/7}(\RR^2)\) for \(\lambda>7/60\).
 X.~Wang then consulted GPT-6.2 Astra about further refinements.
-GPT-6.2 Astra observed that the decoupling inequality is not needed at
-all: a geometric argument avoiding it, namely the local constancy and
-merging of radii of Section~\ref{sec:merge}, gives the boundedness at
-\(p=10/7\) for \(\lambda>1/10\). X.~Wang noticed that, unlike the decoupling approach,
+GPT-6.2 Astra observed that the decoupling inequality can be avoided:
+an argument based on the observation that, for functions supported in a
+small square, the annular multipliers cannot distinguish nearby radii
+(Section~\ref{sec:merge}) gives the boundedness at \(p=10/7\) for
+\(\lambda>1/10\). X.~Wang noticed that, unlike the decoupling approach,
 this argument imposes only mild restrictions on \(p\), and could
 therefore improve the known range at other exponents as well. He asked
 GPT-6.2 Astra and Claude Fable 5.2 to apply the same method to obtain further
@@ -1420,7 +1484,7 @@ of two squares \(Q,Q'\in\cD_q(T)\) to \(S_{\tau,j}f\) and
 the radii at distance less than \(1/q\) from \(t_j\).  The radii
 \(t_j\), \(j\in J_T\), that lie in a common interval of length \(1/q\)
 can therefore be treated as a single radius, and the corresponding sets
-\(T_j\) can be combined into one set.  Moreover, only the intervals of
+\(T_j\) can be combined into one set (see Figure~\ref{fig:mechanism}).  Moreover, only the intervals of
 length \(1/q\) around the \(\#J_T\le2\nu\) selected radii contribute,
 and their total length is approximately \(\nu/q\).  On these intervals
 we estimate the \(L^2\) mass of the contributions of single squares by

@@ -69,10 +69,8 @@ Using local constancy in the radial variable, we prove that, for \(1<p\le2\), th
 \section{Introduction}\label{sec:introduction}
 
 \subsection{Background}
-The Bochner--Riesz means provide one of the most natural ways of
-recovering a function from its Fourier transform.  For a Schwartz
-function \(f\) on \(\RR^2\) and \(\lambda>0\), the Bochner--Riesz means
-of order \(\lambda\) are defined by
+For a Schwartz function \(f\) on \(\RR^2\) and \(\lambda>0\), the
+Bochner--Riesz means of order \(\lambda\) are defined by
 \[
  T_t^\lambda f(x)=(2\pi)^{-2}\int_{\RR^2}
    \Bigl(1-\frac{\abs\xi^2}{t^2}\Bigr)_+^{\lambda}\widehat f(\xi)e^{ix\cdot\xi}\,d\xi,
@@ -98,7 +96,7 @@ proved that \(T^\lambda_*\) is bounded on \(L^p(\RR^2)\) for every
 Hardy--Littlewood maximal function, then gives the boundedness of
 \(T^\lambda_*\) for \(p>4\) and \(\lambda>\frac12-\frac2p\).  In this
 way the planar problem is solved for \(p\ge2\), apart from endpoint
-questions.  For \(p<2\) the situation is different.  Tao \cite{Tao98}
+questions.  For \(p<2\), Tao \cite{Tao98}
 showed that the boundedness of \(T^\lambda_*\) on \(L^p(\RR^2)\)
 requires \(\lambda\ge\frac3{2p}-1\); for \(1<p<\frac32\) this condition
 is more restrictive than the one required for the boundedness of the
@@ -149,14 +147,9 @@ thresholds and with the conjecture.
 \begin{table}[ht]
 \centering
 \caption{Thresholds for \(\lambda\): the estimate holds for \(\lambda\)
-strictly larger than the entry.  The rows are
-\(\max\{\frac3{4p}-\frac38,\frac7{6p}-\frac23\}\) from \cite{Tao02};
-\(\max\{\frac3{4p}-\frac38,\frac6{5p}-\frac7{10}\}\) from \cite{LW20};
-the interpolation of the estimate \(\lambda>\frac{21}{145}\) at
-\(p=\frac{10}7\) from \cite[Theorem~1.5]{GW} with the bounds of
-\cite{LW20};
-\(\max\{\frac{24}{23p}-\frac{27}{46},\frac9{14p}-\frac9{28},\frac6{5p}-\frac7{10}\}\)
-from \cite{Kim}; and \(\frac5{4p}-\frac34\).}\label{tab:orders}
+strictly larger than the entry.  The rows are taken from \cite{Tao02},
+\cite{LW20}, \cite{GW} (interpolated with \cite{LW20}), \cite{Kim} and
+\cite{LW26} (interpolated with the estimate at \(p=1\)).}\label{tab:orders}
 \smallskip
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -261,22 +254,18 @@ Theorem~\ref{thm:global}; the details are given in
 Sections~\ref{sec:global} and~\ref{sec:strong}.
 
 \subsection{Outline of the proof}\label{sec:words}
-We now describe the main ideas of the proof of
-Theorem~\ref{thm:local}.  Fix a height \(h\) and let \(F\) be the set of
+Fix a height \(h\) and let \(F\) be the set of
 points \(x\in B_R\) with \(\sup_t\abs{S_{t,R}f(x)}>h\).  After a
 discretization in \(t\), each point \(x\in F\) is assigned a radius
 \(t_j\) with \(\abs{S_{t_j,R}f(x)}>h\); this decomposes \(F\) into
 disjoint sets \(F_j\), and we have to prove that
-\(h^4\abs F^3\oless R^{1/2}\abs E^3\).  The main difficulty lies in the
-following asymmetry: the single function \(f\) has to produce large
-values for many different radii, whereas each point of \(F\) uses only
-one radius.  The operators \(S_{t_j,R}\) corresponding to different
-radii are almost orthogonal on \(L^2(\RR^2)\), but the sets \(F_j\) are
-arbitrary.  The proof converts this asymmetry into a gain.
+\(h^4\abs F^3\oless R^{1/2}\abs E^3\).  The function \(f\) has to be
+large at many different radii, while each point of \(F\) uses only one
+of them; the operators \(S_{t_j,R}\) are almost orthogonal on
+\(L^2(\RR^2)\), but the sets \(F_j\) are arbitrary.
 
-\emph{The mechanism.}  The gain comes from the following fact: if
-\(f\) is concentrated in space, then \(S_{t,R}f\) cannot distinguish
-nearby radii.
+\emph{Local constancy in the radius.}  If \(f\) is concentrated in
+space, then \(S_{t,R}f\) cannot distinguish nearby radii.
 Consider first a unit point mass \(f\) at a point \(c\).  Then
 \(S_{t,R}f(x)=K_{t,R}(x-c)\), where \(K_{t,R}\) is the kernel of
 \(S_{t,R}\), and for \(1\le\abs z\le4R\) the method of stationary phase
@@ -300,9 +289,9 @@ Figure~\ref{fig:mechanism}).  By contrast, if \(f\)
 is spread over a ball of radius \(R\), then \(S_{t,R}f\) can single out
 one of the \(R^{-1}\)-separated radii.
 
-To see what is gained, suppose that \(E\) is contained in a single
-square of side \(q\), and let us ignore the difference between
-\(S_{t,R}\) and its angular pieces.  If \(x\in F_j\), then
+Suppose, for instance, that \(E\) is contained in a single square of
+side \(q\), and ignore the difference between \(S_{t,R}\) and its
+angular pieces.  If \(x\in F_j\), then
 \(\abs{S_{t_j,R}f(x)}>h\), and by the local constancy the average of
 \(\abs{S_{t,R}f(x)}^2\) over the radii \(t\) with \(\abs{t-t_j}\le1/q\)
 is \(\gtrsim h^2\).  Integrating over \(x\in F\) and applying
@@ -313,17 +302,8 @@ Plancherel's theorem in \(x\) and in \(t\), we obtain
  \qquad\text{that is,}\qquad
  h^2\abs F\lesssim\frac qR\,\abs E .
 \]
-The orthogonality of the operators \(S_{t_j,R}\) alone gives only
-\(h^2\abs F\lesssim\abs E\).  The factor \(q/R\) expresses that
-\(S_{t,R}f\) distinguishes only about \(q\) of the \(R\) radii.  In the example
-of Tao \cite{Tao98}, which shows that the exponent \(1/8\) in
-\eqref{eq:local} cannot be lowered, \(E\) is a rectangle of dimensions
-\(R^{1/2}\times1\) at distance about \(2R\) from \(B_R\), and
-\(\abs{S^*_Rf}\approx R^{-1}\) on a set of measure comparable to \(R^2\).
-Thus \(q=R^{1/2}\), \(\abs E=R^{1/2}\), \(h\approx R^{-1}\) and
-\(\abs F\approx R^2\), so that both sides of the last inequality are
-comparable to \(1\), whereas the bound \(h^2\abs F\lesssim\abs E\) is off
-by the factor \(R^{1/2}\).
+Orthogonality alone gives only \(h^2\abs F\lesssim\abs E\), so the
+local constancy gains the factor \(q/R\).
 
 \begin{figure}[ht]
 \centering
@@ -382,12 +362,12 @@ length \(1/q\) are merged.}
 \label{fig:mechanism}
 \end{figure}
 
-For a general set \(E\), the function \(f\) has to be decomposed into
-its restrictions to squares of side \(q\), and the contributions of different squares to the same point
-\(x\) carry different modulations.  Only the squares met by a tube
-through \(x\) in the relevant direction contribute, and treating them
-separately costs a factor given by their number.  The proof consists of
-the following four steps.
+For a general set \(E\), we decompose \(f\) into its restrictions to
+squares of side \(q\).  The contributions of different squares to the
+same point \(x\) carry different modulations, and only the squares met
+by a tube through \(x\) in the relevant direction contribute; treating
+them separately costs a factor given by their number.  The proof has
+four steps.
 
 \emph{Step~1: Tubes.}  By the broad--narrow analysis of Li and Wu
 \cite{LW26}, at each point of \(F\) either a single frequency direction
@@ -398,34 +378,29 @@ the dominant cap \(\tau\), one obtains tubes \(T\) of dimensions
 \(\alpha R\times R\) in the direction of \(\tau\).  Each tube carries a
 set \(J_T\) of approximately \(\nu\) radii and pieces \(T_j\subset T\)
 of relative size \(\abs{T_j}/\abs T\).  Since these pieces are
-disjoint, \(\nu\abs{T_j}/\abs T\lesssim1\).  This inequality connects
-the two estimates of Step~2.
+disjoint, \(\nu\abs{T_j}/\abs T\lesssim1\).
 
-\emph{Step~2: Density and energy.}  On the one hand, two transversal
-angular pieces cannot both be large on a
-set of small density, so that a small value of \(\abs{T_j}/\abs T\)
-yields a gain through a bilinear \(L^2\) estimate
-(Lemma~\ref{lem:biltube}).  On the other hand, a tube uses only \(\nu\)
-of the approximately \(R\) available radii, and only the \(L^2\) mass
-of \(f\) on the corresponding \(\nu\) thin annuli is relevant.  Written
-as a quadratic form, this energy is controlled by the distribution of
-the distances between points of \(E\) (Lemma~\ref{lem:locenergy}).
-In the product of the two bounds, the density cancels against \(\nu\).
+\emph{Step~2: Density and energy.}  Two transversal angular pieces
+cannot both be large on a set of small density, so a small value of
+\(\abs{T_j}/\abs T\) yields a gain through a bilinear \(L^2\) estimate
+(Lemma~\ref{lem:biltube}).  A tube uses only \(\nu\) of the
+approximately \(R\) available radii, and only the \(L^2\) mass of \(f\)
+on the corresponding \(\nu\) thin annuli is relevant.  Written as a
+quadratic form, this energy is controlled by the distribution of the
+distances between points of \(E\) (Lemma~\ref{lem:locenergy}).  In the
+product of the two bounds, the density cancels against \(\nu\) by the
+inequality of Step~1.
 
-\emph{Step~3: The spatial scale determines the resolution in the
-radius.}  The local constancy described above takes the following
-form.  If \(f\) is supported in a square of side \(q\), there is a real
-number \(\varrho\), depending on \(x\), on the square and on the angular
-piece, such that each application of \(\partial_t-i\varrho\) to an
-angular piece of \(S_{t,R}f(x)\) costs a factor \(q\)
-(Lemma~\ref{lem:locconst}).  Consequently, the modulus of a product of
+\emph{Step~3: Merging radii.}  By Lemma~\ref{lem:locconst}, if \(f\) is
+supported in a square of side \(q\), there is a real number \(\varrho\),
+depending on \(x\), on the square and on the angular piece, such that
+each application of \(\partial_t-i\varrho\) to an angular piece of
+\(S_{t,R}f(x)\) costs a factor \(q\).  Consequently, the modulus of a product of
 two such pieces at a radius \(t_0\) is controlled by its average over
 the radii at distance at most \(1/q\) from \(t_0\)
 (Corollary~\ref{cor:locconst}), and all radii in such an interval can
-be treated as a single radius.  Thus it matters not only how many
-radii a tube uses, but also how these radii are distributed among the
-intervals of length \(1/q\).  Combining this merging procedure with the
-energy carried by the intervals that contain selected radii, we obtain
+be treated as a single radius.  Combining this with the energy carried
+by the intervals that contain selected radii, we obtain
 Proposition~\ref{prop:mergeE}, which, together with the inequality of
 Step~1, gives
 \[
@@ -433,28 +408,20 @@ Step~1, gives
 \]
 where \(J\) is the number of squares of side \(q\) met by a tube and
 \(\cI_q\) is the energy integral restricted to pairs of points at
-distance at most \(2q\).  Two effects compete in this estimate.  Large
-squares lead to short intervals, which makes the merging less
-effective; small squares lead to long intervals, but each tube then
-meets more squares and \(J\) increases.  The proof therefore has to
-balance the number of radial intervals against the number of spatial
-squares.
+distance at most \(2q\).
 
 \emph{Step~4: Counting squares in tubes.}  If the tubes through many
 points of \(F\) each meet many squares occupied by \(E\) (that is,
 squares meeting \(E\) in a set of positive measure), then the union of
 these squares must be large.  A \(TT^*\) argument, as in C\'ordoba's
 estimate for the Nikodym maximal function in the plane \cite{Cor77},
-makes this quantitative and gives (Corollary~\ref{cor:incidence})
+gives (Corollary~\ref{cor:incidence})
 \[
  \abs F\oless R^2\Bigl(\frac{\max\{\alpha R,q\}}q\Bigr)^2\frac N{J^2},
 \]
-where \(N\) is the number of squares of side \(q\) occupied by \(E\).  This bound controls the quantity \(J\), which is not controlled
-by the estimates of Steps~1--3, and \(J\) cancels in the product with
-the bound of Step~3.
+where \(N\) is the number of squares of side \(q\) occupied by \(E\).
 
-\emph{Combination at two scales.}  To combine these estimates we
-decompose \(E\) into pieces that are uniformly distributed at all
+\emph{Combination at two scales.}  We decompose \(E\) into pieces that are uniformly distributed at all
 scales (Lemma~\ref{lem:uniform}).  For such a piece, the energy integral
 \(\cI_q\) with \(q\approx\alpha R\) is dominated by pairs of points at a
 single distance \(r\), where \(\alpha^{-1}\le r\oless\alpha R\).
@@ -484,8 +451,7 @@ The new ingredients are the local energy estimate
 Section~\ref{sec:proof}.
 
 \subsection{Notation}\label{sec:notation}
-We follow the notation of \cite{LW26,LW20};
-Table~\ref{tab:notation} lists the main symbols and their sources.  We
+We follow the notation of \cite{LW26,LW20}.  We
 write \(A\lesssim B\) if \(A\le CB\) for a constant \(C\), \(A\sim B\) if
 \(A\lesssim B\lesssim A\), and \(A\oless B\) if for every \(\eps>0\)
 there is a constant \(C_\eps\) such that \(A\le C_\eps R^{\eps}B\); we
@@ -534,33 +500,6 @@ family of dyadic squares of side \(q\).  If \(A\) is a measurable set,
 a square \(Q\) is said to be \emph{occupied} by \(A\) if
 \(\abs{A\cap Q}>0\), and \(N_q(A)\) denotes the number of squares of
 \(\cD_q\) occupied by \(A\).
-
-\begin{table}[ht]
-\centering
-\caption{Notation.}\label{tab:notation}
-\smallskip
-\small
-\begin{tabular}{@{}lll@{}}
-\toprule
-Symbol & Meaning & Source\\
-\midrule
-\(S_{t,R}\), \(S^*_R\), \(S_j\), \(a\) & annular multipliers \eqref{eq:annulus}
-   & \cite[(1.4), (1.5), (3.8)]{LW26}\\
-\(F_j\), \(F=\bigcup_jF_j\) & set where the radius \(t_j\) is used
-   & \cite[Lemma~3.2]{LW26}\\
-\(h\) & height of the level set & (\(\alpha\) in \cite{LW20})\\
-\(\tau,\theta,\tau^*,a_\tau,S_{\tau,j},e(\tau)\) & caps and angular pieces
-   & \cite[Def.~1.7, 4.2]{LW26}\\
-\(\alpha\), \(\TT_\tau\), \(T\), \(T_j\), \(J_T\), \(\nu\) & the selection
-   & \cite[Section~4.2]{LW26}\\
-\(w_T\), \(\sT\) & weights adapted to \(T\) & \cite[Section~2]{LW26}\\
-\(\widetilde S_{\tau,t}\) & \(S_{\tau,t}\) for all \(t\in\RR\) & Section~\ref{sec:energy}\\
-\(\cD_q\), \(N_q(A)\) & dyadic squares, occupied squares & Section~\ref{sec:notation}\\
-\(J\), \(\cI_q\) & squares per tube, local energy integral & Sections~\ref{sec:energy}, \ref{sec:merge}\\
-\(r_i\), \(N_i\) & mesh of scales, occupied squares & Section~\ref{sec:uniform}\\
-\bottomrule
-\end{tabular}
-\end{table}
 
 \subsection*{Acknowledgments} X. Wang thanks Prof.~Xiaochun Li and Prof.~Shukun Wu for several helpful conversations.
 
@@ -652,44 +591,27 @@ norms \(\norm{a^{(k)}}_\infty\).  Then \eqref{eq:taohyp} holds.
 
 \begin{proof}
 Let \(\eta\in C_c^\infty((\frac78,\frac98))\) be equal to \(1\) near
-\(1\).  By \eqref{eq:mR} the multiplier
-\(m_R(\abs\xi/t)(1-\eta(\abs\xi/t))\) and its derivatives of order at
-most \(3\) are \(O(R^{-L}(1+\abs\xi)^{-L})\), uniformly in
-\(1\le t\le2\).  Hence its kernel is \(O(R^{-L}(1+\abs z)^{-3})\), and,
-by Young's inequality, the corresponding part of the maximal operator
-is bounded on \(L^p\) with norm \(O(R^{-L})\).
-
-For the main part we put \(u=R(t-\abs\xi)\), so that
-\(\abs\xi/t=1-u/(Rt)\), and we define
+\(1\).  By \eqref{eq:mR}, the kernel of the operator with multiplier
+\(m_R(\abs\xi/t)(1-\eta(\abs\xi/t))\) is \(O(R^{-L}(1+\abs z)^{-3})\),
+uniformly in \(1\le t\le2\), so by Young's inequality this part of the
+maximal operator has norm \(O(R^{-L})\) on \(L^p\).  In the remaining
+part we write \(u=R(t-\abs\xi)\).  As a function of \(u\) and \(t\),
+\((m_R\eta)(\abs\xi/t)\) vanishes for \(\abs u>5R/16\), and by
+\eqref{eq:mR} its derivatives decay rapidly in \(u\), uniformly in
+\(R\).  A partition of unity \(\sum_\ell\phi(u-\ell)=1\) with
+\(\phi\in C_c^\infty((-1,1))\), a cutoff in \(t\) equal to \(1\) on
+\([1,2]\) and a Fourier expansion in \(t\) on \([0,4]\) give, for
+\(1\le t\le2\),
 \[
- b_R(u,t)=(m_R\eta)\Bigl(1-\frac u{Rt}\Bigr),\qquad u\in\RR,\ \tfrac34\le t\le\tfrac52 .
+ (m_R\eta)(\abs\xi/t)
+ =\sum_{q,\ell\in\ZZ}e^{i\pi qt/2}\,a_{q,\ell}\bigl(R(t-\tfrac\ell R-\abs\xi)\bigr),
 \]
-This function vanishes for \(\abs u>5R/16\), and, by \eqref{eq:mR},
-\(\abs{\partial_u^i\partial_t^lb_R(u,t)}\le C_{i,l,L}(1+\abs u)^{-L}\),
-uniformly in \(R\).  Let \(\sum_{\ell\in\ZZ}\phi(u-\ell)=1\) be a
-partition of unity with \(\phi\in C_c^\infty((-1,1))\), and let
-\(\chi_0\in C_c^\infty((\frac34,\frac52))\) be equal to \(1\) on
-\([1,2]\).  Expanding in a Fourier series in \(t\) on \([0,4]\), we
-write
-\[
- \chi_0(t)\,\phi(v)\,b_R(v+\ell,t)=\sum_{q\in\ZZ}a_{q,\ell}(v)\,e^{i\pi qt/2},
- \qquad\norm{a_{q,\ell}^{(i)}}_\infty\le C_{i,L}(1+\abs q+\abs\ell)^{-L},
-\]
-where the functions \(a_{q,\ell}\) are supported in \([-1,1]\) and
-vanish for \(\abs\ell>5R/16+1\).  For \(1\le t\le2\) we therefore have
-\[
- (m_R\eta)(\abs\xi/t)=\sum_{\ell}\phi(u-\ell)b_R(u,t)
- =\sum_{q,\ell}e^{i\pi qt/2}\,a_{q,\ell}\Bigl(R\bigl(t-\tfrac\ell R-\abs\xi\bigr)\Bigr).
-\]
-Each term is a multiplier of the form \eqref{eq:annulus} with the bump
-\(a_{q,\ell}\) and the radius \(t-\ell/R\in[\frac12,3]\), times a
-factor of modulus one.  Hence \eqref{eq:wide}, applied with the bump
-functions \(a_{q,\ell}\), yields
-\[
- \Bigl\lVert\sup_{1\le t\le2}\abs{(m_R\eta)(\abs D/t)f}\Bigr\rVert_{L^p(B_R)}
- \oless\sum_{q,\ell}(1+\abs q+\abs\ell)^{-L}R^{\lambda_0}\norm f_p
- \lesssim R^{\lambda_0}\norm f_p .\qedhere
-\]
+where \(a_{q,\ell}\) is supported in \([-1,1]\), vanishes for
+\(\abs\ell>5R/16+1\), and satisfies
+\(\norm{a_{q,\ell}^{(i)}}_\infty\le C_{i,L}(1+\abs q+\abs\ell)^{-L}\).
+Each term is a multiplier of the form \eqref{eq:annulus} with radius
+\(t-\ell/R\in[\frac12,3]\), times a factor of modulus one, and
+\eqref{eq:wide} for the bumps \(a_{q,\ell}\) gives \eqref{eq:taohyp}.
 \end{proof}
 
 \subsection{Strong type estimates on balls}\label{sec:strong}
@@ -719,32 +641,18 @@ holds with \(\lambda_0=\Lambda(p)\).
 \end{proposition}
 
 \begin{proof}
-\emph{The exponent \(4/3\).}  Let \(\norm f_{4/3}=1\).  We write
-\(f=f_{\rm small}+\sum_kf_k+f_{\rm large}\), where
-\(f_k=f\ind_{\{2^k\le\abs f<2^{k+1}\}}\) for the \(O(\log R)\) integers
-\(k\) with \(R^{-20}\le2^k\le R^{20}\), \(f_{\rm small}\) is the part
-where \(\abs f<2R^{-20}\) not covered by these \(f_k\), and
-\(f_{\rm large}\) is the part where \(\abs f>R^{20}\) not covered by
-them.  Since \(\abs{f_k}\le2^{k+1}\ind_{E_k}\) with
-\(E_k=\{\abs f\ge2^k\}\) and \(2^k\abs{E_k}^{3/4}\le1\),
-Theorem~\ref{thm:local} yields
-\(\norm{S^*_Rf_k}_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  Since the
-quasi-norm of \(L^{4/3,\infty}\) is equivalent to a norm, the function
-\(G=\sum_kS^*_Rf_k\) satisfies
-\(\norm G_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\).  By \eqref{eq:kernel0},
-\(\norm{S^*_Rg}_\infty\lesssim R^{-1}\norm g_1\).  Hence
-\(G\lesssim R^{-1}\norm f_1\lesssim R^{-1/2}\), and
-\(S^*_R(f_{\rm small}+f_{\rm large})\le R^{-7}\) on \(B_R\), because
-\(\norm{f_{\rm small}}_1\lesssim R^{-18}\) and
-\(\norm{f_{\rm large}}_1\le R^{-20/3}\).  Consequently, only the
-heights of \(G\) between \(R^{-10}\) and \(CR^{-1/2}\) are relevant on
-\(B_R\), and
-\[
- \int_{B_R}G^{4/3}\le\abs{B_R}R^{-40/3}
- +C(\log R)\sup_{s>0}s^{4/3}\abs{\{x\in B_R:G(x)>s\}}\oless R^{1/6}.
-\]
-Since \(S^*_Rf\le G+R^{-7}\), this proves \eqref{eq:strong} for
-\(p=4/3\), because \(\Lambda(\frac43)=\frac18\).
+\emph{The exponent \(4/3\).}  Let \(\norm f_{4/3}=1\), and let \(f_k\)
+be the part of \(f\) where \(2^k\le\abs f<2^{k+1}\), for the
+\(O(\log R)\) integers \(k\) with \(R^{-20}\le2^k\le R^{20}\).  By
+\eqref{eq:kernel0}, \(\norm{S^*_Rg}_\infty\lesssim R^{-1}\norm g_1\);
+hence the rest of \(f\) contributes at most \(R^{-7}\) to \(S^*_Rf\) on
+\(B_R\), and \(G=\sum_kS^*_Rf_k\lesssim R^{-1/2}\).
+Theorem~\ref{thm:local}, applied to each \(f_k\), gives
+\(\norm G_{L^{4/3,\infty}(B_R)}\oless R^{1/8}\), since the quasi-norm of
+\(L^{4/3,\infty}\) is equivalent to a norm.  Only the \(O(\log R)\)
+dyadic heights of \(G\) between \(R^{-10}\) and \(R^{-1/2}\) matter on
+\(B_R\), so \(\int_{B_R}G^{4/3}\oless R^{1/6}\).  This is
+\eqref{eq:strong} for \(p=4/3\), because \(\Lambda(\frac43)=\frac18\).
 
 \emph{The exponents \(1\), \(5/3\) and \(2\).}  By \eqref{eq:kernel0},
 \[
@@ -872,9 +780,6 @@ Every measurable set \(A\subset3B_R\) is a disjoint union
  2^{-m-1}\,\frac{\abs{A_k}}{N_i(A_k)}\le\abs{A_k\cap Q}\le2^{m+1}\,\frac{\abs{A_k}}{N_i(A_k)} .
 \end{equation}
 \end{lemma}
-
-Thus, within each piece \(A_k\), all squares of side \(r_i\) occupied
-by \(A_k\) carry comparable mass.
 
 \begin{proof}
 We sort the squares \(Q\in\cD_1\) occupied by \(A\) according to the
@@ -1105,9 +1010,6 @@ By the Cauchy--Schwarz inequality, (i) implies that
 \]
 for every measurable set \(Y\subset T\), and (ii) yields the same bound
 with the exponent \(1\) in place of \(1/2\) when \(\tau'=\tau=\theta\).
-Thus two transversal angular pieces cannot both be large on a set that
-occupies a small portion of \(T\).  This density gain is used in
-Section~\ref{sec:merge}.
 
 \begin{proof}
 (i) Since \(\sT\ge c\) on \(T\), the left-hand side is
@@ -1146,9 +1048,7 @@ from \eqref{eq:projection} with \(\theta\) in place of \(\tau'\).
 \section{Local energy}\label{sec:energy}
 
 A tube \(T\) uses only the \(\#J_T\le2\nu\) radii \(t_j\),
-\(j\in J_T\), among approximately \(R\) possible radii.  If the mass of
-\(\widehat f\) were evenly distributed over the radii, these radii would
-carry only the fraction \(\nu/R\) of the \(L^2\) mass of \(f\).  In this
+\(j\in J_T\), among approximately \(R\) possible radii.  In this
 section we estimate the \(L^2\) mass of the restrictions of \(f\) to
 single squares at a single radius, uniformly in the radius, in terms of
 the distribution of the distances between points of \(E\)
@@ -1251,12 +1151,9 @@ and the lemma follows since \(\rho\ge\alpha\).
 \end{proof}
 
 The first term on the right-hand side of \eqref{eq:kernelsum} is the
-size of the kernel of the full annulus; see \eqref{eq:kernel0}.  The
+size of the kernel of the full annulus (see \eqref{eq:kernel0}); the
 second term arises because absolute values are taken separately for
-each cap.  For \(\abs z\le\alpha^{-1}\), each of the approximately
-\(\alpha^{-1}\) kernels \(K^\tau_t\) has size about \(\alpha/R\) and is
-not yet localized in direction; for \(\abs z>\alpha^{-1}\), the kernels
-become concentrated along the directions \(\pm e(\tau)\).
+each cap.
 
 \subsection{Energy in single squares}\label{sec:locenergy}
 Let \(\chi\in C_c^\infty((\frac14,4))\) be a function with \(\chi=1\)
@@ -1286,10 +1183,6 @@ For every selection and every power of two \(q\ge1\),
  &\oless R^{-1}\abs E .\label{eq:locplancherel}
 \end{align}
 \end{lemma}
-
-In \eqref{eq:locenergy}, only pairs of points lying in a common square
-of side \(q\) contribute; the estimate \eqref{eq:locplancherel} is a
-consequence of Plancherel's theorem.
 
 \begin{proof}
 Since the operator vanishes for \(t\notin[\frac18,8]\), we may assume
@@ -1460,20 +1353,9 @@ This is the first inequality, because \(\abs I^{-1}=\ell_0/2\) and
 \end{proof}
 
 \subsection{Merging radii}\label{sec:mergeest}
-Let \(T\) be a tube of the selection, and let \(q\ge1\) be a power of
-two.  By Corollary~\ref{cor:locconst}, the product of the contributions
-of two squares \(Q,Q'\in\cD_q(T)\) to \(S_{\tau,j}f\) and
-\(S_{\tau',j}f\) at a point of \(T\) is controlled by its average over
-the radii at distance less than \(1/q\) from \(t_j\).  The radii
-\(t_j\), \(j\in J_T\), that lie in a common interval of length \(1/q\)
-can therefore be treated as a single radius, and the corresponding sets
-\(T_j\) can be combined into one set (see Figure~\ref{fig:mechanism}).  Moreover, only the intervals of
-length \(1/q\) around the \(\#J_T\le2\nu\) selected radii contribute,
-and their total length is approximately \(\nu/q\).  On these intervals
-we estimate the \(L^2\) mass of the contributions of single squares by
-its supremum over the radius, which is controlled by the local energy
-of Lemma~\ref{lem:locenergy}.  The cost of this procedure is a factor
-given by the number of squares in \(\cD_q(T)\).
+We now use Corollary~\ref{cor:locconst} to treat the radii \(t_j\),
+\(j\in J_T\), of a tube \(T\) that lie in a common interval of length
+\(1/q\) as a single radius (see Figure~\ref{fig:mechanism}).
 
 \begin{proposition}[Merging radii]\label{prop:mergeE}
 Let \(1\le q\le2R\) be a power of \(2\), and suppose that
@@ -1485,12 +1367,6 @@ where \(\cI_q\) is the local energy integral \eqref{eq:Iq}.  By
 \eqref{eq:nu}, the factor \(\nu\abs{T_j}/\abs T\) is bounded by a
 constant.
 \end{proposition}
-
-The factor \(J\) arises from an application of the Cauchy--Schwarz
-inequality to the sum over squares.  Since only pairs of points at
-distance at most \(2q\) contribute to \(\cI_q\), the estimate
-\eqref{eq:mergeE} can be applied at two different scales; this is the
-key point of Section~\ref{sec:proof}.
 
 \begin{proof}
 Fix \(T\in\TT_\tau\), and put \(f_Q=f\ind_Q\) for \(Q\in\cD_q(T)\).  The
@@ -1535,10 +1411,7 @@ Since the sets \(Y_j\) are pairwise disjoint and
  \norm{\Omega_t}_2^2=\sum_{j\in J_T}\frac{\abs{Y_j}}{(1+\ell_0\abs{t-t_j})^{2L}}
  \le2\,\dens\,\abs T\,\omega_T(t),
 \end{equation}
-where \(\omega_T(t)=\sum_{j\in J_T}(1+\ell_0\abs{t-t_j})^{-2L}\).  Thus
-\(\norm{\Omega_t}_2^2\) is controlled by the number of selected radii
-near \(t\); this reflects the fact that the sets \(Y_j\) with \(t_j\)
-in a common interval of length \(1/\ell_0\) have been combined.
+where \(\omega_T(t)=\sum_{j\in J_T}(1+\ell_0\abs{t-t_j})^{-2L}\).
 
 \emph{The bilinear estimate at a fixed radius.}  For
 \(\frac18\le t\le8\), Lemma~\ref{lem:biltube}\,(i), applied to the
@@ -1621,12 +1494,9 @@ that is, the bound \eqref{eq:mergeT}, multiplied by the factor
 \section{Counting squares in tubes}\label{sec:incidence}
 
 \subsection{A \texorpdfstring{\(TT^*\)}{TT*} argument}\label{sec:cordoba}
-The merging estimate deteriorates when each tube meets many squares.
-On the other hand, a large family of tubes pointing in many different
-directions cannot all meet many of the same squares.  This is
-quantified by the following lemma, which we prove by a \(TT^*\)
-argument; it is a form of C\'ordoba's estimate for the Nikodym maximal
-function in the plane \cite{Cor77}.
+We use the following form of C\'ordoba's estimate for the Nikodym
+maximal function in the plane \cite{Cor77}, which we prove by a
+\(TT^*\) argument.
 
 \begin{lemma}\label{lem:cordoba}
 Let \(0<w\le L\).  Let \(\{\rho_T\}_{T\in\mathcal T}\) be a finite

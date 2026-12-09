@@ -57,8 +57,8 @@ Bochner--Riesz means of order $\lambda$ are defined by
 \]
 and we write $T^\lambda_* f(x)=\sup_{t>0}|T^\lambda_t f(x)|$ for the
 associated maximal operator. Whether $T^\lambda_t f$ converges to $f$ almost
-everywhere as $t\to\infty$ for every $f\in L^p(\R^n)$ is one of the classical
-questions about Fourier integrals. Bounds for $T^\lambda_*$ on $L^p$ give
+everywhere as $t\to\infty$ for every $f\in L^p(\R^n)$ is a classical question.
+Bounds for $T^\lambda_*$ on $L^p$ give
 almost everywhere convergence by the usual density argument, and when $p<2$
 Stein's maximal principle shows that the two problems are essentially
 equivalent (see \cite{Tao11}).
@@ -117,16 +117,9 @@ the other known thresholds and with the conjecture.
 \begin{table}[ht]
 \centering
 \caption{Thresholds for $\lambda$: the estimate holds for $\lambda$
-strictly larger than the entry. The rows are
-$\max\{\frac3{4p}-\frac38,\frac7{6p}-\frac23\}$ from \cite{Tao02};
-$\max\{\frac3{4p}-\frac38,\frac6{5p}-\frac7{10}\}$ from \cite{LW20};
-the interpolation of the estimate $\lambda>\frac{21}{145}$ at
-$p=\frac{10}7$ from \cite[Theorem~1.5]{GanWu} with the bounds of
-\cite{LW20};
-$\max\{\frac{24}{23p}-\frac{27}{46},\frac9{14p}-\frac9{28},\frac6{5p}-\frac7{10}\}$
-from \cite{Kim}; $\max\{0,\frac5{4p}-\frac34\}$ from \cite{LW};
-$\max\{0,\frac5{6p}-\frac12,\frac3{2p}-1\}$ from \cite{GW}; and
-$\Lambda(p)$ from \eqref{Lambda}.}\label{tab:orders}
+strictly larger than the entry. The rows are taken from \cite{Tao02},
+\cite{LW20}, \cite{GanWu} (interpolated with \cite{LW20}), \cite{Kim},
+\cite{LW} (interpolated with the estimate at $p=1$) and \cite{GW}.}\label{tab:orders}
 \smallskip
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
@@ -226,64 +219,41 @@ $\alpha\in[R^{-1/2},1]$ and organizes $F$ into tubes $T$ of dimensions
 $R\alpha\times R$. Each tube comes with two $\alpha$-caps $\tau$ and
 $\tau'$, at distance at least $\alpha$ from each other, such that both
 angular pieces $S_{\tau,j}f$ and $S_{\tau',j}f$ are large on
-$T_j=F_j\cap T$. The rest of the argument has three ingredients.
+$T_j=F_j\cap T$.
 
 \smallskip\noindent
-\emph{Transverse testing.} The central idea comes from the transverse
-covering $L^2$ argument of the author's earlier paper \cite[Section 3.2]{W}
-on local smoothing for Fourier integral operators. There one considers a
-union $X$ of small balls, each of which meets at least $\mu$ wave packets
-whose directions are transverse to a tested cap $\tau$, so that
-\[
- \mu\,\one_X\lesssim\sum_{T'}\one_{T'} ,
-\]
-where the sum runs over the planks $T'$ of these transverse wave packets.
-On each single plank $T'$, the part $g_\tau$ of the function with
-frequencies in $\tau$ satisfies an $L^2$ estimate
-\cite[Lemma 3.17]{GHLW}, because its wave packets cross $T'$
-transversally. Integrating $|g_\tau|^2$ against the covering inequality
-and summing these estimates over the $m$ covering planks, one obtains an
-$L^2$ estimate for $g_\tau$ on $X$ with the factor $m/\mu$
-\cite[Lemma 3.2]{W}: the more often $X$ is covered by transverse planks,
-the better the estimate. In other words, the transverse part of the
-function, which a priori has nothing to do with the tested cap, supplies a
-restriction estimate for the tested cap on exactly the set where both are
-present.
-
-Here the same idea takes the following form. By a bilinear estimate, the
-product of two functions with frequencies in the sectors of $\tau$ and
-$\tau'$ of two thin annuli satisfies
-$\|GG'\|_2^2\lesssim(\alpha R^2)^{-1}\|G\|_2^2\|G'\|_2^2$. Hence, if $b$ has
-frequencies in the sector of $\tau'$ and $|b|\ge H$ on a set $A$, then every
-$G$ with frequencies in the sector of $\tau$ satisfies
+\emph{Transverse testing.} By a bilinear estimate, the product of two
+functions with frequencies in the sectors of $\tau$ and $\tau'$ of two thin
+annuli satisfies $\|GG'\|_2^2\lesssim(\alpha R^2)^{-1}\|G\|_2^2\|G'\|_2^2$.
+Hence, if $b$ has frequencies in the sector of $\tau'$ and $|b|\ge H$ on a
+set $A$, then every $G$ with frequencies in the sector of $\tau$ satisfies
 \[
  \int_A|G|^2\le H^{-2}\int|G\,b|^2\lesssim k\,\|G\|_2^2,
  \qquad k=\frac{\|b\|_2^2}{H^2\,\alpha R^2}
 \]
-(Lemma \ref{lem:test}). The pointwise bound $H^2\one_A\le|b|^2$ plays the
-role of the covering inequality, with the height $H$ in place of the
-multiplicity $\mu$, and the bilinear estimate plays the role of the $L^2$
-estimate on a single transverse plank.
+(Lemma \ref{lem:test}). This is a variant of the transverse covering
+argument in the author's earlier paper \cite[Lemma 3.2]{W} on local
+smoothing. There a set $X$, each point of which lies in at least $\mu$
+planks of wave packets transverse to a cap $\tau$, is covered by these
+planks, and the $L^2$ estimates on single planks for the part of the
+function with frequencies in $\tau$ \cite[Lemma 3.17]{GHLW} are summed over
+the covering. Here the lower bound $|b|\ge H$ takes the place of the
+covering.
 
-The simplest example is a single wave packet $b$: suppose that
-$|b|\approx H$ on a tube $P$ of dimensions $R^{1/2}\times R$ whose
-direction lies in $\tau'$, and that $b$ is negligible elsewhere, so that
-$\|b\|_2^2\approx H^2R^{3/2}$ and $k\approx R^{-1/2}/\alpha$. A function
-$G$ with frequencies in the sector of $\tau$ is a sum of wave packets on
-tubes of the same dimensions, whose directions make an angle at least
-$\alpha$ with that of $P$. Such a tube meets $P$ in a piece of length about
-$R^{1/2}/\alpha$, which is the fraction $R^{-1/2}/\alpha$ of its length.
-Thus each wave packet of $G$ leaves only this fraction of its mass in $P$
-(see Figure \ref{fig:test}), and the inequality above says that the same is
-true of $G$ itself:
-$\int_P|G|^2\lesssim(R^{-1/2}/\alpha)\|G\|_2^2$. Lemma \ref{lem:test}
-replaces the tube $P$ by an arbitrary set $A$ on which the second sector
-is large; the constant $k$ then measures how much energy the second sector
-needs in order to reach the height $H$ on $A$. In this way the large
-values of the second sector provide a restriction estimate for the first
-sector on exactly the set where it is needed. We use the constants $k$ as
-weights in an application of the Cauchy--Schwarz inequality to the dual
-fourth moment (Section \ref{sec:fourth}).
+Consider, for example, a single wave packet $b$, with $|b|\approx H$ on a
+tube $P$ of dimensions $R^{1/2}\times R$ whose direction lies in $\tau'$,
+and negligible elsewhere, so that $\|b\|_2^2\approx H^2R^{3/2}$ and
+$k\approx R^{-1/2}/\alpha$. A function $G$ with frequencies in the sector of
+$\tau$ is a sum of wave packets on tubes of the same dimensions, whose
+directions make an angle at least $\alpha$ with that of $P$. Such a tube
+meets $P$ in a piece of length about $R^{1/2}/\alpha$, that is, in the
+fraction $R^{-1/2}/\alpha$ of its length (Figure \ref{fig:test}), and the
+inequality above gives the same bound for $G$ itself:
+$\int_P|G|^2\lesssim(R^{-1/2}/\alpha)\|G\|_2^2$. For a general set $A$, the
+constant $k$ measures how much energy the second sector needs in order to
+reach the height $H$ on $A$. We use the constants $k$ as weights in an
+application of the Cauchy--Schwarz inequality to the dual fourth moment
+(Section \ref{sec:fourth}).
 
 \begin{figure}[ht]
 \centering
@@ -328,15 +298,9 @@ fourth moment (Section \ref{sec:fourth}).
   \node[LWblue,anchor=south west,inner sep=2pt] at (28:1.1) {$\tau$};
  \end{scope}
 \end{tikzpicture}
-\caption{The transverse test in its simplest case. A wave
-packet \(b\) with frequencies in the sector of \(\tau'\) satisfies
-\(|b|\approx H\) on a tube \(P\) of dimensions \(R^{1/2}\times R\). The
-wave packets of a function \(G\) with frequencies in the sector of
-\(\tau\) are tubes of the same dimensions, whose directions make an angle
-at least \(\alpha\) with that of \(P\) (on the right, the two caps on
-the unit circle). Each of them meets \(P\) in a piece of length about
-\(R^{1/2}/\alpha\) (dark), and hence leaves only the fraction
-\(R^{-1/2}/\alpha\) of its mass in \(P\).}
+\caption{The transverse test for a single wave packet \(b\). Dark: the
+intersections of the wave packets of \(G\) with \(P\). Right: the caps
+\(\tau'\) and \(\tau\).}
 \label{fig:test}
 \end{figure}
 
@@ -354,14 +318,10 @@ a tube are tied together by a bound of the form
 $R^{O(\delta)}\gamma/(u^2\mu^2\eta\alpha)$, where $u=|\bigcup_jT_j|/|T|$ is
 the density of the sets $T_j$ in a tube. A Schur test then bounds the fourth
 moment by $R^{O(\delta)}V^2/(u\eta)$, where $V$ is the largest total weight
-of a tube. The multiplicity $\mu$ enters this argument twice, once as a
-loss, in the count of overlapping products, and once as a gain, in the bound
-for the number of cells along a tube, and the two occurrences cancel. This
-use of one multiplicity with two opposite effects is also taken from
-\cite[Section 3]{W}. There the number $\mu$ of transverse packets through a
-ball is a loss in the refined decoupling inequality and a gain in the
-transverse covering estimate, and the exponents are chosen so that the two
-powers of $\mu$ cancel.
+of a tube. The multiplicity $\mu$ enters this argument twice, as a loss in
+the count of overlapping products and as a gain in the bound for the number
+of cells along a tube, and the two occurrences cancel (compare
+\cite[Section 3]{W}).
 
 \smallskip\noindent
 \emph{Radial averaging at adjacent scales.} The part of $f$ removed at one
@@ -379,8 +339,7 @@ factor $\eta_{i-1}$.
 \smallskip
 Altogether we obtain
 $h^8|F|^5\lessapprox R^{O(\delta)}u\,\eta_{i-1}^2\eta_i^{-1}|E|^5$, and the
-right-hand side is at most $R^{O(\delta)}|E|^5$. This is the numerology of
-the exponent $8/5$.
+right-hand side is at most $R^{O(\delta)}|E|^5$.
 
 \subsection*{Organization of the paper}
 In Section \ref{sec:prelim} we deduce Theorem \ref{thm:BR} and Corollary
@@ -476,28 +435,11 @@ $\lambda_0=\Lambda(p)$.
 \end{proposition}
 
 \begin{proof}
-\emph{The exponent $8/5$.} Let $\|f\|_{8/5}=1$. We write
-$f=f^{\mathrm{lo}}+\sum_kf_k+f^{\mathrm{hi}}$, where $f_k$ is the part of
-$f$ on the set where $2^k\le|f|<2^{k+1}$, for the $O(\log R)$ integers $k$
-with $R^{-20}\le2^k\le R^{20}$, and $f^{\mathrm{lo}}$ and
-$f^{\mathrm{hi}}$ are the parts where $|f|$ is smaller, respectively
-larger. Let $E_k=\{|f|\ge2^k\}$. Then $|f_k|\le2^{k+1}\one_{E_k}$ and
-$2^k|E_k|^{5/8}\le1$, so Theorem \ref{thm:local} gives
-$\|S^*_Rf_k\|_{L^{8/5,\infty}(B_R)}\lessapprox1$. Since the quasi-norm of
-$L^{8/5,\infty}$ is equivalent to a norm, the function
-$G=\sum_kS^*_Rf_k$ satisfies $\|G\|_{L^{8/5,\infty}(B_R)}\lessapprox1$. By
-\eqref{kernel0}, $\|S^*_Rg\|_\infty\lesssim R^{-1}\|g\|_1$. Hence
-$G\lesssim R^{-1}\|f\|_1\lesssim R^{-1/4}$, and
-$S^*_R(f^{\mathrm{lo}}+f^{\mathrm{hi}})\lesssim R^{-13}$, because
-$\|f^{\mathrm{lo}}\|_1\lesssim R^{-18}$ and
-$\|f^{\mathrm{hi}}\|_1\le R^{-12}$. Consequently only the heights of $G$
-between $R^{-10}$ and $O(R^{-1/4})$ are relevant on $B_R$, and
-\[
- \int_{B_R}G^{8/5}\le|B_R|\,R^{-16}
- +C(\log R)\sup_{h>0}h^{8/5}|\{x\in B_R:G(x)>h\}|\lessapprox1 .
-\]
-Since $S^*_Rf\le G+O(R^{-13})$, this proves \eqref{strong} for $p=8/5$,
-because $\Lambda(\frac85)=0$.
+\emph{The exponent $8/5$.} The deduction of the strong type bound from the
+restricted weak type estimate at $p=4/3$ in the proof of
+\cite[Proposition 2.3]{GW} applies with the obvious changes, with Theorem
+\ref{thm:local} in place of \cite[Theorem 1.3]{GW}, and gives
+\eqref{strong} for $p=8/5$, because $\Lambda(\frac85)=0$.
 
 \emph{The exponent $4/3$.} For $p=4/3$, the estimate \eqref{strong}, with
 the uniformity in $a$ and for the radii $\frac12\le t\le3$, is
@@ -509,14 +451,10 @@ for $x\in B_R$ and $y\in3B_R$,
  \|S^*_Rf\|_{L^1(B_R)}\lesssim\|f\|_1\int_{|z|\le4R}R^{-1}(1+|z|)^{-1/2}\,dz
  \lesssim R^{1/2}\|f\|_1 .
 \]
-For $p=2$ we recall the classical argument. For every $x$,
-\[
- \sup_{1/2\le t\le3}|S_{t,R}f(x)|^2\le|S_{1/2,R}f(x)|^2
- +2\int_{1/2}^3|S_{t,R}f(x)|\,|\partial_tS_{t,R}f(x)|\,dt ,
-\]
-and by Plancherel's theorem the $L^2$ norms in $(x,t)$ of $S_{t,R}f$ and
-$\partial_tS_{t,R}f$ are $O(R^{-1/2}\|f\|_2)$ and $O(R^{1/2}\|f\|_2)$,
-respectively. Hence $\|S^*_Rf\|_2\lesssim\|f\|_2$.
+For $p=2$, the bound $\|S^*_Rf\|_2\lesssim\|f\|_2$ follows from the
+fundamental theorem of calculus in $t$ and Plancherel's theorem, since the
+$L^2$ norms in $(x,t)$ of $S_{t,R}f$ and $\partial_tS_{t,R}f$ are
+$O(R^{-1/2}\|f\|_2)$ and $O(R^{1/2}\|f\|_2)$.
 
 \emph{Interpolation.} For a measurable function $t\colon B_R\to[1,2]$, the
 operator $f\mapsto S_{t(x),R}f(x)$ is linear, and the bounds above hold for
@@ -637,8 +575,8 @@ reduction to this situation is made in Section \ref{sec:tubes}. In
 particular, two caps at distance $\rho$ from each other are also at
 distance at least $\rho$ from each other's antipodes.
 
-\subsection{Three tools}
-The first tool is the localization of the kernels of the angular pieces.
+\subsection{Kernels, bilinear estimates and local constancy}
+We first recall the localization of the kernels of the angular pieces.
 
 \begin{lemma}[{\cite[Lemma 4.1]{GW}}]\label{lem:kernel}
 Let $\omega$ be a $\rho$-cap with centre $e$, $R^{-1/2}\le\rho\le1$, let
@@ -655,8 +593,8 @@ the origin whose long side is parallel to $e$, then for every $s'>0$
 
 In particular $\|S_{\omega,t}g\|_\infty\lesssim R^{-1}\|g\|_1$.
 
-The second tool is a bilinear estimate. For equal radii it is
-\cite[Lemma 3.1]{GW}; we need it for two different radii.
+Next we need a bilinear estimate for two possibly different radii; for
+equal radii it is \cite[Lemma 3.1]{GW}.
 
 \begin{lemma}[Bilinear estimate]\label{lem:bilinear}
 Let $\frac12\le t,t'\le3$, let $\omega,\omega'$ be arcs, and let
@@ -700,7 +638,7 @@ $4R^{-1}$. Therefore $|A\cap(z-A')|\lesssim R^{-2}\gamma^{-1}$.
 The same bounds hold, with the same proof, when $2R^{-1}$ is replaced by
 any fixed multiple of $R^{-1}$.
 
-The third tool is the local constancy in the radius from \cite{GW}: if $g$
+Finally, we use the local constancy in the radius from \cite{GW}: if $g$
 is supported in a square of side $q$, then an angular piece of
 $S_{t,R}g$ varies at scale $1/q$ in $t$, after a modulation.
 
@@ -741,15 +679,7 @@ $|P(t_0)|^2\le C_n|I|^{-1}\int_I|P|^2$.
 \end{proof}
 
 \subsection{The transverse test}
-The next lemma is the basic device of this paper. It is the form taken
-here by the transverse covering argument of \cite[Lemma 3.2]{W}. In
-\cite{W} a set is covered by the planks of wave packets transverse to a
-tested cap, and an $L^2$ estimate for the tested cap on each plank is
-summed over the covering. Here the covering is replaced by a pointwise lower bound for the
-transverse sector on the set $A$, and the estimate on a single packet by
-the bilinear estimate of Lemma \ref{lem:bilinear}; the resulting constant
-$k$ is small when the transverse sector is large on $A$ compared with its
-energy. We state the lemma for averages over the radius of the second
+We state the following lemma for averages over the radius of the second
 sector. When $\nu$ is the unit point mass at $t'$, the
 hypothesis says that $|S_{\sigma',t'}g|\ge H$ on $A$, and
 $k=\|S_{\sigma',t'}g\|_2^2/(H^2\alpha R^2)$.
@@ -1030,24 +960,15 @@ $\xi$, and since $\sum_j|a(R(t_j-|\xi|))|^2\lesssim1$ because the radii are
 $R^{-1}$-separated, both bounds in \eqref{radial} follow.
 \end{proof}
 
-\subsection{Summary}
-For later reference we collect what has been achieved. We have a scale
-$\alpha\in[R^{-1/2},1]$, a family $\TT$ of labelled $R\alpha\times R$
-tubes, each with two caps $\tau(T)$ and $\tau'(T)$ which are separated as in
-Lemma \ref{lem:test}, and for each $T\in\TT$ pairwise disjoint sets
-$T_j\subset T\cap F_j$ such that \eqref{u} and \eqref{wit} hold. The tubes
-satisfy the packing condition \eqref{packing}, and only the cells joined to
-$T$ contribute to the two angular pieces on $T$.
-
 \section{A two-ends decomposition at one spatial scale}\label{sec:geometry}
 
 Throughout this section $\eta$ is a dyadic number with
-$\alpha\le\eta\le R^{-\delta}$; it is a spatial scale measured in units of
-$R$. The construction below is carried out afresh for each such $\eta$.
-Two operations have to be distinguished. One is the deletion, for each tube,
-of the part of $f$ in certain squares, made once per tube and per scale.
-The other is a colouring of the remaining edges, which deletes nothing and
-is made separately for each crossing angle.
+$\alpha\le\eta\le R^{-\delta}$, a spatial scale measured in units of $R$.
+The construction below is made separately for each such $\eta$ and
+consists of the deletion, for each tube, of the part of $f$ in certain
+squares, made once per tube and per scale, and of a colouring of the
+remaining edges, which deletes nothing and is made separately for each
+crossing angle.
 
 \begin{lemma}\label{peel}
 Let $\alpha\le\eta\le R^{-\delta}$. For each $T\in\TT$ there is a set
@@ -1674,9 +1595,7 @@ only one potential partner for each tube in that column. Consequently
  \lesssim\min\{\mu,\mu'\}\cdot\frac{R^{10\delta}}{u^2\,\eta_i\,d\,\sqrt{\mu\mu'}}\cdot u\,d
  \le\frac{R^{10\delta}}{u\,\eta_i} ,
 \]
-because $\min\{\mu,\mu'\}\le\sqrt{\mu\mu'}$. This is the reason why tubes
-of different colours can be paired: the multiplicity $\mu$ is a loss in
-\eqref{ov} and a gain in \eqref{degrees}, and the two cancel.
+because $\min\{\mu,\mu'\}\le\sqrt{\mu\mu'}$.
 
 Summing \eqref{master} over the pairs of colours and over the
 $O(\log R)$ values of $\gamma$, and adding the contribution of the near
@@ -1708,9 +1627,9 @@ we let $\sigma_T$ be the one of the two caps $\tau(T)$, $\tau'(T)$ to which
 the index $i$ belongs, and $\sigma'_T$ the other one; if the two indices
 coincide we take $\sigma_T=\tau(T)$. We call $\sigma_T$ the first and
 $\sigma'_T$ the second cap of $T$ from now on. Thus
-$\eta_{i'-1}\le\eta_{i-1}$. This ordering is needed below: the radial
-intervals will be determined by the size of the squares of the first cap,
-and the squares of the second cap must not be larger. For every remaining
+$\eta_{i'-1}\le\eta_{i-1}$; below, the radial intervals are determined by
+the size of the squares of the first cap, and the squares of the second cap
+must not be larger. For every remaining
 point $x\in T_j$ we have
 \[
  \bigl|S_{\sigma_T,j}\bigl(f\one_{\cZ_i(T)}\bigr)(x)\bigr|\gtrapprox h
@@ -1814,10 +1733,6 @@ $g_T=f'_T$,
 and \eqref{total} follows from the definition \eqref{weights}.
 \end{proof}
 
-The gain in \eqref{total} is the factor $\eta_{i-1}$: the averaged energy of
-the second cap is spread over about $R^{1+s}\eta_{i-1}$ intervals instead of
-$R$ radii.
-
 \subsection{Removing expensive atoms}
 We discard every atom whose weight is large compared with its measure,
 namely every atom with
@@ -1834,8 +1749,7 @@ $\sum_l|A_{Tl}|\le|\bigcup_jT_j|\lesssim u\,\alpha R^2$ by \eqref{u}. By
  \frac{u\,\eta_{i-1}\,|E|}{H^2\sum_{T,l}|A_{Tl}|} ,
 \end{equation}
 and by \eqref{mass} their total measure is still
-$\gtrapprox J^{-2}|F|$. This step converts the bound for the total weight
-into a bound for the weight of each tube.
+$\gtrapprox J^{-2}|F|$.
 
 \subsection{The first radius and the test}
 Let $A_{Tl}$ be one of the remaining atoms and let $x\in A_{Tl}$, so that

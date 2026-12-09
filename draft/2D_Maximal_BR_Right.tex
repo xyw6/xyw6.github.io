@@ -850,7 +850,7 @@ We first recall the reduction of \cite[Sections~4.1 and~4.2]{LW26},
 which replaces the arbitrary sets \(F_j\) by sets with a tube
 structure, at the cost of a factor \(R^\eps\).
 
-\emph{Step 0: Reduction to a sector.}  We cover \(\Sph\) by \(63\) arcs
+\emph{Step 1: Reduction to a sector.}  We cover \(\Sph\) by \(63\) arcs
 of length \(1/10\) and choose a subordinate smooth partition of unity.
 Then \(S_j\) is the sum of \(63\) operators whose multipliers are
 supported in the corresponding sectors, and at every point of \(F_j\)
@@ -864,7 +864,7 @@ concentric with \(\sigma_0\).  In particular, two caps at distance \(\rho\) from
 other are also at distance at least \(\rho\) from each other's
 antipodes.
 
-\emph{Step 1: Broad and narrow points.}  By \cite[Lemma~4.3]{LW26},
+\emph{Step 2: Broad and narrow points.}  By \cite[Lemma~4.3]{LW26},
 applied to \(S_{\sigma_0,j}f\), every point
 \(x\in F_j\) is of one of the following two kinds.
 \begin{itemize}
@@ -884,8 +884,8 @@ narrow points, at the cost of a factor \(\oless1\) in \(\abs F\).  The
 narrow case will be treated as the case \(\alpha=R^{-1/2}\), with
 \(\tau=\theta\).
 
-\emph{Step 2: Tubes.}  For each remaining point \(x\in F_j\) we fix a
-cap \(\tau=\tau(x)\) as in Step~1, and we let \(F_{\tau,j}\) be the set
+\emph{Step 3: Tubes.}  For each remaining point \(x\in F_j\) we fix a
+cap \(\tau=\tau(x)\) as in Step~2, and we let \(F_{\tau,j}\) be the set
 of points \(x\in F_j\) with \(\tau(x)=\tau\).  For \(T\in\TT_\tau\) we
 put
 \[
@@ -894,7 +894,7 @@ put
 The sets \(T_j\), for all \(\tau\), all \(T\in\TT_\tau\) and all \(j\),
 are pairwise disjoint.
 
-\emph{Step 3: Uniform parameters.}  By dyadic pigeonholing
+\emph{Step 4: Uniform parameters.}  By dyadic pigeonholing
 \cite[(4.13), (4.14)]{LW26} there are a number \(\nu\ge1\), a subfamily
 of each \(\TT_\tau\), which we still call \(\TT_\tau\), and for every
 \(T\) in it a set \(J_T\) of indices, with the following properties.
@@ -940,7 +940,7 @@ a neighbourhood of \(T\) of comparable size.
 
 \begin{lemma}[Bilinear estimate]\label{lem:bilinear}
 Let \(1/8\le t\le8\), let \(\tau,\tau'\) be \(\alpha\)-caps as in
-Step~0 with \(\dist(\tau,\tau')\ge\alpha\ge R^{-1/2}\), and let
+Step~1 of Section~\ref{sec:selection} with \(\dist(\tau,\tau')\ge\alpha\ge R^{-1/2}\), and let
 \(g,g'\in L^2\) have Fourier transforms supported in
 \(\{\xi:\abs{\abs\xi-t}\le CR^{-1}\log R,\ \dist(\xi/\abs\xi,\tau)\le\alpha/4\}\)
 and in the corresponding set for \(\tau'\).  Then
@@ -1104,7 +1104,7 @@ Section~\ref{sec:locenergy}; thus
 \(\norm{\widetilde S_{\tau^*,t}u}_2^2=c\iint K^\tau_t(y-z)u(z)\overline{u(y)}\,dy\,dz\).
 Here \(\rho=2\alpha\log R\); if this number exceeds \(1/5\), we use the
 fact that all multipliers are localized to the arc of length \(1/5\)
-from Step~0, and we take \(\rho=1/5\).
+from Step~1 of Section~\ref{sec:selection}, and we take \(\rho=1/5\).
 
 \begin{lemma}\label{lem:kernelsum}
 Summing over the \(\alpha\)-caps \(\tau\) of the partition,
@@ -1232,7 +1232,7 @@ differentiation in \(t\) to the amplitude by integrating by parts along
 a vector field that differentiates the phase at a constant rate.
 
 \begin{lemma}[Local constancy in \(t\)]\label{lem:locconst}
-Let \(\tau\) be an \(\alpha\)-cap as in Step~0 of
+Let \(\tau\) be an \(\alpha\)-cap as in Step~1 of
 Section~\ref{sec:selection}, let \(q\ge1\), and let \(g\in L^1\) be
 supported in a square of side \(q\) with centre \(c\).  For every
 \(x\in\RR^2\) there is a real number \(\varrho=\varrho(x,c,\tau)\) such
@@ -1290,7 +1290,7 @@ obtain the lemma.
 \end{proof}
 
 \begin{corollary}\label{cor:locconst}
-Let \(\tau,\tau'\) be \(\alpha\)-caps as in Step~0, let \(q\ge1\), and
+Let \(\tau,\tau'\) be \(\alpha\)-caps as in Step~1 of Section~\ref{sec:selection}, let \(q\ge1\), and
 let \(g,g'\in L^1\) be supported in squares \(Q\) and \(Q'\) of side
 \(q\).  For \(x\in\RR^2\) put
 \(W(t)=\widetilde S_{\tau,t}g(x)\,\widetilde S_{\tau',t}g'(x)\), and let

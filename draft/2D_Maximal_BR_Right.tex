@@ -1,7 +1,7 @@
 \documentclass{amsart}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathabx,bbm,esint}
-\usepackage{mathtools,booktabs,tikz}
+\usepackage{mathtools,tikz}
 \usepackage{xcolor}
 \usepackage{url,hyperref}
 \hypersetup{colorlinks=false,pdfborder={0 0 0.6},
@@ -140,31 +140,9 @@ polygonal line through the points
 Here \((\frac35,0)\) is the endpoint of Li and Wu, \((1,\frac12)\)
 comes from the elementary estimate at \(p=1\), and the vertex
 \((\frac34,\frac18)\), which lies on the conjectured line
-\(\lambda=\frac3{2p}-1\), is new.  Table~\ref{tab:orders} and
-Figure~\ref{fig:region} compare \(\Lambda\) with the previously known
-thresholds and with the conjecture.
-
-\begin{table}[ht]
-\centering
-\caption{Thresholds for \(\lambda\): the estimate holds for \(\lambda\)
-strictly larger than the entry.  The rows are taken from \cite{Tao02},
-\cite{LW20}, \cite{GW} (interpolated with \cite{LW20}), \cite{Kim} and
-\cite{LW26} (interpolated with the estimate at \(p=1\)).}\label{tab:orders}
-\smallskip
-\begin{tabular}{@{}lcccccc@{}}
-\toprule
-\(p\)&\(5/4\)&\(4/3\)&\(10/7\)&\(3/2\)&\(8/5\)&\(33/20\)\\
-\midrule
-Tao (2002) &\(4/15\)&\(5/24\)&\(3/20\)&\(1/8\)&\(3/32\)&\(7/88\)\\
-Li--Wu (2019) &\(13/50\)&\(1/5\)&\(3/20\)&\(1/8\)&\(3/32\)&\(7/88\)\\
-Gan--Wu (2024) &\(13/50\)&\(1/5\)&\(21/145\)&\(7/58\)&\(21/232\)&\(49/638\)\\
-Kim (2024) &\(13/50\)&\(1/5\)&\(33/230\)&\(5/46\)&\(9/112\)&\(3/44\)\\
-Li--Wu (2024) &\(1/4\)&\(3/16\)&\(1/8\)&\(1/12\)&\(1/32\)&\(1/132\)\\
-Theorem~\ref{thm:global} &\(1/5\)&\(1/8\)&\(1/12\)&\(1/18\)&\(1/48\)&\(1/198\)\\
-Conjecture~\ref{conj:tao} &\(1/5\)&\(1/8\)&\(1/20\)&\(0\)&\(0\)&\(0\)\\
-\bottomrule
-\end{tabular}
-\end{table}
+\(\lambda=\frac3{2p}-1\), is new.  Figure~\ref{fig:region} compares \(\Lambda\) with the
+thresholds of Tao \cite{Tao02} and of Li and Wu \cite{LW26} and with the
+conjecture.
 
 \begin{figure}[ht]
 \centering
@@ -179,7 +157,7 @@ Conjecture~\ref{conj:tao} &\(1/5\)&\(1/8\)&\(1/20\)&\(0\)&\(0\)&\(0\)\\
  \draw[->,black!75] (.55,-.006)--(.55,.335) node[above] {\(\lambda\)};
  \draw[oldgray,line width=.9pt,dash dot] (.55,.0375)--(.7,.15)--(.85,{13/40});
  \draw[LWblue,line width=1.2pt] (.55,0)--(.6,0)--(.85,.3125);
- \draw[draftgreen,line width=2.2pt] (.55,0)--(.6,0)--(.75,.125)--(.85,.275);
+ \draw[draftgreen,line width=2.2pt] (.6,0)--(.75,.125)--(.85,.275);
  \draw[taobrown,line width=1.1pt,densely dotted] (.55,0)--({2/3},0)--(.85,.275);
  \foreach \v/\lab in {.6/{3/5},.6667/{2/3},.7/{7/10},.75/{3/4},.8/{4/5}}{
    \draw[black!70] (\v,.004)--(\v,-.004) node[below] {\(\lab\)};}
@@ -530,8 +508,7 @@ proofs, and prepared the text of this manuscript.
 In this section we deduce Theorem~\ref{thm:global} from
 Theorem~\ref{thm:local}, and we reduce Theorem~\ref{thm:local} to an
 estimate for a single height \(h\), finitely many radii, and sets
-\(E\) that are uniformly distributed at all scales
-(Proposition~\ref{prop:piece}).
+\(E\) that are uniformly distributed at all scales (Proposition~\ref{prop:piece}). These reductions are standard, but we still include the details for the convenience of readers who are new to the subject.
 
 \subsection{Tao's reduction}\label{sec:global}
 Let \(K^\lambda\) be the kernel of \(T^\lambda_1\), so that

@@ -105,19 +105,14 @@ line through the points
 \[
  (\tfrac12,0),\qquad(\tfrac58,0),\qquad(\tfrac34,\tfrac18),\qquad(1,\tfrac12).
 \]
-The point $(\frac58,0)$ is Theorem \ref{thm:BR}, the point
-$(\frac34,\frac18)$ is the theorem of Guo and the author \cite{GW}, and the
-point $(1,\frac12)$ corresponds to the elementary bound of $T^\lambda_*$ by
-the Hardy--Littlewood maximal function when $\lambda>\frac12$. Thus
-$\Lambda$ coincides with the threshold of Conjecture \ref{conj} for
-$1/p\le5/8$ and for $1/p\ge3/4$. In the range $5/8<1/p<3/4$ it is the
-linear interpolation between the two endpoints, and its distance to the
-conjectured threshold is largest at $p=3/2$, where it equals $1/24$. Before
-Theorem \ref{thm:BR}, the best bounds in this range were those of
-\cite{GW}, which interpolate between $(\frac35,0)$, the endpoint of Li and
-Wu, and $(\frac34,\frac18)$. Table \ref{tab:orders} and Figure
-\ref{fig:region} compare $\Lambda$ with the previously known thresholds and
-with the conjecture.
+Here $(\frac58,0)$ is Theorem \ref{thm:BR}, $(\frac34,\frac18)$ is the
+theorem of Guo and the author \cite{GW}, and $(1,\frac12)$ comes from the
+elementary bound of $T^\lambda_*$ by the Hardy--Littlewood maximal function
+for $\lambda>\frac12$. Thus $\Lambda$ coincides with the conjectured
+threshold for $1/p\le5/8$ and for $1/p\ge3/4$. The threshold of \cite{GW} is the polygonal line with
+$(\frac35,0)$, the endpoint of Li and Wu, in place of $(\frac58,0)$; Table
+\ref{tab:orders} and Figure \ref{fig:region} compare $\Lambda$ with it, with
+the other known thresholds and with the conjecture.
 
 \begin{table}[ht]
 \centering
@@ -333,7 +328,7 @@ fourth moment (Section \ref{sec:fourth}).
   \node[LWblue,anchor=south west,inner sep=2pt] at (28:1.1) {$\tau$};
  \end{scope}
 \end{tikzpicture}
-\caption{The transverse test in its simplest case; not to scale. A wave
+\caption{The transverse test in its simplest case. A wave
 packet \(b\) with frequencies in the sector of \(\tau'\) satisfies
 \(|b|\approx H\) on a tube \(P\) of dimensions \(R^{1/2}\times R\). The
 wave packets of a function \(G\) with frequencies in the sector of
@@ -620,7 +615,7 @@ while $h\lesssim|E|/R\lesssim R$. Thus $h$, $|E|$ and $|F|$ are bounded
 above and below by fixed powers of $R$. Consequently all dyadic pigeonholing
 arguments below involve $O(\log R)$ values, once classes of negligible total
 mass have been dropped, and errors of size $O(R^{-L})$ in the height are
-negligible. We discard such errors without further comment.
+negligible. We discard such errors.
 
 \subsection{Caps and angular pieces}
 A $\rho$-cap is an arc $\tau\subset S^1$ of length
@@ -1381,8 +1376,7 @@ Hence \eqref{one} follows from
 \begin{equation}\label{single}
  \sum_{l,l'}\|p_lp_{l'}\|_2^2\lessapprox R^{O(s)}\sum_l|A_l| ,
 \end{equation}
-which we now prove. The weights remove any dependence on the number of
-labels.
+which we now prove.
 
 \smallskip\noindent\emph{Reduction to Whitney pairs.}
 For each pair $(l,l')$ we decompose the two angular variables into Whitney
@@ -1596,8 +1590,7 @@ comparable to one, so its direction is determined up to $O(\alpha)$, and
 hence so is the direction of $\sigma_{T'}$. This leaves $O(\log R)$ arcs,
 $R^{o(1)}$ labels and $O(R^{s})$ tubes joined to $B$ for $T'$, and for each
 of them the sum of $k_{T'l'}$ over $l'$ is at most $V$. Exchanging the roles
-of the two tubes gives the bound with $N$ in place of $M$. This count is
-uniform in the positions of the radii $t_{Tl}$.
+of the two tubes gives the bound with $N$ in place of $M$.
 
 By Plancherel's theorem and the Cauchy--Schwarz inequality with the weights
 $k_{Tl}k_{T'l'}$, \eqref{ov} gives
@@ -1770,8 +1763,7 @@ weight
 \end{equation}
 where $C_1$ is a large constant. Since $|I_l|^{-1}=R^{1+s}\eta_{i-1}$, the
 weight $k_{Tl}$ is $C_1$ times the constant of Lemma \ref{lem:test} for the
-second cap, with $\nu$ the normalized Lebesgue measure on $I_l$. There is no
-cost for the number of radii $t_j$ in one interval.
+second cap, with $\nu$ the normalized Lebesgue measure on $I_l$.
 
 \begin{lemma}\label{lem:weights}
 \textup{(1)} For every non-empty atom, every $\frac12\le t\le3$ and every

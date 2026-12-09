@@ -139,13 +139,10 @@ polygonal line through the points
 \[
  (\tfrac12,0),\qquad(\tfrac35,0),\qquad(\tfrac34,\tfrac18),\qquad(1,\tfrac12).
 \]
-The point \((\frac35,0)\) corresponds to the theorem of Li and Wu, and
-the point \((1,\frac12)\) corresponds to the elementary estimate at
-\(p=1\) mentioned above.  The point \((\frac34,\frac18)\) is new.  It
-lies on the line \(\lambda=\frac3{2p}-1\) of
-Conjecture~\ref{conj:tao}, and hence the whole segment joining
-\((\frac34,\frac18)\) to \((1,\frac12)\) coincides with the conjectured
-threshold.  Table~\ref{tab:orders} and
+Here \((\frac35,0)\) is the endpoint of Li and Wu, \((1,\frac12)\)
+comes from the elementary estimate at \(p=1\), and the vertex
+\((\frac34,\frac18)\), which lies on the conjectured line
+\(\lambda=\frac3{2p}-1\), is new.  Table~\ref{tab:orders} and
 Figure~\ref{fig:region} compare \(\Lambda\) with the previously known
 thresholds and with the conjecture.
 
@@ -375,18 +372,13 @@ by the factor \(R^{1/2}\).
   \node at (3.2,-1.95) {(b)};
  \end{scope}
 \end{tikzpicture}
-\caption{Schematic picture of the local constancy in the radius; not to
-scale.  (a)~A tube \(T\) of dimensions \(\alpha R\times R\) and the
-squares of side \(q\) occupied by \(E\); those met by \(T\) are shaded
-green.  For a point \(x\in T\) and such a square \(Q\) with centre \(c\),
-the distances \(\abs{x-y}\), \(y\in Q\), differ from \(\abs{x-c}\) by
-\(O(q)\).  (b)~As a function of \(t\), the angular piece
-\(S_{\tau,t}f_Q(x)\), where \(f_Q=f\ind_Q\), oscillates at frequency
-about \(\abs{x-c}\) (thin line: its real part), but its modulus (thick
-line) varies only at scale \(1/q\).  The selected radii \(t_j\),
-\(j\in J_T\), that lie in a common interval of length \(1/q\) (shaded)
-are merged.  Smaller squares give longer intervals, but \(T\) meets more
-of them.}
+\caption{Local constancy in the radius.
+(a)~A tube \(T\) of dimensions \(\alpha R\times R\) and the squares of
+side \(q\) occupied by \(E\); those met by \(T\) are shaded green.
+(b)~For \(x\) and \(Q\) as in~(a), the real part (thin line) and the
+modulus (thick line) of \(S_{\tau,t}(f\ind_Q)(x)\) as functions of
+\(t\).  The radii \(t_j\), \(j\in J_T\), in a common shaded interval of
+length \(1/q\) are merged.}
 \label{fig:mechanism}
 \end{figure}
 
@@ -474,19 +466,10 @@ two applications of Proposition~\ref{prop:mergeE} and cancels in their
 product, and so does \(J\) (Section~\ref{sec:proof}).
 
 \subsection{Organization of the paper}
-In Section~\ref{sec:reductions} we deduce Theorem~\ref{thm:global}
-from Theorem~\ref{thm:local}, and we reduce Theorem~\ref{thm:local} to
-an estimate for finitely many radii and for sets \(E\) that are
-uniformly distributed across scales.  Section~\ref{sec:tubes} recalls the
-selection procedure of Li and Wu and proves a bilinear estimate on
-tubes, which yields the density gain, and Section~\ref{sec:energy}
-estimates the energy of \(f\) in single squares.  In
-Section~\ref{sec:merge} we establish the local constancy of
-\(S_{t,R}f\) in the radial variable and use it to prove the merging
-estimate.  Section~\ref{sec:incidence}
-contains the incidence bound for squares and tubes and, in
-Section~\ref{sec:proof}, the proof of Proposition~\ref{prop:piece}, in
-which these estimates are combined at two scales.
+In Section~\ref{sec:reductions} we reduce Theorem~\ref{thm:global} to
+Theorem~\ref{thm:local}, and Theorem~\ref{thm:local} to
+Proposition~\ref{prop:piece}.  Sections~\ref{sec:tubes}--\ref{sec:incidence}
+carry out Steps~1--4 above.
 
 From the literature we use the broad--narrow lemma
 \cite[Lemma~4.3]{LW26} and the reduction of \cite[Section~4.2]{LW26},
